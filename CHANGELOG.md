@@ -2,6 +2,11 @@
 
 Versionsnumret syns längst ner under **Inställningar**. Allt nytt testas i betan innan det släpps.
 
+## Beta b76 – 22 december 2026
+
+- På datorn ser appen ut som den gamla igen: Logga, sidhuvud, meny och typsnitt. De stora knapparna finns bara på telefonen.
+- Kopiera och klistra in-lösningen för kaloriuppskattning är borttagen. Uppskatta och Foto saknas tills de kan byggas in på riktigt.
+
 ## Beta b75 – 22 december 2026
 
 - Logga: stora fält och knappar bara på telefonen, kompakt på datorn.

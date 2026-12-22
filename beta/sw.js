@@ -1,7 +1,7 @@
 // Fitness service worker: the app opens fast and works offline.
 // Pages are fetched fresh when online (so updates show up), cached copies are used offline.
 // Keep in step with APP_VERSION in index.html (the build number in parentheses).
-const VERSION = "b75";
+const VERSION = "b76";
 const PREFIX = "fitness-beta-";   // the beta keeps its own cache
 const CACHE = PREFIX + VERSION;
 const SHELL = ["./", "index.html", "../data/lmv.json", "manifest.webmanifest", "../icons/icon-192.png", "../icons/icon-512.png"];

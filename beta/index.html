@@ -9,12 +9,10 @@
 <link rel="icon" href="../icons/icon-192.png">
 <link rel="apple-touch-icon" href="../icons/icon-192.png">
 <title>Fitness beta</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f6f5f1;--card:#fff;--ink:#23272b;--mut:#6b7178;--line:#e6e3dc;--soft:#eeeae3;--acc:#2f6f73;--acc2:#c9824f;--good:#4f8f6a;--warn:#d9a441;--bad:#b85c4a;--period:#f4dede}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.45 var(--body);background:var(--bg);color:var(--ink)}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
 header{position:sticky;top:0;z-index:5;background:rgba(246,245,241,.96);border-bottom:1px solid var(--line)}
 .hwrap{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 h1{font-size:17px;margin:0;font-weight:650}
@@ -29,7 +27,7 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 60px}
 .card h2{font-size:14px;margin:0 0 10px;font-weight:620;color:#3c4248;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .card h2 .sub{font-weight:400;color:var(--mut);font-size:13px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
-.row>label:first-child{min-width:84px;color:var(--mut);font-size:14px}
+.row>label:first-child{min-width:110px;color:var(--mut);font-size:14px}
 input[type=text],input[type=number],input[type=date],select,textarea{font:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;color:var(--ink)}
 input.num{width:96px}
 textarea{width:100%;min-height:44px}
@@ -146,21 +144,12 @@ details summary{cursor:pointer;color:var(--acc);font-size:14px;margin:6px 0}
 .ftx{display:flex;flex-direction:column;gap:10px;margin-top:8px}.fth{display:flex;align-items:center;gap:8px;margin-bottom:4px}.fth .estb{margin:0 0 0 auto}
 textarea.ag{width:100%;resize:none;overflow:hidden;min-height:38px;box-sizing:border-box;line-height:1.4}
 .gstar{color:#d4a21a;font-size:26px;margin-left:4px;text-shadow:0 1px 0 #b8860b33}.bar u.gl{background:#d4a21a;opacity:.9}
-:root{--display:"Literata",Georgia,"Times New Roman",serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{overflow-wrap:break-word}button,input,select,textarea{font:inherit}h1,.card h2{font-family:var(--display)}.card h2{font-size:16px;font-weight:650}.card h2 .sub,.card h2 .seg{font-family:var(--body)}
-.top{display:flex;align-items:center;gap:16px;padding:10px 16px}.top h1{font-size:21px;font-weight:650;line-height:1.25}.top h1 a{color:inherit;text-decoration:none}.top .sub{color:var(--mut);font-size:13px;min-height:18px}
-.beta{font:600 12px var(--body);color:#fff;background:#b5651d;border-radius:6px;padding:2px 6px;vertical-align:middle}
-nav.tabs{gap:4px;margin-left:auto;flex-wrap:nowrap}nav.tabs a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--mut);font-weight:500}nav.tabs a[aria-current]{background:#e3ecea;color:var(--acc)}
+body{overflow-wrap:break-word}.bs button,.stp button{font:inherit}
 .start{max-width:460px;margin:24px auto}label.btn{display:inline-block}
 .cnt{width:auto;margin-bottom:12px}.cnt td:not(:first-child),.cnt th:not(:first-child){text-align:right;padding-left:24px}
-.lf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}.lf>span:first-child,.lf>label{min-width:84px;color:var(--mut);font-size:14px}
-input.big{width:96px}
-.bs{display:flex;gap:4px;flex-wrap:wrap}.bs button,.stp button{border:1px solid var(--line);background:#fff;border-radius:8px;font-size:13px;color:var(--ink);cursor:pointer;padding:6px 10px;touch-action:manipulation}
-.bs button b{font-weight:inherit}.bs button.on{background:var(--acc);border-color:var(--acc);color:#fff}.bs button.ghost{background:#eef3f2;border-color:#bcd3d1;color:var(--acc)}
-.stp{display:flex;align-items:center;gap:6px}.stp button{padding:3px 11px}.stp b{min-width:28px;text-align:center;font-size:18px}
-.ldate{padding:8px 16px}@media(min-width:701px){.log{align-items:start}.log>*{align-self:start}}.log .mdet{margin-top:12px}
+.bs{display:flex}.bs button,.stp button{border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation}.bs button.on{background:var(--acc);border-color:var(--acc);color:#fff}.bs button.ghost{background:#eef3f2;border-color:#bcd3d1;color:var(--acc)}.stp{display:flex;align-items:center}.stp b{text-align:center}
 @media(max-width:700px){
- .lf{display:block;margin:14px 0 0}.lf>span:first-child,.lf>label{display:block;margin-bottom:6px}.lf .hint{margin-top:4px}
+ .lf{display:block;margin:14px 0 0}.lf>span:first-child,.lf>label{display:block;margin-bottom:6px;color:var(--mut);font-size:14px}.lf .hint{margin-top:4px}
  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
  input.big{width:100%;height:56px;font-size:24px;font-weight:600;text-align:center;border-radius:12px}
  .bs{gap:8px;flex-wrap:nowrap}.bs button,.stp button{flex:1 1 0;min-width:0;min-height:52px;border-radius:12px;font-size:16px;padding:6px 4px}.bs button b{font-weight:600}.bs button.on{font-weight:600}
@@ -169,8 +158,8 @@ input.big{width:96px}
  .log .btn.sm{min-height:40px;padding:6px 14px;font-size:15px}.log .addm select,.log .addm input,.log textarea{min-height:46px;font-size:16px}.log .fr{padding:12px 10px;font-size:15px}.log .lnk{padding:8px 0;font-size:14px}
  .start .btn{padding:12px 18px;font-size:16px}
  main{padding:12px 12px calc(96px + env(safe-area-inset-bottom))}
- nav.tabs{position:fixed;bottom:0;left:0;right:0;margin:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
- nav.tabs a{font-size:13px;padding:11px 7px}.toast{bottom:calc(78px + env(safe-area-inset-bottom))}
+ header h1{font-size:18px}header nav{flex-wrap:nowrap;position:fixed;bottom:0;left:0;right:0;margin:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
+ nav button{font-size:13px;padding:11px 8px;border-color:transparent;border-radius:8px}.toast{bottom:calc(78px + env(safe-area-inset-bottom))}
  .grid{grid-template-columns:minmax(0,1fr)}.wk{grid-template-columns:1fr 1fr}
  .ldate .datef{display:flex;flex-wrap:nowrap;justify-content:center}.ldate .btn.sm{min-height:46px;min-width:44px;padding:4px 10px}.ldate .dpick{padding:9px 12px;min-height:46px;align-items:center}
  .calpop{width:min(320px,calc(100vw - 48px))}.cd{padding:11px 0}
@@ -178,13 +167,10 @@ input.big{width:96px}
 </style>
 </head>
 <body>
-<header class="top">
-  <div>
-    <h1><a href="#logg">Fitness</a> <span class="beta">BETA</span></h1>
-    <div class="sub" id="sync"></div>
-  </div>
-  <nav class="tabs" id="nav"></nav>
-</header>
+<header><div class="hwrap">
+  <h1>Fitness</h1><span class="badge">beta</span><span id="sync" class="hint"></span>
+  <nav id="nav"></nav>
+</div></header>
 <main id="app"></main>
 <div class="toast" id="toast"></div>
 <script>
@@ -277,7 +263,7 @@ let nSave=0;
 /* data===null tar bort; med fields skrivs bara de fälten (fält som saknas i data tas bort) */
 function put(path,data,fields){if(!DB){toast('Inte inloggad – inget sparat');return}if(fields&&!fields.length)return;
  nSave++;setSync();(data===null?DB.del(path):DB.set(path,clone(data),fields)).catch(e=>{toast('Kunde inte spara – försök igen');console.warn(e)}).finally(()=>{nSave--;setSync()})}
-function setSync(){const el=document.getElementById('sync');if(el)el.textContent=!navigator.onLine?(nSave?'Offline · sparas när du är online':'Offline'):nSave?'Sparar…':'v'+isoWeek(TODAY)}
+function setSync(){const el=document.getElementById('sync');if(el)el.textContent=!navigator.onLine?(nSave?'Offline · sparas när du är online':'Offline'):nSave?'Sparar…':''}
 const save=()=>put('app/settings',S.settings);
 const day=d=>S.days[d]||{};
 /* finns dagen redan skickas bara fälten som ändrats, så att en annan enhets ändringar blir kvar; annars hela dagen (med arkivets fält) */
@@ -389,7 +375,7 @@ function go(v){if(location.hash!=='#'+v)location.hash=v;else setView()}
 const VIEWS=[['logg','Logga'],['over','Översikt'],['lop','Träning'],['mat','Mat'],['inst','Inställningar']];
 function setView(){const v=location.hash.slice(1);UI.view=VIEWS.some(x=>x[0]===v)?v:'logg';UI.editRun=null;render();scrollTo(0,0)}
 addEventListener('hashchange',setView);
-function nav(){document.getElementById('nav').innerHTML=S.auth!=='in'||!ready()||UI.first?'':VIEWS.map(([k,l])=>`<a href="#${k}"${UI.view===k?' aria-current="page"':''}>${l}</a>`).join('')}
+function nav(){document.getElementById('nav').innerHTML=S.auth!=='in'||!ready()||UI.first?'':VIEWS.map(([k,l])=>`<button class="${UI.view===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}
 
 /* ---------- datumfält (ÅÅÅÅ-MM-DD) ---------- */
 function okDate(v){const m=String(v).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(!m){toast('Skriv datum som ÅÅÅÅ-MM-DD');return null}return m[1]+'-'+pad(+m[2])+'-'+pad(+m[3])}
@@ -510,7 +496,10 @@ function pick(d,k,v){setDay(d,k,day(d)[k]===v?null:v)}
 const DRINKS=[['ol','Öl'],['vin','Vin, cider'],['sprit','Sprit, drink']];
 function drinkRow(y){const g=day(y);if(!((g.u||0)>0))return'';const cur=g.drink||'ol';
  return`<div class="lf"><span>Mest</span><div class="bs">${DRINKS.map(([k,l])=>`<button class="${cur===k?(g.drink?'on':'ghost'):''}" onclick="setDay('${y}','drink',${k==='ol'?'null':`day('${y}').drink==='${k}'?null:'${k}'`})">${l}</button>`).join('')}</div><div class="hint">≈ ${k0(g.u*((KS().alc||{})[cur]||0))} kcal</div></div>`}
-function vLogg(){
+function drinkRowPc(y){const g=day(y);if(!((g.u||0)>0))return'';const K=KS().alc||{},cur=g.drink||'ol';
+ const L=[['ol','Öl'],['vin','Vin, cider'],['sprit','Sprit, drink']];
+ return`<div class="row" style="margin-top:-4px"><label class="hint" style="color:var(--mut)">Mest</label><div class="seg">${L.map(([k,l])=>`<button class="${cur===k?(g.drink?'on':'ghost'):''}" onclick="setDay('${y}','drink',${k==='ol'?'null':`day('${y}').drink==='${k}'?null:'${k}'`})">${l}</button>`).join('')}</div><span class="hint">≈ ${k0(g.u*(K[cur]||0))} kcal</span></div>`}
+function vLoggTel(){
  const d=UI.logDate,y=addD(d,-1),m=day(d),g=day(y),fl=S.settings.foodLabels;const WS=weekSummary(y);
  const bs=(k,opts)=>`<div class="bs">${opts.map(([v,l,c])=>`<button class="${g[k]===v?'on':''}"${c&&g[k]===v?` style="background:${c};border-color:${c}"`:''} aria-pressed="${g[k]===v}" onclick="pick('${y}','${k}',${v})">${l}</button>`).join('')}</div>`;
  const inp=(dd,k,v,mode,u)=>`<input class="big" type="text" inputmode="${mode}" enterkeyhint="done" autocomplete="off" id="f-${k}" value="${v}" onchange="logNum('${dd}','${k}',this)">`;
@@ -535,7 +524,40 @@ function vLogg(){
  <div class="card wide">${WS.week}</div>
  </div>`;
 }
+const TEL=matchMedia('(max-width:700px)');TEL.addEventListener('change',()=>render());
+function vLogg(){if(TEL.matches)return vLoggTel();
+ const d=UI.logDate,y=addD(d,-1),m=day(d),g=day(y);const fl=S.settings.foodLabels,fh=S.settings.foodHelp;
+ const u=g.u;
+ const WS=weekSummary(addD(d,-1));
+ const yn=(k,val,yes,no)=>`<div class="seg"><button class="${val===true?'on':''}" onclick="setDay('${y}','${k}',true)">${yes}</button><button class="${val===false?'on':''}" onclick="setDay('${y}','${k}',false)">${no}</button></div>`;
+ const notes=g.notes||{};
+ return`<div class="grid">
+ <div class="card"><h2>Morgon</h2>
+  <div class="row"><label>Datum</label>${dateField(d,'setLogDate')}</div>
+  <div class="row"><label>Vikt (kg)</label><input class="num" inputmode="decimal" type="text" value="${m.w==null?'':fmt(m.w)}" onchange="logNum('${d}','w',this)"></div>
+  <div class="row"><label>Sömnpoäng</label><input class="num" inputmode="numeric" type="text" value="${m.s??''}" onchange="logNum('${d}','s',this)"></div>
+ </div>
+ <div class="card"><h2>Gårdagen <span class="sub">${nice(y)}</span></h2>
+  <div class="row" style="align-items:flex-start"><label style="padding-top:4px">Mat</label><div style="flex:1;min-width:200px">
+   <input type="range" min="1" max="3" step="1" value="${g.f||2}" class="${g.f?'':'unset'}" style="accent-color:${FOODC[(g.f||2)-1]}" oninput="foodPreview(this)" onchange="setDay('${y}','f',+this.value)" onpointerup="if(!day('${y}').f)setDay('${y}','f',+this.value)">
+   <div class="ticks"><span>1</span><span>2</span><span>3</span></div>
+   <div id="fdesc" style="margin-top:4px">${g.f?`<b>${g.f} ${fl[g.f-1]}</b>`:`<b style="color:var(--mut)">Inte loggat</b>${g.fo!=null?` <span class="hint">(2026: ${g.fo?'ok':'inte ok'})</span>`:''}`}</div>
+  </div></div>
+  <div class="row"><label>Enheter</label><span class="stepper"><button class="btn sm" onclick="setDay('${y}','u',Math.max(0,(day('${y}').u||0)-1))">−</button><b>${u??'–'}</b><button class="btn sm" onclick="setDay('${y}','u',day('${y}').u==null?0:day('${y}').u+1)">+</button></span></div>
+  ${drinkRowPc(y)}
+  <div class="row"><label>Nikotin</label><div class="seg"><button class="${g.nf===false?'on':''}" onclick="setDay('${y}','nf',false)">Ja</button><button class="${g.nf===true?'on':''}" onclick="setDay('${y}','nf',true)">Nej</button></div></div>
+  <div class="row"><label>Mens</label>${yn('p',g.p,'Ja','Nej')}</div>
+  <div class="row"><label>Steg</label><input class="num" inputmode="numeric" type="text" value="${g.st??''}" onchange="logNum('${y}','st',this)"></div>
+  <div class="row"><label>Dagen var</label><div class="seg"><button class="${g.sj?'on':''}" onclick="setDay('${y}','sj',day('${y}').sj?null:true)">Sjuk</button><button class="${g.sem?'on':''}" onclick="setDay('${y}','sem',day('${y}').sem?null:true)">Semester</button></div></div>
+  ${dayMealsRow(y)}
+ </div>
+ <div class="stack">${WS.pts}${WS.kcal}</div>
+ ${stepsYear(y)}
+ <div class="card wide">${WS.week}</div>
+ </div>`;
+}
 const FOODC=['#c46b5a','#d9a05f','#3f7d5a'];
+function foodPreview(el){const v=+el.value;el.classList.remove('unset');el.style.accentColor=FOODC[v-1];document.getElementById('fdesc').innerHTML=`<b>${v} ${S.settings.foodLabels[v-1]}</b>`}
 function setNote(d,k,v){const o=clone(day(d));o.notes=o.notes||{};if(v)o.notes[k]=v;else delete o.notes[k];writeDay(d,o);toast('Sparat')}
 
 /* ---------- löppassformulär ---------- */
@@ -948,7 +970,7 @@ function dayFoodPick(A){if(!A.food)return`<div style="flex:1;min-width:200px"><i
 function agrow(t){if(!t.offsetParent)return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
 document.addEventListener('toggle',e=>{if(e.target.open&&e.target.querySelectorAll)e.target.querySelectorAll('textarea.ag').forEach(agrow)},true);
 function fritext(y){const notes=day(y).notes||{};return`<details ${UI.notesOpen===y?'open':''} ontoggle="UI.notesOpen=this.open?'${y}':null"><summary>Fritext <span class="hint">beskriv maten</span></summary>
-   <div class="ftx">${['Frukost','Lunch','Middag','Snacks'].map(k=>`<div class="fti"><div class="fth"><span class="hint">${k}</span><div class="estb"><button class="btn sm" onclick="copyAsk('${y}','${k}')">Uppskatta</button></div></div><textarea class="ag" rows="1" data-slot="${k}" oninput="agrow(this)" onchange="setNote('${y}','${k}',this.value)">${esc(notes[k]||'')}</textarea>${UI.paste===y+k?`<div class="addm"><div class="hint">Frågan är kopierad. Klistra in den i Claude och kopiera svaret hit.</div><textarea class="ag" rows="2" id="pasteBox" style="margin:6px 0"></textarea><button class="btn sm pri" onclick="readAnswer('${y}','${k}')">Läs in svaret</button> <button class="btn sm" onclick="UI.paste=null;render()">Avbryt</button></div>`:''}</div>`).join('')}</div>
+   <div class="ftx">${['Frukost','Lunch','Middag','Snacks'].map(k=>`<div class="fti"><div class="fth"><span class="hint">${k}</span></div><textarea class="ag" rows="1" data-slot="${k}" oninput="agrow(this)" onchange="setNote('${y}','${k}',this.value)">${esc(notes[k]||'')}</textarea></div>`).join('')}</div>
   </details>`}
 function dayAddForm(y,A){const opts=[...S.meals].sort((a,b)=>a.n.localeCompare(b.n,'sv'));
  return`<div class="addm"><div class="row" style="margin:0;gap:6px;flex-wrap:wrap"><select onchange="UI.dayAdd.slot=this.value">${SLOTS.map(s=>`<option ${A.slot===s?'selected':''}>${s}</option>`).join('')}</select>
@@ -1013,28 +1035,6 @@ function kcalBox(ref){if(!kcalReady())return`<div class="ksec"><span class="hint
    const v=(x,t)=>`${t} <b class="st ${x>=0?'ok':'no'}">${x>=0?k0(x):k0(-x)+' över'}</b>${m>1&&x>0?` <span class="hint">(${k0(x/m)}/dag)</span>`:''}`;
    return`<div class="krest"><span class="t">Kvar ${WDK[(pd(R[0].d).getDay()+6)%7]}${m>1?'–sön':''}${eT?', efter i dag hittills':''}</span><span>${v(keep,'Hålla vikten')}</span><span>${v(gl,'Med underskott')}</span></div>`})()}
   <div class="hint">Förbrukning = bas + steg och träning. ${nl} ${nl===1?'loggad':'loggade'}${n-nl?`, ${n-nl} ${n-nl===1?'uppskattad':'uppskattade'} från matnivån`:''} · mål med underskott ${k0(goalT)}</div>`:''}</div>`}
-/* uppskatta med Claude: kopiera frågan till en konversation, klistra in svaret (kostar inget extra) */
-function askText(y,slot){const text=((day(y).notes||{})[slot]||'').trim();
- return`Du uppskattar energi och näring i en måltid för en matdagbok.
-Svara ENDAST med ett JSON-objekt, utan annan text:
-{"namn":"kort beskrivning på svenska, högst 40 tecken","kcal":heltal,"lo":heltal,"hi":heltal,"fett":gram,"kolhydrat":gram,"protein":gram,"ingredienser":[{"namn":"livsmedel","mangd":tal eller null,"enhet":"g|dl|msk|tsk|st" eller null,"gram":tal,"kcal":heltal,"fett":gram,"kolhydrat":gram,"protein":gram}],"kommentar":"en mening om den största osäkerheten","kallor":["url"]}
-kcal är din bästa gissning, lo och hi ett rimligt spann. Räkna på det som personen faktiskt åt och det som syns på en eventuell bild: följ angivna mängder, och om något delas (t.ex. "/3" eller "delat på tre") räkna bara personens del. Är en mängd inte angiven, gissa en normal portion för ${KS().sex==='m'?'en vuxen man':'en vuxen kvinna'}. Avgör om det är hemlagat eller restaurang: restaurangportioner är ofta större och har mer fett och sås, men använd inte det för hemlagad mat.
-Dela upp sammansatta saker som dressing och sås i sina delar (t.ex. olja, honung, senap). Lista varje ingrediens. mangd och enhet: exakt som i texten om mängden anges där (för personens del, t.ex. 230 g /3 blir 76.7 g), annars null. gram: mängden i gram, din gissning om den inte anges (för torra varor som pasta, ris och quinoa: torrvikt). Summan av kcal ska stämma med kcal. Använd vanliga svenska livsmedelsnamn, gärna exakt något av dessa när det passar: ${S.foods.map(f=>f.n).join(', ')}.
-${(KS().hints||'').trim()?'Om personens mat (gäller om inget annat sägs): '+KS().hints.trim()+'\n':''}Om måltiden kommer från en kedja eller produkt med publicerade näringsvärden, använd dem och ange källan i kallor, annars lämna kallor tom.
-Måltid (${slot.toLowerCase()}): ${text||'se bilden'}`;}
-async function copyAsk(y,slot){try{await navigator.clipboard.writeText(askText(y,slot));UI.paste=y+slot;render();const b=document.getElementById('pasteBox');if(b)b.focus()}catch(e){toast('Kunde inte kopiera')}}
-function readAnswer(y,slot){const t=document.getElementById('pasteBox').value,text=((day(y).notes||{})[slot]||'').trim();
- try{const r=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
-  const kc=Math.round(+r.kcal);if(!(kc>0))throw{message:'tomt svar'};
-  const nn=v=>v==null||isNaN(+v)?null:Math.round(+v*10)/10;
-  const e={id:'e'+Date.now(),slot,n:String(r.namn||text||'Måltid').slice(0,60),kcal:kc,lo:Math.round(+r.lo)||null,hi:Math.round(+r.hi)||null,f:nn(r.fett),c:nn(r.kolhydrat),p:nn(r.protein),est:'text'};
-  const ing=estIng(r.ingredienser);if(ing.length){e.ing=ing;const T=ing.reduce((a,x)=>({kcal:a.kcal+x.kcal,f:a.f+(x.f||0),c:a.c+(x.c||0),p:a.p+(x.p||0)}),{kcal:0,f:0,c:0,p:0});
-   if(T.kcal>0){const rl=e.lo&&kc?Math.min(1,e.lo/kc):.8,rh=e.hi&&kc?Math.max(1,e.hi/kc):1.2,G=ing.filter(x=>!x.giv).reduce((a,x)=>a+x.kcal,0);e.kcal=Math.round(T.kcal);e.f=nn(T.f);e.c=nn(T.c);e.p=nn(T.p);if(G>0){e.lo=Math.round((T.kcal-G+G*rl)/10)*10;e.hi=Math.round((T.kcal-G+G*rh)/10)*10}else{delete e.lo;delete e.hi}}}
-  if(r.kommentar)e.note=String(r.kommentar).slice(0,200);
-  const src=(Array.isArray(r.kallor)?r.kallor:[]).filter(u=>typeof u==='string'&&/^https:\/\//.test(u)).slice(0,3);if(src.length)e.src=src;
-  const o=clone(day(y));o.meals=(o.meals||[]).filter(x=>!(x.est&&x.slot===slot)).concat(e);writeDay(y,o);UI.paste=null;toast(slot+': ≈ '+e.kcal+' kcal')}
- catch(e){toast('Svaret gick inte att läsa');console.warn(e);return}
- render()}
 /* räkna om Claudes ingredienser: angivna mängder via livsmedelslistan, annars Claudes gram; kcal från listan när den passar */
 function estIng(list){const nn=v=>v==null||v===''||isNaN(+v)?null:+v;
  return(Array.isArray(list)?list:[]).slice(0,25).map(x=>{if(!x||!x.namn)return null;const n=String(x.namn).slice(0,60),cg=nn(x.gram),ck=nn(x.kcal)||0;
@@ -1152,7 +1152,7 @@ document.addEventListener('keydown',e=>{const R=fresOf(e.target);if(!R)return;co
  else if(e.key==='ArrowUp'){e.preventDefault();fresMark(R,Math.max(0,i-1))}
  else if(e.key==='Enter'){e.preventDefault();(B[i]||B[0]).click()}
  else if(e.key==='Escape'){e.target.value='';e.target.dispatchEvent(new Event('input'))}});
-const APP_VERSION='beta (b75)';
+const APP_VERSION='beta (b76)';
 const LOGIN=()=>`<div class="card start"><h2>Fitness</h2>${S.auth==='wait'?`<p class="hint">${UI.slow?'Kan inte ansluta. Kontrollera nätet och öppna appen igen.':'Ansluter…'}</p>`:`<button class="btn pri" onclick="FB.login()">Logga in med Google</button>${S.authErr?`<p class="st no">${esc(S.authErr)}</p>`:''}`}</div>`;
 function draw(){if(S.auth==='in'&&ready()&&!RAW['app/settings'])UI.first=true;nav();setSync();const app=document.getElementById('app');
  if(S.auth!=='in'){app.innerHTML=LOGIN();return}
