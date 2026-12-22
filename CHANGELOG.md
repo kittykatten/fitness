@@ -1,0 +1,14 @@
+# Versionshistorik
+
+Versionsnumret syns längst ner under **Inställningar**. Allt nytt testas i betan innan det släpps.
+
+## Beta b74 – 22 december 2026
+
+Första versionen som egen app (tidigare ett artefakt i Claude, till och med beta 73).
+
+- Inloggning med Google och data i Firestore. Går att installera på telefonen och att använda offline.
+- Datafilen läses in vid första starten och jämförs med databasen efteråt. Säkerhetskopia under Inställningar → Data.
+- Logga är omgjord för telefonen: stora fält och knappar, menyn längst ner. Tryck på ett valt alternativ igen för att ta bort det. Orimliga värden sparas inte.
+- Dagens datum räknas alltid i svensk tid och följer med när appen är öppen över midnatt.
+- Uppskatta med Claude: Kopiera fråga och Klistra in svar i stället för den inbyggda knappen, som bara fungerar i ett artefakt.
+- Konfettin är borttagen. Guldstjärnan visas i poängkortet.

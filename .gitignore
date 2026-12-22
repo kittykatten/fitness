@@ -1,0 +1,3 @@
+# Hälsodata får aldrig hamna i det publika repot
+fitness-*.json
+node_modules/

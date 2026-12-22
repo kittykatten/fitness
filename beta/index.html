@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f6f73">
+<meta name="color-scheme" content="only light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/icon-192.png">
+<title>Fitness beta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f5f1;--card:#fff;--ink:#23272b;--mut:#6b7178;--line:#e6e3dc;--soft:#eeeae3;--acc:#2f6f73;--acc2:#c9824f;--good:#4f8f6a;--warn:#d9a441;--bad:#b85c4a;--period:#f4dede}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 var(--body);background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:rgba(246,245,241,.96);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+h1{font-size:17px;margin:0;font-weight:650}
+.badge{font-size:11px;background:#fbefdf;color:#8a5a2b;border-radius:99px;padding:2px 8px}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav button,.seg button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+nav button.on,.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{max-width:1120px;margin:0 auto;padding:16px 16px 60px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.wide{grid-column:1/-1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.card h2{font-size:14px;margin:0 0 10px;font-weight:620;color:#3c4248;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h2 .sub{font-weight:400;color:var(--mut);font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.row>label:first-child{min-width:110px;color:var(--mut);font-size:14px}
+input[type=text],input[type=number],input[type=date],select,textarea{font:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;color:var(--ink)}
+input.num{width:96px}
+textarea{width:100%;min-height:44px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.danger{color:var(--bad)}
+.btn.sm{padding:3px 9px;font-size:13px}
+.seg{display:inline-flex;gap:4px;flex-wrap:wrap}
+.seg button{border-radius:8px;font-size:13px;padding:6px 10px}
+.seg.food button.on[data-v="1"]{background:#c46b5a;border-color:#c46b5a}
+.seg.food button.on[data-v="2"]{background:#d9a05f;border-color:#d9a05f}
+.seg.food button.on[data-v="3"]{background:#7aa874;border-color:#7aa874}
+.seg.food button.on[data-v="4"]{background:#3f7d5a;border-color:#3f7d5a}
+.stepper{display:inline-flex;align-items:center;gap:6px}
+.stepper b{min-width:28px;text-align:center;font-size:18px}
+.hint{color:var(--mut);font-size:13px}
+.kpi{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.kpi .v{font-size:28px;font-weight:650;letter-spacing:-.5px}
+.kpi .g{color:var(--mut)}
+.bar{height:8px;background:var(--soft);border-radius:99px;position:relative;margin:8px 0 6px;overflow:visible}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--acc)}
+.bar i.gold{background:linear-gradient(180deg,#f6dc78 0%,#d4a21a 45%,#9c6f08 100%);box-shadow:0 0 0 1px #b8860b,0 0 6px rgba(217,168,30,.5)}
+.bar s{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.25;text-decoration:none}.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.55}
+.st{font-size:13px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:8px;vertical-align:middle}.dot.ok{background:var(--good)}.dot.mid{background:var(--warn)}.dot.no{background:var(--bad)}.st.ok{color:var(--good)} .st.no{color:var(--bad)} .st.mid{color:#9a6b1f}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:500;font-size:13px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:2px;vertical-align:middle}
+.c-g{background:#7aa874}.c-y{background:#e2b552}.c-r{background:#c46b5a}.c-n{background:var(--soft)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+svg{display:block;width:100%;height:auto}
+svg text{font:11px system-ui,sans-serif;fill:#80868c}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#23272b;color:#fff;padding:8px 14px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none}
+.toast.on{opacity:.92}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);padding:0 6px}
+input[type=range]{width:100%;height:28px}
+input[type=range].unset{opacity:.4}
+.datef{display:inline-flex;gap:4px;align-items:center;flex-wrap:wrap}
+.dpick{position:relative;display:inline-flex;align-items:baseline;gap:6px;padding:7px 14px;border:1.5px solid #23272b;border-radius:10px;background:#fff;cursor:pointer;font-size:16px;white-space:nowrap}
+.dpick b{font-variant-numeric:tabular-nums;font-size:17px}
+.dpick .dwd{color:#6b6f73;font-size:14px}
+.dpick:hover{background:#f7f5f0}
+.dpick.istoday::after{content:'I dag';margin-left:4px;font-size:12px;font-weight:600;color:#fff;background:#2f7d4f;border-radius:6px;padding:1px 6px;align-self:center}
+.dpick{font:inherit;color:inherit}.dpick.open{background:#f7f5f0}
+.datef{position:relative}
+.calpop{position:absolute;top:calc(100% + 6px);left:0;z-index:50;background:#fff;border:1px solid #ddd8cf;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12);padding:10px;width:280px}
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.calg .cw{font-size:11px;color:#8a8e92;padding:2px 0}
+.cd{border:0;background:none;border-radius:8px;padding:7px 0;font:inherit;font-size:14px;cursor:pointer;position:relative}
+.cd:hover{background:#f1eee8}.cd.has::after{content:'';position:absolute;left:50%;bottom:2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#b9b3a8}
+.cd.tod{outline:1.5px solid #2f7d4f;font-weight:600}.cd.sel{background:#23272b;color:#fff}.cd.sel.has::after{background:#fff}
+.calf{display:flex;justify-content:space-between;margin-top:8px}
+.btn.today{font-weight:600}
+.wk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.wk>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.wk .t{font-size:12px;color:var(--mut)} .wk .n{font-size:20px;font-weight:650}
+.form{display:grid;grid-template-columns:minmax(0,1.3fr) 100px minmax(0,1fr);gap:8px 12px;align-items:center}
+.form>label{color:var(--mut);font-size:14px}.form input{width:100%}
+.lv{width:100%;border-collapse:collapse}.lv td,.lv th{padding:6px 10px 6px 5px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14px}
+.lv th{text-align:left}.lv td:first-child{color:var(--mut);white-space:nowrap}.lv input{width:100%;min-width:52px}.lv .in{display:flex;align-items:center;gap:6px}.lv .in input{width:72px;min-width:0}
+.lv tr.sec td{border-bottom:0;padding-top:16px;font-weight:620;color:#3c4248}
+.lv.fl td{color:inherit;white-space:normal;vertical-align:top;width:33%}
+.lv.dp{width:auto}.lv.dp th,.lv.dp td{width:96px}.lv.dp th:first-child,.lv.dp td:first-child{width:150px}.lv.dp input.num{width:84px;min-width:0}
+.lv textarea{min-height:52px;font-size:13px;margin-top:4px}
+.card h3{font-size:13px;font-weight:620;color:#3c4248;margin:18px 0 4px}.card h2+h3{margin-top:0}
+.tiers{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.pt{width:100%;border-collapse:separate;border-spacing:4px}.pt td,.pt th{font-size:13px;padding:6px 8px;text-align:left;vertical-align:top}.pt td{background:var(--soft);border-radius:6px}.pt td:first-child{background:none;color:var(--mut);white-space:nowrap}
+.pt td.done{background:#e3eedf}.pt td.next{background:#fff;outline:2px solid var(--acc)}.pt td.skip{color:#b3ada2}
+.prog{display:grid;grid-template-columns:auto repeat(3,1fr);gap:4px;font-size:12px;align-items:center}
+.prog div.c{height:22px;border-radius:5px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:#fff}
+.prog div.c.done{background:#7aa874}.prog div.c.next{background:#fff;border:2px solid var(--acc);color:var(--acc)}
+.prog div.c.skip{background:#e9e5dd;color:#b3ada2}
+details summary{cursor:pointer;color:var(--acc);font-size:14px;margin:6px 0}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;background:var(--soft);color:#4b5157}
+.banner{background:#fbf3e6;border:1px solid #f0dcbc;color:#6e4e24;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.cols2{grid-template-columns:1fr}.row>label:first-child{min-width:90px}}
+.krest{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin:10px 0 6px;font-size:14px}.krest .t{font-size:12px;color:var(--mut);width:100%}.kday{display:flex;justify-content:space-between;gap:10px;background:var(--soft);border-radius:10px;padding:8px 10px;margin-bottom:10px}.ksec{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.stack{display:flex;flex-direction:column;gap:14px}.stack>.card{margin:0}.kcard .ksec{border:0;margin-top:0;padding-top:0}.kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px}.ksec .t{font-size:12px;color:var(--mut)}.ksec .n{font-size:20px;font-weight:650}.ksec .n .st{font-size:inherit;font-weight:inherit}.estd{font-size:13px;padding:2px 0 6px 66px}.estd td+td{white-space:nowrap}@media(max-width:600px){.estd{padding-left:0}}.mdet{margin-top:12px}details>summary{cursor:pointer}.lnk{border:0;background:none;padding:0;color:var(--acc);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}.estb{display:flex;gap:6px;margin-top:4px}.seg button.ghost{background:#eef3f2;border-color:#bcd3d1;color:var(--acc)}
+.fr.sel{outline:2px solid var(--acc);outline-offset:-2px;background:#e3ecea}.fres{display:flex;flex-direction:column;gap:2px;margin-top:4px}.fr{display:flex;justify-content:space-between;gap:10px;text-align:left;border:0;background:var(--soft);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}.fr:hover{background:#e8e3da}
+.mtot{display:flex;gap:28px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.mtot .t{font-size:12px;color:var(--mut)}.mtot .n{font-size:26px;font-weight:650}
+.mrow{display:flex;gap:8px;align-items:center;padding:4px 0;font-size:14px}.mitem{border-bottom:1px solid var(--line);padding-bottom:2px}.mitem:has(+.msame){border-bottom-color:transparent}.addm{background:var(--soft);border-radius:10px;padding:8px;margin-top:6px}
+.mt td{vertical-align:middle}.ft td{padding:3px 4px}.ft input{padding:4px 6px;font-size:13px}
+.pgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.pd{border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff;display:flex;flex-direction:column;gap:3px;font-size:13px;min-width:0}
+.pd.past{background:#faf9f6}.pd.today{border:1.5px solid var(--ink)}
+.ph{display:flex;align-items:baseline;gap:4px;margin-bottom:2px}.tg{margin-left:auto;font-size:11px;color:var(--mut)}.tg.td{color:#fff;background:#2f7d4f;border-radius:6px;padding:0 6px}
+.pm{display:grid;grid-template-columns:1fr auto;gap:0 4px;padding:4px 6px;border-radius:8px;background:#eef3f2;overflow-wrap:anywhere}
+.pm.done{background:var(--soft)}.pm .sl{grid-column:1/3;font-size:11px;color:var(--mut);display:flex;gap:2px}.pm .sl .x:first-of-type{margin-left:auto}.pm .kc{color:var(--mut)}
+.pm .x{border:0;background:none;color:var(--mut);cursor:pointer;font-size:13px;padding:0 3px;line-height:1}.pm .x:hover{color:var(--ink)}
+.pd .add{border:1px dashed var(--line);background:none;border-radius:8px;padding:4px;color:var(--acc);font:inherit;font-size:12px;cursor:pointer}
+.pd .add.on{background:#eef3f2;border-style:solid}.pd .dt{margin-top:4px}.pd .bar{height:6px}.pform .addm{padding:6px}.pform select,.pform input{max-width:100%}
+.boxes{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-top:14px}
+.mlrow{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dots{display:inline-flex;gap:3px;flex-wrap:wrap}.dots button{border:0;min-width:30px;font:inherit;font-size:11px;border-radius:6px;padding:3px 4px;background:var(--soft);cursor:pointer}.dots button.on{background:var(--acc);color:#fff}.addm .dots button{background:#fff;border:1px solid var(--line);padding:4px 6px;font-size:12px}.addm .dots button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}.boxes{grid-template-columns:1fr}}
+.kset .ksg{border-top:1px solid var(--line);padding:12px 0 2px}.kset .ksg:first-of-type{border-top:0;padding-top:0}
+.kset h3{font-size:13px;font-weight:600;margin:0 0 8px}.kset h3 .hint{font-weight:400;margin-left:4px}
+.kf{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}.fld{display:flex;flex-direction:column;gap:4px}.fld>span{font-size:12px;color:var(--mut)}
+.fld>div{display:flex;align-items:center;gap:6px}.fld em{font-style:normal;font-size:12px;color:var(--mut)}.fld .ly{font-size:12px;color:var(--mut)}
+.kdiv{width:1px;align-self:stretch;background:var(--line)}.kfix>summary{font-size:14px;color:var(--mut)}.kmore{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.kmore>summary{font-size:13px;color:var(--mut)}.wcard{cursor:pointer}.wlist{max-height:320px;overflow:auto;margin-top:6px;cursor:auto;padding-right:14px}.wlist th.r,.wlist td.r{padding-left:14px}.wlist table{width:100%;font-size:14px;border-collapse:collapse}.wlist th{position:sticky;top:0;background:#fff;font-size:12px;font-weight:500;color:var(--mut);text-align:left}.wlist .r{text-align:right}.wlist td{padding:3px 0;border-bottom:1px solid var(--line)}.kst>div{display:flex;flex-direction:column;background:var(--soft);border-radius:10px;padding:8px 12px;min-width:110px}.kst span{font-size:12px;color:var(--mut)}.kst b{font-size:18px}
+.khd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.khd h2{margin:0}
+.kt{border-collapse:collapse;width:auto}.kt td,.kt th{border:0;vertical-align:middle}.kt th{font-size:12px;font-weight:500;color:var(--mut);text-align:left;padding:0 8px 4px 0}.kt td{padding:3px 8px 3px 0}.kt td:first-child{font-size:13px;color:var(--mut);padding-right:14px;white-space:nowrap}
+.gt th.yh{font-size:13px;font-weight:650;color:var(--ink);border-bottom:1px solid var(--line)}.gt tr.gs td{font-size:13px;font-weight:600;color:var(--ink);padding-top:12px}.gt td em{font-style:normal;font-size:12px;color:var(--mut)}.gt td.ut{font-size:13px;color:var(--mut);padding:3px 4px 3px 22px;text-align:right}.gt td.ut.cur{color:var(--ink)}.gt th.r{text-align:right;padding-left:22px;padding-right:4px}.gt th{text-align:left}
+.g2{display:flex;flex-wrap:wrap;gap:0 56px;align-items:flex-start}.gt tr.gs:first-child td{padding-top:0}
+.wkl{display:flex;flex-direction:column}.wkr{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.wkr:last-child{border-bottom:0}.wn{width:170px;flex:none;font-size:13px}.wcs{display:flex;flex-wrap:wrap;gap:6px;flex:1;align-items:center}
+.wc{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border-radius:8px;padding:3px 4px 3px 6px}.wc select{width:auto;padding:4px 2px}.wc i,.wc em{font-style:normal;font-size:12px;color:var(--mut)}
+.kset button.x{border:0;background:none;color:var(--mut);font-size:16px;cursor:pointer;padding:0 4px;line-height:1}.kset button.x:hover{color:#c46b5a}
+.fln{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.fln>div{border-left:4px solid;padding:2px 0 2px 10px;display:flex;flex-direction:column;gap:6px}.fln input{font-weight:600}.fln textarea{font-size:13px;min-height:52px;width:100%}
+@media(max-width:600px){.wkr{flex-wrap:wrap}.wn{width:100%}.kt td:first-child{white-space:normal;padding-right:6px}.kt td{padding-right:4px}.kt input.num{width:62px!important;padding-left:6px;padding-right:4px}}
+.ftx{display:flex;flex-direction:column;gap:10px;margin-top:8px}.fth{display:flex;align-items:center;gap:8px;margin-bottom:4px}.fth .estb{margin:0 0 0 auto}
+textarea.ag{width:100%;resize:none;overflow:hidden;min-height:38px;box-sizing:border-box;line-height:1.4}
+.gstar{color:#d4a21a;font-size:26px;margin-left:4px;text-shadow:0 1px 0 #b8860b33}.bar u.gl{background:#d4a21a;opacity:.9}
+:root{--display:"Literata",Georgia,"Times New Roman",serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{overflow-wrap:break-word}button,input,select,textarea{font:inherit}h1,.card h2{font-family:var(--display)}.card h2{font-size:16px;font-weight:650}.card h2 .sub,.card h2 .seg{font-family:var(--body)}
+.top{display:flex;align-items:center;gap:16px;padding:10px 16px}.top h1{font-size:21px;font-weight:650;line-height:1.25}.top h1 a{color:inherit;text-decoration:none}.top .sub{color:var(--mut);font-size:13px;min-height:18px}
+.beta{font:600 12px var(--body);color:#fff;background:#b5651d;border-radius:6px;padding:2px 6px;vertical-align:middle}
+nav.tabs{gap:4px;margin-left:auto;flex-wrap:nowrap}nav.tabs a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--mut);font-weight:500}nav.tabs a[aria-current]{background:#e3ecea;color:var(--acc)}
+.start{max-width:460px;margin:24px auto}.start .btn{padding:12px 18px;font-size:16px}label.btn{display:inline-block}
+.cnt{width:auto;margin-bottom:12px}.cnt td:not(:first-child),.cnt th:not(:first-child){text-align:right;padding-left:24px}
+.lf{margin:14px 0 0}.lf>span:first-child,.lf>label{display:block;color:var(--mut);font-size:14px;margin-bottom:6px}.lf .hint{margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+input.big{width:100%;height:56px;font-size:24px;font-weight:600;text-align:center;border-radius:12px}
+.bs{display:flex;gap:8px}.bs button,.stp button{flex:1 1 0;min-width:0;min-height:52px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:16px;color:var(--ink);cursor:pointer;padding:6px 4px;touch-action:manipulation}
+.bs button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}.bs button.ghost{background:#eef3f2;border-color:#bcd3d1;color:var(--acc)}
+.stp{display:flex;align-items:center;gap:8px}.stp button{font-size:26px;line-height:1;background:var(--soft)}.stp b{flex:1 1 0;text-align:center;font-size:26px}
+.ldate{padding:10px 12px}.log .mdet{margin-top:18px;border-top:1px solid var(--line);padding-top:8px}.log .mdet summary{padding:8px 0;font-size:16px;margin:0}
+.log .btn.sm{min-height:40px;padding:6px 14px;font-size:15px}.log .addm select,.log .addm input,.log textarea{min-height:46px;font-size:16px}.log .fr{padding:12px 10px;font-size:15px}.log .lnk{padding:8px 0;font-size:14px}
+@media(max-width:700px){
+ main{padding:12px 12px calc(96px + env(safe-area-inset-bottom))}
+ nav.tabs{position:fixed;bottom:0;left:0;right:0;margin:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
+ nav.tabs a{font-size:13px;padding:11px 7px}.toast{bottom:calc(78px + env(safe-area-inset-bottom))}
+ .grid{grid-template-columns:minmax(0,1fr)}.wk{grid-template-columns:1fr 1fr}.log .estb .btn{white-space:nowrap;padding:6px 9px;font-size:14px}
+ .ldate .datef{display:flex;flex-wrap:nowrap;justify-content:center}.ldate .btn.sm{min-height:46px;min-width:44px;padding:4px 10px}.ldate .dpick{padding:9px 12px;min-height:46px;align-items:center}
+ .calpop{width:min(320px,calc(100vw - 48px))}.cd{padding:11px 0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1><a href="#logg">Fitness</a> <span class="beta">BETA</span></h1>
+    <div class="sub" id="sync"></div>
+  </div>
+  <nav class="tabs" id="nav"></nav>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<script>
+/* ---------- program ---------- */
+const C25K=[
+ ['60 s löp / 90 s gång × 8','60 s löp / 90 s gång × 8','60 s löp / 90 s gång × 8'],
+ ['90 s löp / 2 min gång × 6','90 s löp / 2 min gång × 6','90 s löp / 2 min gång × 6'],
+ ['2 × (90 s löp, 90 s gång, 3 min löp, 3 min gång)','2 × (90 s löp, 90 s gång, 3 min löp, 3 min gång)','2 × (90 s löp, 90 s gång, 3 min löp, 3 min gång)'],
+ ['3 löp, 1,5 gång, 5 löp, 2,5 gång, 3 löp, 1,5 gång, 5 löp (min)','3 löp, 1,5 gång, 5 löp, 2,5 gång, 3 löp, 1,5 gång, 5 löp (min)','3 löp, 1,5 gång, 5 löp, 2,5 gång, 3 löp, 1,5 gång, 5 löp (min)'],
+ ['3 × (5 min löp, 3 min gång)','8 min löp, 5 min gång, 8 min löp','20 min löp utan gång'],
+ ['5 löp, 3 gång, 8 löp, 3 gång, 5 löp (min)','10 min löp, 3 min gång, 10 min löp','25 min löp utan gång'],
+ ['25 min löp','25 min löp','25 min löp'],
+ ['28 min löp','28 min löp','28 min löp'],
+ ['30 min löp','30 min löp','30 min löp / 5 km']];
+const HH=[[2.4,2.4,3.2],[2.4,2.4,4],[3.2,2.4,4.8],[3.2,2.4,5.6],[4,3.2,6.4],[4,3.2,7.2],[4.8,3.2,8],[4.8,3.2,10]];
+const PLANS={
+ c25k:{name:'C25K',weeks:9,desc:(w,d)=>C25K[w-1][d-1]},
+ hh10k:{name:'Hal Higdon 10K',weeks:8,desc:(w,d)=>(d===3?'Långpass ':'Lugnt ')+String(HH[w-1][d-1]).replace('.',',')+' km'+(w===8&&d===3?' – 10K!':'')}
+};
+
+const lvl4=(v,t)=>v<t[0]?0:v<t[1]?1:v<t[2]?2:3;
+/* ---------- datum ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+/* dagens datum alltid i svensk tid; uppdateras om appen ligger öppen över midnatt */
+const seDate=t=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm',year:'numeric',month:'2-digit',day:'2-digit'}).format(t);
+let TODAY=seDate(new Date());
+function tick(){const n=seDate(new Date());if(n===TODAY)return;if(UI.logDate===TODAY)UI.logDate=n;if(UI.year===yearOf(TODAY))UI.year=yearOf(n);TODAY=n;soon()}
+const yearOf=s=>+s.slice(0,4);
+const doy=s=>{const d=pd(s);return Math.round((d-new Date(d.getFullYear(),0,1))/864e5)};
+const diy=y=>new Date(y,1,29).getMonth()===1?366:365;
+const MON=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
+const WD=['sön','mån','tis','ons','tors','fre','lör'];
+const nice=s=>{const d=pd(s);return WD[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
+const weekStart=y=>{const d=new Date(y,0,1);const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return ds(d)};
+const weekIdx=(s,y)=>Math.floor(Math.round((pd(s)-pd(weekStart(y)))/864e5)/7);
+const isoWeek=s=>{const d=pd(s);d.setDate(d.getDate()+3-(d.getDay()+6)%7);const w1=new Date(d.getFullYear(),0,4);return 1+Math.round(((d-w1)/864e5-3+(w1.getDay()+6)%7)/7)};
+const ivl=v=>v==null?'':String(v).replace('.',',');
+const num=v=>{if(v===''||v==null)return null;const n=+String(v).replace(',','.').replace(/[−–]/g,'-').replace(/\s/g,'');return isNaN(n)?null:n};
+const fmt=(n,dec=1)=>n==null||isNaN(n)?'–':n.toLocaleString('sv-SE',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+const tsec=t=>{if(!t)return null;const p=String(t).trim().split(':').map(x=>+x.replace(',','.'));if(p.some(isNaN))return null;return p.length===3?p[0]*3600+p[1]*60+p[2]:p.length===2?p[0]*60+p[1]:p[0]*60};
+const stime=s=>{if(s==null)return'–';s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+pad(m):m)+':'+pad(x)};
+const pace=r=>r.km&&r.sec?stime(r.sec/r.km)+'/km':'–';
+
+/* ---------- lagring (databas på kontot, synkas mellan enheter) ---------- */
+const defaults=()=>({
+ goalsY:{},
+ kcal:{h:null,born:null,sex:null,def:250,prot:1.6,alc:{ol:170,vin:120,sprit:150},lvl:[400,0,-300]},
+ foodLabels:['Dålig','Ok','Bra'],
+ foodHelp:['Överätande, eller mycket godis, chips eller kakor','Hämtmat eller pubmat, eller bra mat plus lite godis','Hemlagat med mer grönsaker än ris/pasta, protein, lagom portioner'],
+ wLog:[],
+ points:{v:14,train:1,mil:1,km:5},
+ periods:[],/* poänginställningar som gäller från ett datum; före första gäller grundinställningen */
+ ptsLv:[18,26,33],/* poäng per vecka: nivå 2, mål, topp */
+ pauseDays:3,
+ /* dagspoäng: kolumner −1p,0p,1p,2p; värdet = "från" (tomt = används inte) */
+ dp:{food:[null,1,2,3],alc:[10,1,null,0],steps:[null,0,8000,10000]},
+ wk:[{m:'runs',c:[{op:'>=',v:2,p:2},{op:'<',v:1,p:-2}]},{m:'dry',c:[{op:'>=',v:4,p:1},{op:'>=',v:7,p:2}]},{m:'food3',c:[{op:'>=',v:4,p:1}]},
+  {m:'units',c:[{op:'<=',v:10,p:1},{op:'>',v:10,p:-1}]},{m:'wDelta',c:[{op:'<=',v:-0.2,p:1},{op:'>=',v:0.2,p:-1}]},{m:'sleep',c:[{op:'>=',v:80,p:1}]}],
+ program:{plan:'c25k',w:1,d:1,since:TODAY}
+});
+const clone=o=>JSON.parse(JSON.stringify(o));
+/* viktmål över tid: senaste ändring före datumet gäller */
+/* mål per år */
+function GL(y){const Y=S.settings.goalsY||{};return Y[y]||{}}
+function wGoal(d){const y=yearOf(d),g=GL(y);let r={goal:g.wDream,avg:g.wAvg};const log=(S.settings.wLog||[]).filter(x=>yearOf(x.from)===y&&x.from<=d).sort((a,b)=>a.from<b.from?-1:1);if(log.length){const l=log[log.length-1];r={goal:l.goal,avg:l.avg}}return r}
+function setGoal(y,k,v){const Y=S.settings.goalsY||(S.settings.goalsY={});(Y[y]||(Y[y]={}))[k]=v;save();toast('Sparat');render()}
+function addGoalYear(){const Y=S.settings.goalsY||(S.settings.goalsY={});const ks=Object.keys(Y).map(Number);const n=Math.max(yearOf(TODAY),...ks)+1;Y[n]=clone(Y[n-1]||{});UI.gy=n;save();render();return n}
+function setWGoal(k,v,y){y=y||yearOf(TODAY);const Y=S.settings.goalsY||(S.settings.goalsY={});const g=Y[y]||(Y[y]={});const old=g[k];g[k]=v;if(y===yearOf(TODAY)&&old!=null&&old!==v){const log=S.settings.wLog||(S.settings.wLog=[]);if(!log.some(x=>yearOf(x.from)===y))log.push({from:y+'-01-01',goal:k==='wDream'?old:g.wDream,avg:k==='wAvg'?old:g.wAvg});const e={from:TODAY,goal:g.wDream,avg:g.wAvg};const i=log.findIndex(x=>x.from===TODAY);if(i>=0)log[i]=e;else log.push(e)}save();toast('Sparat');render()}
+function mergeDef(d,o){if(!o||typeof o!=='object'||Array.isArray(o))return o===undefined?d:o;const r={...d};for(const k in o)r[k]=d&&typeof d[k]==='object'&&d[k]&&!Array.isArray(d[k])?mergeDef(d[k],o[k]):o[k];return r}
+function CFG(d){let c=S.settings;for(const p of [...(S.settings.periods||[])].sort((a,b)=>a.from<b.from?-1:1))if(d&&p.from<=d)c=p;return c}
+/* teoretisk maxpoäng per vecka: 3 löppass à 5 km */
+function maxPts(cf){const D=cf.dp||{};let d=0;for(const k of ['food','alc','steps']){let mx=null;(D[k]||[]).forEach((f,i)=>{if(f!=null)mx=Math.max(mx??-9,i-1)});d+=Math.max(0,mx??0)*7}
+ const P=cf.points||{};const tr=3*(P.train??1);const km=P.km?Math.floor(15/P.km)*(P.mil||0):0;
+ const RG={runs:[0,3],sessions:[0,3],dry:[0,7],units:[0,100],food3:[0,7],food1:[0,7],steps:[0,30000],wAvg:[40,120],wDelta:[-3,3],wYoY:[-10,10],sleep:[0,100]};let w=0;
+ for(const g of cf.wk||[]){const r=RG[g.m]||[0,100];const cand=[r[0],r[1]];(g.c||[]).forEach(c=>{if(c.v==null)return;const e=Number.isInteger(c.v)?1:0.1;cand.push(c.v,c.v-e,c.v+e)});
+  let best=0;for(const v of cand){if(v<r[0]||v>r[1])continue;best=Math.max(best,(g.c||[]).filter(c=>c.v!=null&&c.p&&cmpv(v,c.op,c.v)).reduce((a,c)=>a+c.p,0))}w+=best}
+ return d+tr+km+w}
+let S={days:{},runs:[],settings:defaults(),foods:[],meals:[],boxes:[],hist:{}};
+const ARCH={days:{},runs:[]},LIVE={days:{},runs:{}};
+let DB=null;const loaded={};let dbErr='';
+function rebuild(){
+ S.days={...ARCH.days,...LIVE.days};
+ const m={};ARCH.runs.forEach(r=>m[r.id]=r);Object.values(LIVE.runs).forEach(r=>m[r.id]=r);
+ S.runs=Object.values(m).filter(r=>!r.deleted);
+}
+let nSave=0;
+/* data===null tar bort; med fields skrivs bara de fälten (fält som saknas i data tas bort) */
+function put(path,data,fields){if(!DB){toast('Inte inloggad – inget sparat');return}if(fields&&!fields.length)return;
+ nSave++;setSync();(data===null?DB.del(path):DB.set(path,clone(data),fields)).catch(e=>{toast('Kunde inte spara – försök igen');console.warn(e)}).finally(()=>{nSave--;setSync()})}
+function setSync(){const el=document.getElementById('sync');if(el)el.textContent=!navigator.onLine?(nSave?'Offline · sparas när du är online':'Offline'):nSave?'Sparar…':'v'+isoWeek(TODAY)}
+const save=()=>put('app/settings',S.settings);
+const day=d=>S.days[d]||{};
+/* finns dagen redan skickas bara fälten som ändrats, så att en annan enhets ändringar blir kvar; annars hela dagen (med arkivets fält) */
+function writeDay(d,o){const p=LIVE.days[d];S.days[d]=o;LIVE.days[d]=o;
+ put('days/'+d,o,p?[...new Set([...Object.keys(p),...Object.keys(o)])].filter(k=>JSON.stringify(p[k])!==JSON.stringify(o[k])):null)}
+function setDay(d,k,v){const o=clone(day(d));if(v==null||v==='')delete o[k];else o[k]=v;if(k==='u'){delete o.dry}if(k==='f'){delete o.fo}writeDay(d,o);toast('Sparat');render()}
+function writeRun(r){LIVE.runs[r.id]=r;rebuild();put('sessions/'+r.id,r)}
+let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1400)}
+/* rendera inte om medan man skriver i ett fält */
+let rq=false,ptr=false;document.addEventListener('pointerdown',()=>{ptr=true},true);document.addEventListener('pointerup',()=>{ptr=false;if(rq)setTimeout(soon,60)},true);document.addEventListener('pointercancel',()=>{ptr=false},true);
+function soon(){if(ptr){rq=true;return}const a=document.activeElement;if(a&&a.closest&&a.closest('#app')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.type!=='range'){rq=true;return}rq=false;render()}
+document.addEventListener('focusout',()=>{if(rq)setTimeout(soon,0)});
+/* data från Firestore (users/<uid>/fitness/data/…). Inget visas eller kan sparas förrän inställningar, arkiv, dagar och pass är hämtade */
+let unsub=[];const RAW={};
+const ready=()=>['settings','archive','days','runs'].every(k=>loaded[k]);
+function stopData(){unsub.forEach(f=>f());unsub=[];DB=null;dbErr='';for(const k in loaded)delete loaded[k];for(const k in RAW)delete RAW[k];
+ ARCH.days={};ARCH.runs=[];LIVE.days={};LIVE.runs={};S.settings=defaults();S.foods=[];S.meals=[];S.boxes=[];S.hist={};S.fL=S.mL=S.bL=0;UI.runDraft=UI.meal=UI.box=UI.dayAdd=UI.imp=null;UI.first=false;rebuild()}
+function startData(db){DB=db;
+ const fail=e=>{dbErr=e&&e.code==='permission-denied'?'Databasen nekar åtkomst. Lägg till raderna för Fitness i Firestore-reglerna och öppna appen igen.':'Databasen kan inte läsas ('+((e&&e.code)||'okänt fel')+').';console.warn(e);render()};
+ const doc=(path,fn)=>unsub.push(db.watchDoc(path,(d,cache)=>{if(d)RAW[path]=clone(d);else delete RAW[path];fn(d?clone(d):null,cache);soon()},fail));
+ doc('app/settings',(d,c)=>{if(d)S.settings=mergeDef(defaults(),d);if(d||!c)loaded.settings=1});
+ doc('archive/2026',(d,c)=>{ARCH.days=d&&d.days||{};ARCH.runs=d&&d.runs||[];if(d||!c)loaded.archive=1;rebuild()});
+ const list=(k,f)=>doc('app/'+k,(d,c)=>{S[k]=d&&d.items||[];if(!c)S[f]=1});
+ list('foods','fL');list('meals','mL');list('boxes','bL');
+ doc('app/hist',d=>{S.hist=d&&d.years||{}});
+ unsub.push(db.watchCol('days',(m,c)=>{LIVE.days=m;if(!c||Object.keys(m).length)loaded.days=1;rebuild();soon()},fail));
+ unsub.push(db.watchCol('sessions',(m)=>{LIVE.runs=m;loaded.runs=1;rebuild();soon()},fail));
+}
+
+/* ---------- säkerhetskopia och inläsning ---------- */
+const canon=v=>Array.isArray(v)?'['+v.map(canon).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}':JSON.stringify(v);
+const under=(D,c)=>Object.keys(D).filter(p=>p.startsWith(c+'/'));
+function countDocs(D){const A=D['archive/2026']||{},it=p=>((D[p]||{}).items||[]),dd=new Set([...Object.keys(A.days||{}),...under(D,'days').map(p=>p.slice(5))]);
+ const rr={};(A.runs||[]).forEach(r=>rr[r.id]=r);under(D,'sessions').forEach(p=>rr[p.slice(9)]=D[p]);
+ return[['Dagar totalt',dd.size],['– i arkivet',Object.keys(A.days||{}).length],['– egna dagar',under(D,'days').length],['Pass',Object.values(rr).filter(r=>!r.deleted).length],
+  ['Livsmedel',it('app/foods').length],['Sparade måltider',it('app/meals').length],['Loggade måltider',under(D,'days').reduce((a,p)=>a+(D[p].meals||[]).length,0)],['Matlådor i kyl/frys',it('app/boxes').length]]}
+function allDocs(){const D={...RAW};for(const d in LIVE.days)D['days/'+d]=LIVE.days[d];for(const r in LIVE.runs)D['sessions/'+r]=LIVE.runs[r];return D}
+function backup(){const D=allDocs();const b=new Blob([JSON.stringify({app:'fitness',format:1,exported:new Date().toISOString(),docs:D})],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='fitness-'+TODAY+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const OKPATH=/^(app\/(settings|foods|meals|boxes|hist)|archive\/2026|days\/\d{4}-\d{2}-\d{2}|sessions\/[\w-]+)$/;
+async function pickImport(file){if(!file)return;UI.imp={msg:'Läser…'};render();
+ try{const j=JSON.parse(await file.text());if(j.app!=='fitness'||!j.docs||!j.docs['app/settings'])throw 0;const bad=Object.keys(j.docs).filter(p=>!OKPATH.test(p));if(bad.length)throw 0;UI.imp={docs:j.docs}}
+ catch(e){UI.imp={msg:'Filen är inte en datafil från Fitness.'};render();return}
+ try{const now=await DB.readAll();UI.imp.diff=Object.keys(UI.imp.docs).filter(p=>now[p]&&canon(now[p])!==canon(UI.imp.docs[p])).length}
+ catch(e){UI.imp={msg:'Databasen kan inte nås just nu. Försök igen när du är online.'};console.warn(e)}render()}
+async function runImport(){const I=UI.imp;if(!I||I.busy)return;I.busy=true;I.msg='Läser in…';render();
+ try{await DB.writeAll(I.docs);const now=await DB.readAll();I.now=now;I.wrong=Object.keys(I.docs).filter(p=>!now[p]||canon(now[p])!==canon(I.docs[p]));I.done=true;I.msg=''}
+ catch(e){I.msg='Inläsningen avbröts ('+((e&&e.code)||'fel')+'). Försök igen, det går bra att läsa in samma fil flera gånger.';console.warn(e)}
+ I.busy=false;render()}
+function importBox(){const I=UI.imp;const pick=`<label class="btn pri">Välj datafil<input type="file" accept=".json,application/json" hidden onchange="pickImport(this.files[0]);this.value=''"></label>`;
+ if(!I||!I.docs)return`${pick}${I?`<p>${esc(I.msg)}</p>`:''}`;
+ const a=countDocs(I.docs),b=I.done?countDocs(I.now):null;
+ return`<table class="cnt"><tr><th></th><th>Filen</th>${b?'<th>Databasen</th>':''}</tr>${a.map(([l,n],i)=>`<tr><td>${l}</td><td>${n}</td>${b?`<td class="st ${b[i][1]===n?'ok':'no'}">${b[i][1]}${b[i][1]===n?' ✓':''}</td>`:''}</tr>`).join('')}</table>
+ ${I.done?`<p class="st ${I.wrong.length?'no':'ok'}"><b>${I.wrong.length?I.wrong.length+' dokument stämmer inte: '+esc(I.wrong.slice(0,5).join(', ')):'Allt är inläst och stämmer med filen.'}</b></p><button class="btn" onclick="UI.imp=null;UI.first=false;go('logg')">Klar</button>`
+  :`${I.diff?`<p class="st no">${I.diff} dokument finns redan med annat innehåll och skrivs över.</p>`:''}${I.msg?`<p>${esc(I.msg)}</p>`:''}<div class="row"><button class="btn pri" ${I.busy?'disabled':''} onclick="runImport()">Läs in</button><button class="btn" ${I.busy?'disabled':''} onclick="UI.imp=null;render()">Avbryt</button></div>`}`}
+function dataCard(){return`<div class="card wide kset"><h2>Data</h2><div class="row" style="margin-top:0"><button class="btn" onclick="backup()">Ladda ner säkerhetskopia</button></div>
+ <details class="kfix" ${UI.imp?'open':''}><summary>Läs in datafil</summary><div style="margin-top:10px">${importBox()}</div></details>
+ <p class="hint" style="margin:14px 0 0">${esc(S.email||'')} · <button class="lnk" onclick="FB.logout()">Logga ut</button><br>Fitness ${APP_VERSION} · <a class="hint" href="https://github.com/kittykatten/fitness/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Versionshistorik</a></p></div>`}
+
+/* ---------- härledda värden ---------- */
+const isDry=o=>o.dry!=null?o.dry:(o.u!=null?o.u===0:null);
+const foodOk=o=>o.f!=null?o.f>=2:(o.fo!=null?o.fo:null);
+const PCOL=['#8f3b30','#c46b5a','#a8c9a0','#3f7d5a'];/* −1p … 2p */
+function dpIdx(arr,v){if(v==null||!arr)return null;let bi=null,bf=null;arr.forEach((f,i)=>{if(f!=null&&f<=v&&(bf==null||f>=bf)){bi=i;bf=f}});return bi}
+const dpPts=(arr,v)=>{const i=dpIdx(arr,v);return i==null?0:i-1};
+const alcVal=o=>{const dr=isDry(o);return dr===true?0:o.u!=null?o.u:null};
+const foodVal=o=>o.f?Math.min(3,o.f):o.fo===true?2:o.fo===false?1:null;
+/* legend: [färg, intervall + poäng] sorterat på 'från' */
+function dpLegend(arr,unit){const e=arr.map((f,i)=>[f,i]).filter(x=>x[0]!=null).sort((a,b)=>a[0]-b[0]);const n=v=>v.toLocaleString('sv-SE');
+ return e.map(([f,i],k)=>{const nx=e[k+1];const r=nx?(nx[0]-1>f?n(f)+'–'+n(nx[0]-1):n(f)):n(f)+'+';return[PCOL[i],r+(unit||'')+' ('+(i-1)+'p)']})}
+const GSLEEP=[60,80,90];/* Garmins kategorier: dålig <60, ok 60–79, bra 80–89, utmärkt 90+ */
+const runsIn=(y,upto)=>S.runs.filter(r=>r.type==='lop'&&yearOf(r.date)===y&&(!upto||r.date<=upto)).sort((a,b)=>a.date<b.date?-1:1);
+const bmiCap=()=>{const h=(S.settings.kcal||{}).h;return h?Math.round(25*(h/100)**2*10)/10:null};
+/* veckosnitt under BMI-gränsen: hela veckor (ISO, torsdagen avgör året) med minst en vägning */
+function wWeeks(y,up){const cap=bmiCap();if(!cap)return null;const end=up||y+'-12-31';let m=addD(y+'-01-01',-((pd(y+'-01-01').getDay()+6)%7)),n=0,u=0;
+ for(;addD(m,6)<=end&&addD(m,6)<TODAY;m=addD(m,7)){if(yearOf(addD(m,3))!==y)continue;const v=[];for(let i=0;i<7;i++){const o=day(addD(m,i));if(o.w!=null)v.push(o.w)}if(!v.length)continue;n++;if(v.reduce((a,b)=>a+b,0)/v.length<=cap)u++}
+ return{cap,n,u,pct:n?Math.round(u/n*100):null}}
+function daysOf(y,upto){const out=[];let d=y+'-01-01';const end=upto||y+'-12-31';while(d<=end&&yearOf(d)===y){out.push([d,day(d)]);d=addD(d,1)}return out}
+function asOfFor(y){const end=y+'-12-31';if(TODAY>end)return end;if(TODAY<y+'-01-01')return null;return TODAY}
+function stats(y,upto){
+ const dd=upto?daysOf(y,upto):[];const rr=upto?runsIn(y,upto):[];
+ const ws=dd.map(x=>x[1].w).filter(v=>v!=null);
+ const stp=dd.map(x=>x[1].st).filter(v=>v!=null);
+ const drinkDays=dd.filter(x=>isDry(x[1])===false).length;
+ return{runs:rr.length,km:rr.reduce((a,r)=>a+(r.km||0),0),dry:dd.filter(x=>isDry(x[1])===true).length,drinkDays,
+  food:dd.filter(x=>foodOk(x[1])===true).length,units:dd.reduce((a,x)=>a+(x[1].u||0),0),nic:dd.filter(x=>x[1].nf===true).length,
+  wAvg:ws.length?ws.reduce((a,b)=>a+b,0)/ws.length:null,steps:stp.length?stp.reduce((a,b)=>a+b,0)/stp.length:null,
+  longest:Math.max(0,...rr.map(r=>r.km||0)),n:dd.length};
+}
+function weekly(y,fn){/* fn(daysArray)->value per vecka */
+ const n=weekIdx(y+'-12-31',y)+1;const buckets=Array.from({length:n},()=>[]);
+ for(const [d,o] of daysOf(y))buckets[weekIdx(d,y)].push([d,o]);return buckets.map((b,i)=>({i,days:b,v:fn(b,i)}));
+}
+
+/* ---------- program ---------- */
+function progIdx(p){return(p.w-1)*3+(p.d-1)}
+function progRuns(){return S.runs.filter(r=>r.prog&&PLANS[r.prog.plan]).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:progIdx(a.prog)-progIdx(b.prog))}
+/* senaste omgången av ett program: ny omgång när passnumret går bakåt */
+function progRound(plan){let m={},prev=-1;for(const r of progRuns().filter(r=>r.prog.plan===plan)){const i=progIdx(r.prog);if(i<prev)m={};m[i]=r.date;prev=i}return m}
+function nextSession(){
+ const rr=progRuns();if(!rr.length)return null;const l=rr[rr.length-1].prog,plan=PLANS[l.plan],idx=progIdx(l)+1;
+ if(idx>=plan.weeks*3)return{finished:true,plan:l.plan};
+ const w=Math.floor(idx/3)+1,d=idx%3+1;return{plan:l.plan,w,d,desc:plan.desc(w,d)};
+}
+
+/* ---------- UI-tillstånd ---------- */
+const UI={loading:true,view:'logg',year:yearOf(TODAY),logDate:TODAY,heat:'food',editRun:null,runDraft:null,cmp:'days'};
+function go(v){if(location.hash!=='#'+v)location.hash=v;else setView()}
+const VIEWS=[['logg','Logga'],['over','Översikt'],['lop','Träning'],['mat','Mat'],['inst','Inställningar']];
+function setView(){const v=location.hash.slice(1);UI.view=VIEWS.some(x=>x[0]===v)?v:'logg';UI.editRun=null;render();scrollTo(0,0)}
+addEventListener('hashchange',setView);
+function nav(){document.getElementById('nav').innerHTML=S.auth!=='in'||!ready()||UI.first?'':VIEWS.map(([k,l])=>`<a href="#${k}"${UI.view===k?' aria-current="page"':''}>${l}</a>`).join('')}
+
+/* ---------- datumfält (ÅÅÅÅ-MM-DD) ---------- */
+function okDate(v){const m=String(v).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(!m){toast('Skriv datum som ÅÅÅÅ-MM-DD');return null}return m[1]+'-'+pad(+m[2])+'-'+pad(+m[3])}
+const relD=v=>v===TODAY?'I dag':v===addD(TODAY,-1)?'I går':v===addD(TODAY,1)?'I morgon':'';
+function dateField(v,cb){const C=UI.cal&&UI.cal.cb===cb?UI.cal:null;return`<span class="datef"><button class="btn sm" onclick="UI.cal=null;${cb}(addD('${v}',-1))" aria-label="Föregående dag">‹</button><button class="dpick${v===TODAY?' istoday':''}${C?' open':''}" onclick="UI.cal=UI.cal&&UI.cal.cb==='${cb}'?null:{cb:'${cb}',m:'${v.slice(0,7)}'};render()"><span class="dwd">${WD[pd(v).getDay()]}</span> <b>${v}</b></button><button class="btn sm" onclick="UI.cal=null;${cb}(addD('${v}',1))" aria-label="Nästa dag">›</button>${v===TODAY?'':`<button class="btn sm today" onclick="UI.cal=null;${cb}(TODAY)">I dag</button>`}${C?calPop(v,C):''}</span>`}
+function calPop(v,C){const [y,m]=C.m.split('-').map(Number);const first=new Date(y,m-1,1),off=(first.getDay()+6)%7,n=new Date(y,m,0).getDate();
+ const mv=k=>{const d=new Date(y,m-1+k,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)};
+ let c='';for(let i=0;i<off;i++)c+='<span></span>';
+ for(let i=1;i<=n;i++){const d=y+'-'+pad(m)+'-'+pad(i);const cl=(d===v?' sel':'')+(d===TODAY?' tod':'')+(S.days[d]&&Object.keys(S.days[d]).length?' has':'');c+=`<button class="cd${cl}" onclick="UI.cal=null;${C.cb}('${d}')">${i}</button>`}
+ return`<div class="calpop" onclick="event.stopPropagation()"><div class="calh"><button class="btn sm" onclick="UI.cal.m='${mv(-1)}';render()">‹</button><b>${MONL[m-1]} ${y}</b><button class="btn sm" onclick="UI.cal.m='${mv(1)}';render()">›</button></div>
+ <div class="calg">${['mån','tis','ons','tor','fre','lör','sön'].map(w=>`<span class="cw">${w}</span>`).join('')}${c}</div>
+ <div class="calf"><button class="btn sm today" onclick="UI.cal=null;${C.cb}(TODAY)">I dag</button><button class="btn sm" onclick="UI.cal=null;render()">Stäng</button></div></div>`}
+document.addEventListener('click',e=>{if(UI.cal&&!e.target.closest('.datef')){UI.cal=null;render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.cal){UI.cal=null;render()}});
+const MONL=['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'];
+function setLogDate(v){if(v)UI.logDate=v;render()}
+function setRunDate(v){if(v)RD().date=v;render()}
+
+/* ---------- poäng ---------- */
+const MET={runs:'Löppass',sessions:'Träningspass',dry:'Alkoholfria dagar',units:'Enheter per vecka',food3:'Matdagar, ok eller bra',food1:'Matdagar, dåliga',steps:'Steg, snitt/dag',wAvg:'Vikt, veckosnitt',wDelta:'Vikt mot förra veckan',wYoY:'Vikt mot samma vecka i fjol',sleep:'Sömn, veckosnitt'};
+const MONO={runs:1,sessions:1,dry:1,food3:1,food1:1,units:1};
+const NEG={'>=':'<','<=':'>','>':'≤','<':'≥'};
+const cmpv=(v,op,t)=>op==='>='?v>=t:op==='<='?v<=t:op==='>'?v>t:v<t;
+const fv=v=>String(v).replace('.',',').replace('-','−');
+/* sjukdag räknas inte för träningsmål, semesterdag inte för alkohol; från N sjukdagar pausas stegmål */
+const EXC={runs:'sick',sessions:'sick',dry:'vac',units:'vac'};
+function condV(g,c,m,cf){if(g.m==='steps'&&m.sick>=((cf||S.settings).pauseDays??3))return null;const e=EXC[g.m]?m[EXC[g.m]]||0:0;if(!e)return c.v;
+ const v=Math.round(c.v*(7-e)/7);if((c.op==='>='||c.op==='>')&&v<=0&&c.p>0)return null;if(c.op==='<'&&v<=0)return null;return v}
+function wkEval(m,ongoing,cf){cf=cf||S.settings;const hits=[];let bonus=0;
+ for(const g of cf.wk||[]){const v=m[g.m];if(v==null)continue;
+  for(const c of g.c||[]){if(c.v==null||!c.p)continue;const cv=condV(g,c,m,cf);if(cv==null)continue;const r=cmpv(v,c.op,cv);if(!r)continue;
+   if(ongoing&&MONO[g.m]&&(c.op==='<'||c.op==='<='))continue;
+   hits.push({m:g.m,l:MET[g.m]+' '+OPS[c.op]+' '+fv(cv),p:c.p});bonus+=c.p}}
+ return{hits,bonus}}
+const OPS={'>=':'≥','<=':'≤','>':'>','<':'<'};
+function dayParts(o,cf){const D=(cf||S.settings).dp;const fv_=foodVal(o),av=alcVal(o);
+ return{f:fv_==null?0:dpPts(D.food,fv_),a:av==null||o.sem?0:dpPts(D.alc,av),st:o.st==null?0:dpPts(D.steps,o.st)}}
+function trainPts(list,cf){return new Set(list.map(r=>r.date)).size*((cf||S.settings).points.train??1)}
+function weekMetrics(mon,upto){
+ const end=addD(mon,6),lim=upto&&upto<end?upto:end;const dd=[];for(let i=0;i<7;i++){const d=addD(mon,i);if(d<=lim)dd.push(day(d))}
+ const ses=S.runs.filter(r=>r.date>=mon&&r.date<=lim);
+ /* vikt och sömn loggas på morgonen: ta med dagen efter, inom veckan */
+ const lim2=upto&&addD(upto,1)<end?addD(upto,1):end;const dm=[];for(let i=0;i<7;i++){const d=addD(mon,i);if(d<=lim2)dm.push(day(d))}
+ const ws=dm.map(o=>o.w).filter(v=>v!=null);const wAvg=ws.length?ws.reduce((a,b)=>a+b,0)/ws.length:null;
+ const pw=[];for(let i=1;i<=7;i++){const o=day(addD(mon,-i));if(o.w!=null)pw.push(o.w)}const pAvg=pw.length?pw.reduce((a,b)=>a+b,0)/pw.length:null;
+ const st=dd.map(o=>o.st).filter(v=>v!=null);
+ const m={runs:ses.filter(r=>r.type==='lop').length,sessions:ses.length,dry:dd.filter(o=>!o.sem&&isDry(o)===true).length,units:dd.reduce((a,o)=>a+(o.sem?0:(o.u||0)),0),
+  wYoY:(()=>{if(wAvg==null)return null;const lm=addD(weekStart(yearOf(mon)-1),weekIdx(mon,yearOf(mon))*7);const v=[];for(let i=0;i<7;i++){const o=day(addD(lm,i));if(o.w!=null)v.push(o.w)}return v.length?wAvg-v.reduce((a,b)=>a+b,0)/v.length:null})(),food3:dd.filter(o=>foodOk(o)===true).length,food1:dd.filter(o=>o.f===1).length,
+  sick:dd.filter(o=>o.sj).length,vac:dd.filter(o=>o.sem).length,
+  steps:st.length?st.reduce((a,b)=>a+b,0)/st.length:null,sleep:(()=>{const v=dm.map(o=>o.s).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null})(),wAvg,wDelta:wAvg!=null&&pAvg!=null?wAvg-pAvg:null};
+ return{m,dd,ses:ses.sort((a,b)=>a.date<b.date?-1:1)};
+}
+function weekDetail(mon,upto){const{m,dd,ses}=weekMetrics(mon,upto);const cf=CFG(mon);
+ const parts=dd.map(o=>dayParts(o,cf)),pf=parts.reduce((x,p)=>x+p.f,0),pa=parts.reduce((x,p)=>x+p.a,0),ps=parts.reduce((x,p)=>x+p.st,0);const day_=pf+pa+ps,train=trainPts(ses,cf);
+ let{hits,bonus}=wkEval(m,!!upto&&upto<addD(mon,6),cf);
+ const km=ses.filter(r=>r.type==='lop').reduce((a,r)=>a+(r.km||0),0),PP=cf.points||{};if(PP.km&&PP.mil){const n=Math.floor(km/PP.km);if(n){hits.push({m:'km',l:fmt(km)+' km',p:n*PP.mil});bonus+=n*PP.mil}}
+ const off=Math.min(7,m.sick+m.vac),lv=(cf.ptsLv||[10,20,28]).map(v=>Math.round(v*(7-off)/7));
+ return{m,day:day_,pf,pa,ps,train,bonus,hits,total:day_+train+bonus,lv,off}}
+
+const PLC=['#c46b5a','#e0aa6c','#4f8f6a','#d4a21a'];const ptsLevel=(t,lv)=>t<lv[0]?0:t<lv[1]?1:t<lv[2]?2:3;
+function weekPts(mon,upto){return weekDetail(mon,upto).total}
+function weekPtsYear(y){const n=weekIdx(y+'-12-31',y)+1;const ws=weekStart(y);const up=asOfFor(y);const has=Object.keys(S.days).some(k=>k.startsWith(y+'-'));const out=[];for(let i=0;i<n;i++){const mon=addD(ws,i*7);out.push(up&&has&&mon<=up?weekDetail(mon,up):null)}return out}
+
+/* ---------- veckoöversikt ---------- */
+function weekSummary(ref){
+ const k=(pd(ref).getDay()+6)%7;const mon=addD(ref,-k);const days=[];for(let i=0;i<7;i++)days.push(addD(mon,i));
+ const g=GL(yearOf(ref));
+ const dd=days.map(d=>[d,day(d)]);const logged=dd.filter(([d,o])=>d<=ref);const left=7-logged.length;
+ const runs=S.runs.filter(r=>r.type==='lop'&&r.date>=mon&&r.date<=days[6]);
+ const train=S.runs.filter(r=>r.type!=='lop'&&r.date>=mon&&r.date<=days[6]).length;
+ const dry=logged.filter(([d,o])=>!o.sem&&isDry(o)===true).length,food=logged.filter(([d,o])=>foodOk(o)===true).length;
+ const units=logged.reduce((a,[d,o])=>a+(o.sem?0:(o.u||0)),0),nic=logged.filter(([d,o])=>o.nf===true).length;
+ const ws=dd.map(([d,o])=>o.w).filter(v=>v!=null);const wAvg=ws.length?ws.reduce((a,b)=>a+b,0)/ws.length:null;
+ const st=logged.map(([d,o])=>o.st).filter(v=>v!=null);const stAvg=st.length?st.reduce((a,b)=>a+b,0)/st.length:null;const sl=dd.filter(([d])=>d<=addD(ref,1)).map(([d,o])=>o.s).filter(v=>v!=null);const slAvg=sl.length?sl.reduce((a,b)=>a+b,0)/sl.length:null;
+ const wd=weekDetail(mon,ref),ptsPrev=weekPts(addD(mon,-7));
+ const WK=CFG(mon).wk||[];const rowOf=k=>WK.find(x=>x.m===k);
+ const pts=p=>(p>0?'+':p<0?'−':'')+Math.abs(p);
+ const wtxt=(()=>{const pw=[];for(let i=1;i<=7;i++){const o=day(addD(mon,-i));if(o.w!=null)pw.push(o.w)}if(wAvg==null||!pw.length)return'';const dlt=wAvg-pw.reduce((a,b)=>a+b,0)/pw.length;let t=(dlt>0?'+':dlt<0?'−':'±')+fmt(Math.abs(dlt))+' mot förra veckan';const ly=[];const lm=addD(weekStart(yearOf(mon)-1),weekIdx(mon,yearOf(mon))*7);for(let i=0;i<7;i++){const o=day(addD(lm,i));if(o.w!=null)ly.push(o.w)}if(ly.length){const d2=wAvg-ly.reduce((a,b)=>a+b,0)/ly.length;t+='<br>'+(d2>0?'+':d2<0?'−':'±')+fmt(Math.abs(d2))+' mot samma vecka i fjol'}return t})();
+ const wkP=ks=>{const h=wd.hits.filter(x=>ks.includes(x.m));return WK.some(g=>ks.includes(g.m))||h.length?h.reduce((a,x)=>a+x.p,0):null};
+ const pBox=(t,v,p,ex,cls)=>`<div><div class="t">${t}</div><div class="n">${v}</div>${p!=null?`<div class="hint"><b class="st ${p<0?'no':p>0?'ok':''}">${pts(p)} p</b></div>`:''}${ex?`<div class="hint">${ex}</div>`:''}</div>`;
+ const fl=logged.map(([d,o])=>foodVal(o)).filter(v=>v!=null);const fAvg=fl.length?fl.reduce((a,b)=>a+b,0)/fl.length:null;
+ const pos=wd.hits.filter(x=>x.p>0).reduce((a,x)=>a+x.p,0),neg=wd.hits.filter(x=>x.p<0).reduce((a,x)=>a+x.p,0);
+ const A=[
+  ...(()=>{const W=ks=>wkP(ks)||0;
+   const tb=(t,v,dp,ks,ex)=>{const w=W(ks),tot=(dp||0)+w;const br=dp!=null&&w?`<div class="hint">dag ${pts(dp)} · vecka ${pts(w)}</div>`:'';
+    return`<div><div class="t">${t}</div><div class="n">${v}</div>${ex?`<div class="hint">${ex}</div>`:''}<div class="hint"><b class="st ${tot<0?'no':tot>0?'ok':''}">${pts(tot)} p</b></div>${br}</div>`};
+   return[tb('Mat, snittnivå',fmt(fAvg),wd.pf,['food3','food1']),
+    tb('Alkohol',`${dry} <span class="hint">nyktra dagar</span>`,wd.pa,['dry','units'],units+' enheter'),
+    tb('Steg, snitt',stAvg==null?'–':Math.round(stAvg).toLocaleString('sv-SE'),wd.ps,['steps']),
+    tb('Träning',`${runs.length} <span class="hint">löppass${train?' + '+train+' annat':''}</span>`,wd.train,['runs','sessions','km']),
+    tb('Vikt, veckosnitt',fmt(wAvg),null,['wAvg','wDelta','wYoY'],wtxt),
+    tb('Sömn, snitt',fmt(slAvg,1),null,['sleep'])]})()];
+ const C=[pBox('Matdagar, ok eller bra',food,null),pBox('Nikotinfria dagar',nic,null)];
+ const el=7-left,need=Math.floor(wd.lv[1]*el/7),need2=Math.floor(wd.lv[0]*el/7),need3=Math.floor(wd.lv[2]*el/7),mx=Math.max(1,Math.round(wd.lv[2]*50/33)),pc=v=>Math.max(0,Math.min(100,v/mx*100));
+ const gold=wd.total>=wd.lv[2],bc=wd.total>=need3?'gold':wd.total>=need?'var(--good)':wd.total>=need2?'var(--warn)':'var(--bad)';
+ return{pts:`<div class="card"><h2>Poäng <span class="sub">v${isoWeek(mon)}</span></h2>
+  <div class="kpi"><span class="v">${wd.total}</span>${gold?'<span class="gstar" title="Guldstjärna">★</span>':''}<span class="g">mål ${wd.lv[1]}</span></div>
+  <div class="bar" style="margin-top:8px"><i class="${bc==='gold'?'gold':''}" style="width:${pc(wd.total)}%;${bc==='gold'?'':'background:'+bc}"></i>${left?`<s style="left:${pc(need)}%" title="Takt för målet i dag: ${need}"></s>`:''}<u style="left:${pc(wd.lv[1])}%"></u></div>
+  <div class="hint" style="margin-top:8px">förra veckan ${ptsPrev}</div></div>`,
+ kcal:`<div class="card kcard"><h2>Kalorier <span class="sub">v${isoWeek(mon)}</span></h2>${kcalBox(ref)}</div>`,
+ week:`<h2>Veckan <span class="sub">v${isoWeek(mon)} · ${nice(mon)} – ${nice(days[6])}${wd.m.sick?` · sjuk ${wd.m.sick} d`:''}${wd.m.vac?` · semester ${wd.m.vac} d`:''}</span></h2>
+ <div class="wk">${A.join('')}</div><div class="wk" style="margin-top:10px">${C.join('')}</div>`};
+}
+
+/* ---------- LOGGA ---------- */
+function stepsYear(d){const y=yearOf(d),G=GL(y).steps;if(!G)return'';
+ const done=daysOf(y,d).reduce((a,[k,o])=>a+(o.st||0),0),tot=G*diy(y),pace=G*(doy(d)+1);const f=n=>Math.round(n).toLocaleString('sv-SE');
+ const rate=done/(doy(d)+1);const at=rate>0?addD(y+'-01-01',Math.ceil(tot/rate)-1):null;
+ return`<div class="card wide"><h2>Steg ${y} <span class="sub">${f(done)} av ${f(tot)}</span></h2><div class="bar"><i style="width:${Math.min(100,done/tot*100)}%;background:var(--acc)"></i><u style="left:${Math.min(100,pace/tot*100)}%"></u></div>
+ ${done>=tot?'<div class="st ok">I mål!</div>':at?`<div class="hint">I mål <span class="st ${at<=y+'-12-31'?'ok':'no'}">${at}</span></div>`:''}</div>`}
+/* talfält på Logga: orimliga värden sparas inte, tomt fält tar bort värdet */
+const LIM={w:['Vikt',30,200],s:['Sömnpoäng',0,100],st:['Steg',0,100000]};
+function logNum(d,k,el){const t=el.value.trim(),[n,lo,hi]=LIM[k];let v=num(t);
+ if(t!==''&&(v==null||v<lo||v>hi)){toast(`${n}: ${lo}–${hi.toLocaleString('sv-SE')}`);const o=day(d)[k];el.value=k==='w'?(o==null?'':fmt(o)):(o??'');return}
+ if(v!=null)v=k==='w'?Math.round(v*10)/10:Math.round(v);setDay(d,k,v)}
+/* tryck på det valda igen tar bort valet */
+function pick(d,k,v){setDay(d,k,day(d)[k]===v?null:v)}
+const DRINKS=[['ol','Öl'],['vin','Vin, cider'],['sprit','Sprit, drink']];
+function drinkRow(y){const g=day(y);if(!((g.u||0)>0))return'';const cur=g.drink||'ol';
+ return`<div class="lf"><span>Mest</span><div class="bs">${DRINKS.map(([k,l])=>`<button class="${cur===k?(g.drink?'on':'ghost'):''}" onclick="setDay('${y}','drink',${k==='ol'?'null':`day('${y}').drink==='${k}'?null:'${k}'`})">${l}</button>`).join('')}</div><div class="hint">≈ ${k0(g.u*((KS().alc||{})[cur]||0))} kcal</div></div>`}
+function vLogg(){
+ const d=UI.logDate,y=addD(d,-1),m=day(d),g=day(y),fl=S.settings.foodLabels;const WS=weekSummary(y);
+ const bs=(k,opts)=>`<div class="bs">${opts.map(([v,l,c])=>`<button class="${g[k]===v?'on':''}"${c&&g[k]===v?` style="background:${c};border-color:${c}"`:''} aria-pressed="${g[k]===v}" onclick="pick('${y}','${k}',${v})">${l}</button>`).join('')}</div>`;
+ const inp=(dd,k,v,mode,u)=>`<input class="big" type="text" inputmode="${mode}" enterkeyhint="done" autocomplete="off" id="f-${k}" value="${v}" onchange="logNum('${dd}','${k}',this)">`;
+ return`<div class="grid log">
+ <div class="card wide ldate">${dateField(d,'setLogDate')}</div>
+ <div class="card"><h2>Morgon <span class="sub">${nice(d)}</span></h2>
+  <div class="two"><div class="lf"><label for="f-w">Vikt, kg</label>${inp(d,'w',m.w==null?'':fmt(m.w),'decimal')}</div>
+  <div class="lf"><label for="f-s">Sömnpoäng</label>${inp(d,'s',m.s??'','numeric')}</div></div>
+ </div>
+ <div class="card"><h2>Gårdagen <span class="sub">${nice(y)}</span></h2>
+  <div class="lf"><span>Mat</span>${bs('f',[1,2,3].map(v=>[v,`<b>${v}</b> ${esc(fl[v-1])}`,FOODC[v-1]]))}${g.f==null&&g.fo!=null?`<div class="hint">2026: ${g.fo?'ok':'inte ok'}</div>`:''}</div>
+  <div class="lf"><span>Enheter</span><div class="stp"><button aria-label="Minska" onclick="setDay('${y}','u',Math.max(0,(day('${y}').u||0)-1))">−</button><b>${g.u??'–'}</b><button aria-label="Öka" onclick="setDay('${y}','u',day('${y}').u==null?0:day('${y}').u+1)">+</button></div></div>
+  ${drinkRow(y)}
+  <div class="two"><div class="lf"><span>Nikotin</span>${bs('nf',[[false,'Ja'],[true,'Nej']])}</div>
+  <div class="lf"><span>Mens</span>${bs('p',[[true,'Ja'],[false,'Nej']])}</div></div>
+  <div class="lf"><label for="f-st">Steg</label>${inp(y,'st',g.st??'','numeric')}</div>
+  <div class="lf"><span>Dagen var</span>${bs('sj',[[true,'Sjuk']]).replace('</div>','')}${bs('sem',[[true,'Semester']]).replace('<div class="bs">','')}</div>
+  ${dayMealsRow(y)}
+ </div>
+ <div class="stack">${WS.pts}${WS.kcal}</div>
+ ${stepsYear(y)}
+ <div class="card wide">${WS.week}</div>
+ </div>`;
+}
+const FOODC=['#c46b5a','#d9a05f','#3f7d5a'];
+function setNote(d,k,v){const o=clone(day(d));o.notes=o.notes||{};if(v)o.notes[k]=v;else delete o.notes[k];writeDay(d,o);toast('Sparat')}
+
+/* ---------- löppassformulär ---------- */
+function progDefault(){const ns=nextSession();return ns&&!ns.finished?{plan:ns.plan,w:ns.w,d:ns.d}:{plan:UI.prog||'c25k',w:1,d:1}}
+function newRun(type){const ns=nextSession();const a=type==='annat';UI.runDraft={id:'r'+Date.now(),date:TODAY,km:null,sec:null,type:a?'annat':'lop',what:'',prog:a||!ns||ns.finished?null:{plan:ns.plan,w:ns.w,d:ns.d},up:{},ep:{},de:{},isNew:true};render()}
+function editRun(id){UI.runDraft=JSON.parse(JSON.stringify(S.runs.find(r=>r.id===id)));render();scrollTo(0,0)}
+const RD=()=>UI.runDraft;
+function rset(k,v){RD()[k]=v;render()}
+function rfeel(k,c){RD()[k]=RD()[k]||{};RD()[k].c=RD()[k].c===c?null:c;render()}
+function rtext(k,v){RD()[k]=RD()[k]||{};RD()[k].t=v}
+function runForm(r){
+ const feel=(k,lab,help)=>`<div class="row"><label>${lab}</label><div class="seg">${[['g','Bra'],['y','Sådär'],['r','Dåligt']].map(([c,l])=>`<button class="${r[k]&&r[k].c===c?'on':''}" onclick="rfeel('${k}','${c}')"><span class="dot c-${c}"></span>${l}</button>`).join('')}</div><input type="text" style="flex:1;min-width:180px" placeholder="${help}" value="${(r[k]&&r[k].t||'').replace(/"/g,'&quot;')}" onchange="rtext('${k}',this.value)"></div>`;
+ const planOpts=Object.entries(PLANS).map(([k,p])=>`<option value="${k}" ${r.prog&&r.prog.plan===k?'selected':''}>${p.name}</option>`).join('');
+ return`<h2>${r.isNew?'Nytt träningspass':'Redigera pass'} <span class="sub">${nice(r.date)}</span></h2>
+ <div class="row"><label>Typ</label><div class="seg"><button class="${r.type==='lop'?'on':''}" onclick="RD().type='lop';render()">Löpning</button><button class="${r.type!=='lop'?'on':''}" onclick="RD().type='annat';RD().prog=null;render()">Annan träning</button></div>${r.type!=='lop'?`<input type="text" placeholder="Vad? T.ex. styrka, promenad" value="${(r.what||'').replace(/"/g,'&quot;')}" onchange="RD().what=this.value" style="flex:1;min-width:160px">`:''}</div>
+ <div class="row"><label>Datum</label>${dateField(r.date,'setRunDate')}</div>
+ <div class="row"><label>Sträcka (km)</label><input class="num" inputmode="decimal" type="text" value="${ivl(r.km)}" onchange="RD().km=num(this.value)"><label style="min-width:0;color:var(--mut)">Tid</label><input class="num" type="text" placeholder="mm:ss" value="${r.sec!=null?stime(r.sec):''}" onchange="RD().sec=tsec(this.value)"></div>
+ ${r.type!=='lop'?'':`<div class="row"><label>Program</label><label><input type="checkbox" ${r.prog?'checked':''} onchange="rset('prog',this.checked?progDefault():null)"> Programpass</label>
+  ${r.prog?`<select onchange="RD().prog.plan=this.value">${planOpts}</select> V <input class="num" style="width:56px" type="number" min="1" max="9" value="${r.prog.w}" onchange="RD().prog.w=+this.value"> P <input class="num" style="width:56px" type="number" min="1" max="3" value="${r.prog.d}" onchange="RD().prog.d=+this.value">`:''}</div>`}
+ ${feel('up','UP','Under passet…')}
+ ${feel('ep','EP','Efter passet…')}
+ ${feel('de','DE','Dagen efter – fyll i imorgon')}
+ <div class="row"><button class="btn pri" onclick="saveRun()">Spara pass</button><button class="btn" onclick="UI.runDraft=null;render()">Avbryt</button>${r.isNew?'':`<button class="btn danger" onclick="delRun('${r.id}')">${r.delAsk?'Säker? Ta bort':'Ta bort'}</button>`}</div>`;
+}
+function saveRun(){const r=clone(RD());if(r.prog){r.prog={plan:r.prog.plan,w:r.prog.w,d:r.prog.d}}delete r.isNew;delete r.delAsk;writeRun(r);UI.runDraft=null;toast('Pass sparat');render()}
+function delRun(id){const r=RD();if(!r.delAsk){r.delAsk=true;render();return}UI.runDraft=null;delete LIVE.runs[id];if(ARCH.runs.some(x=>x.id===id))writeRun({id,deleted:true});else{rebuild();put('sessions/'+id,null)}toast('Pass borttaget');render()}
+
+/* ---------- grafer ---------- */
+const W=760;
+function axisMonths(x0,x1,y,H,yr){let s='';for(let m=0;m<12;m++){const x=x0+(x1-x0)*doy(yr+'-'+pad(m+1)+'-01')/diy(yr);s+=`<line x1="${x}" x2="${x}" y1="8" y2="${H-20}" stroke="#f0ede7"/><text x="${x+3}" y="${H-6}">${MON[m]}</text>`}return s}
+function chartWeight(y){
+ const H=250,L=38,R=W-10,T=10,B=H-24;const g=GL(y);
+ const cur=weekly(y,b=>{const v=b.map(x=>x[1].w).filter(v=>v!=null);return v.length?v.reduce((a,c)=>a+c,0)/v.length:null});
+ const prev=weekly(y-1,b=>{const v=b.map(x=>x[1].w).filter(v=>v!=null);return v.length?v.reduce((a,c)=>a+c,0)/v.length:null});
+ const dots=daysOf(y).filter(x=>x[1].w!=null);
+ const vals=[...cur,...prev].map(o=>o.v).filter(v=>v!=null).concat(dots.map(x=>x[1].w),[wGoal(y+'-06-30').avg,wGoal(y+'-06-30').goal,bmiCap()].filter(v=>v!=null));
+ const lo=Math.floor(Math.min(...vals)-.3),hi=Math.ceil(Math.max(...vals)+.3);
+ const X=dy=>L+(R-L)*dy/diy(y),Y=v=>T+(B-T)*(hi-v)/(hi-lo);
+ const wx=(i,yr)=>{const mid=addD(weekStart(yr),i*7+3);return X(doy(mid)+(yearOf(mid)-yr)*diy(yr))};
+ let s=`<svg viewBox="0 0 ${W} ${H}">`;
+ for(const [d,o] of daysOf(y))if(o.p)s+=`<rect x="${X(doy(d))}" y="${T}" width="${(R-L)/diy(y)+.6}" height="${B-T}" fill="var(--period)"/>`;
+ s+=axisMonths(L,R,0,H,y);
+ for(let v=lo;v<=hi;v+=1)s+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#f0ede7"/><text x="4" y="${Y(v)+4}">${v}</text>`;
+ const ref=(v,c,t,dash)=>`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-width="1.3" ${dash?'stroke-dasharray="5 4"':''}/><text x="${L+4}" y="${Y(v)-4}" style="fill:${c}">${t}</text>`;
+ const step=(k,c,lab)=>{let p='',last=null,lx=0;for(const [d] of daysOf(y)){const v=wGoal(d)[k];if(v==null)continue;const x=X(doy(d));p+=(p?(v!==last?'L'+x.toFixed(1)+' '+Y(last).toFixed(1)+'L':'L'):'M')+x.toFixed(1)+' '+Y(v).toFixed(1);last=v;lx=x}if(!p)return'';return`<path d="${p}L${R} ${Y(last).toFixed(1)}" fill="none" stroke="${c}" stroke-width="1.3" stroke-dasharray="5 4"/><text x="${L+4}" y="${Y(wGoal(y+'-01-01')[k])-4}" style="fill:${c}">${lab} ${fmt(wGoal(y+'-01-01')[k])}</text>`};
+ s+=step('avg','#2f6f73','mål årssnitt')+step('goal','#7aa874','mål');
+ const bc=bmiCap();if(bc)s+=`<line x1="${L}" x2="${R}" y1="${Y(bc)}" y2="${Y(bc)}" stroke="#b07a6a" stroke-width="1.3" stroke-dasharray="2 3"/><text x="${R-4}" y="${Y(bc)-4}" text-anchor="end" style="fill:#b07a6a;stroke:#fbfaf7;stroke-width:3px;paint-order:stroke">normal-BMI, under ${fmt(bc)}</text>`;
+ s+=dots.map(([d,o])=>`<circle cx="${X(doy(d))}" cy="${Y(o.w)}" r="1.8" fill="#9aa3ab" opacity=".55"><title>${nice(d)}: ${fmt(o.w)} kg</title></circle>`).join('');
+ /* veckor utan vägning: linjen fortsätter streckad över luckan */
+ const line=(arr,yr,c,w,op)=>{let p='',g='',on=false,last=null;arr.forEach(o=>{if(o.v==null){on=false;return}const pt=wx(o.i,yr).toFixed(1)+' '+Y(o.v).toFixed(1);if(!on&&last)g+='M'+last+'L'+pt;p+=(on?'L':'M')+pt;on=true;last=pt});return`<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${op}" stroke-linejoin="round"/>${g?`<path d="${g}" fill="none" stroke="${c}" stroke-width="${w*.6}" opacity="${op}" stroke-dasharray="4 4"/>`:''}`};
+ s+=line(prev,y-1,'#c9824f',1.5,.5)+line(cur,y,'#2f6f73',2.6,1);
+ s+=cur.filter(o=>o.v!=null).map(o=>`<circle cx="${wx(o.i,y)}" cy="${Y(o.v)}" r="6" fill="transparent"><title>v${isoWeek(addD(weekStart(y),o.i*7))}: snitt ${fmt(o.v)} kg</title></circle>`).join('');
+ return s+'</svg>'+`<div class="legend"><span><i style="background:#2f6f73"></i>veckosnitt ${y}</span><span><i style="background:#c9824f;opacity:.5"></i>veckosnitt ${y-1}</span><span><i style="background:#9aa3ab"></i>dagsvärde</span><span><i style="background:var(--period)"></i>mens</span></div>`;
+}
+function chartCum(y,kind){
+ /* kind: 'km' kumulativ km; 'rd' löppass vs drickdagar */
+ const H=230,L=38,R=W-10,T=10,B=H-24;const g=GL(y);const n=diy(y);
+ const series=(yr,f)=>{let acc=0;const out=[];const up=asOfFor(yr);if(!up||!Object.keys(S.days).some(k=>k.startsWith(yr+'-')))return out;for(const [d,o] of daysOf(yr,up)){acc+=f(d,o);out.push([doy(d),acc])}return out};
+ const kmOn=yr=>{const m={};runsIn(yr).forEach(r=>m[r.date]=(m[r.date]||0)+(r.km||0));return(d)=>m[d]||0};
+ const cntOn=yr=>{const m={};runsIn(yr).forEach(r=>m[r.date]=(m[r.date]||0)+1);return(d)=>m[d]||0};
+ let lines=[],max;
+ if(kind==='km'){const a=series(y,kmOn(y)),b=series(y-1,kmOn(y-1));lines=[[b,'#c9824f',1.6,.55,'km '+(y-1)],[a,'#2f6f73',2.6,1,'km '+y]];max=Math.max(g.km||0,...a.map(p=>p[1]),...b.map(p=>p[1]))}
+ else{/* andel av årsmålen: löppass mot mål, enheter mot veckomål × 52 */
+  const pc=(arr,goal)=>goal?arr.map(([x,v])=>[x,v/goal*100]):[];const gp=GL(y-1);
+  const a=pc(series(y,cntOn(y)),g.runs),b=pc(series(y,(d,o)=>o.u||0),g.unitsW?g.unitsW*52:null);
+  const rp=pc(series(y-1,cntOn(y-1)),gp.runs),bp=pc(series(y-1,(d,o)=>o.u||0),gp.unitsW?gp.unitsW*52:null);
+  lines=[[bp,'#b85c4a',1.2,.35,'enheter '+(y-1)],[rp,'#2f6f73',1.2,.35,'löppass '+(y-1)],[b,'#b85c4a',2.6,1,'enheter '+y],[a,'#2f6f73',2.6,1,'löppass '+y]];
+  max=Math.ceil(Math.max(120,...lines.flatMap(l=>l[0].map(p=>p[1])))/20)*20}
+ if(kind==='km')max=Math.ceil(max/10)*10||10;
+ const X=dy=>L+(R-L)*dy/n,Y=v=>T+(B-T)*(1-v/max);
+ let s=`<svg viewBox="0 0 ${W} ${H}">`+axisMonths(L,R,0,H,y);
+ if(kind==='km')for(let v=0;v<=max;v+=max/5)s+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#f0ede7"/><text x="4" y="${Y(v)+4}">${Math.round(v)}</text>`;
+ else for(let v=0;v<=max;v+=20)s+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===100?'#ddd':'#f0ede7'}"/><text x="4" y="${Y(v)+4}">${v} %</text>`;
+ if(kind==='km'){if(g.km)s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(n)}" y2="${Y(g.km)}" stroke="#2f6f73" stroke-dasharray="5 4" opacity=".6"/><text x="${R-4}" y="${Y(g.km)+14}" text-anchor="end" style="fill:#2f6f73">mål ${g.km} km</text>`}
+ else s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(n)}" y2="${Y(100)}" stroke="#888" stroke-dasharray="5 4"/><text x="${X(n)-4}" y="${Y(100)+16}" text-anchor="end">i takt</text>`;
+ lines=lines.filter(l=>l[0].length);for(const [pts,c,w,op] of lines){if(!pts.length)continue;s+=`<path d="${pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${op}"/>`}
+ s+='</svg>';
+ return s+`<div class="legend">${lines.map(l=>`<span><i style="background:${l[1]};opacity:${l[3]}"></i>${l[4]}</span>`).join('')}<span><i style="border-top:2px dashed #888;height:0;border-radius:0"></i>${kind==='km'?'mål-takt':'i takt'}</span></div>`;
+}
+function chartBars(y,fn,o){
+ const H=o.H||190,L=38,R=W-10,T=10,B=H-24;const wk=weekly(y,fn);const vals=wk.map(w=>w.v).filter(v=>v!=null);
+ const max=Math.max(o.min||1,...vals,o.ref||0)*1.08;const n=wk.length;const bw=(R-L)/n;
+ const Y=v=>T+(B-T)*(1-v/max);let s=`<svg viewBox="0 0 ${W} ${H}">`;
+ const steps=o.ticks||4;for(let i=0;i<=steps;i++){const v=max/1.08*i/steps;s+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#f0ede7"/><text x="4" y="${Y(v)+4}">${o.tick?o.tick(v):Math.round(v)}</text>`}
+ wk.forEach(w=>{if(w.v==null)return;const x=L+w.i*bw+1;const c=o.color?o.color(w):'#2f6f73';s+=`<rect x="${x}" y="${Y(w.v)}" width="${Math.max(1,bw-2)}" height="${Math.max(0,B-Y(w.v))}" rx="2" fill="${c}"><title>v${isoWeek(addD(weekStart(y),w.i*7))}: ${o.label(w)}</title></rect>`;if(o.extra)s+=o.extra(w,x,bw,Y)});
+ if(o.ref)s+=`<line x1="${L}" x2="${R}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="#c9824f" stroke-dasharray="5 4"/><text x="${R-4}" y="${Y(o.ref)-4}" text-anchor="end" style="fill:#c9824f">${o.refLabel}</text>`;
+ for(let m=0;m<12;m++){const x=L+(R-L)*(weekIdx(y+'-'+pad(m+1)+'-01',y))/n;s+=`<text x="${x+2}" y="${H-6}">${MON[m]}</text>`}
+ return s+'</svg>';
+}
+function lvLegend(t,c,nm){const f=n=>n.toLocaleString('sv-SE');const r=['< '+f(t[0]),f(t[0])+'–'+f(t[1]-1),f(t[1])+'–'+f(t[2]-1),f(t[2])+'+'];return r.map((x,i)=>[c[i],x])}
+function chartPts(y){
+ const H=200,L=30,R=W-10,T=10,B=H-24;const A=weekPtsYear(y),Bp=weekPtsYear(y-1);const a=A.map(d=>d&&d.total),b=Bp.map(d=>d&&d.total);const n=a.length,bw=(R-L)/n;
+ const max=Math.max(10,...a.filter(v=>v!=null),...b.filter(v=>v!=null))*1.08;const Y=v=>T+(B-T)*(1-v/max);
+ let s=`<svg viewBox="0 0 ${W} ${H}">`;for(let v=0;v<=max;v+=5)s+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#f0ede7"/><text x="4" y="${Y(v)+4}">${v}</text>`;
+ const av=a.filter(v=>v!=null);const mean=av.length?av.reduce((x,z)=>x+z,0)/av.length:null;
+ A.forEach((d,i)=>{if(!d)return;const v=d.total;s+=`<rect x="${L+i*bw+1}" y="${Y(Math.max(0,v))}" width="${Math.max(1,bw-2)}" height="${Math.abs(B-Y(v))}" rx="2" fill="${PLC[ptsLevel(v,d.lv)]}"><title>v${i+1}: ${v} poäng (mål ${d.lv[1]}) (dagar ${d.day}, träning ${d.train}, bonus ${d.bonus})</title></rect>`});
+ let p='';b.forEach((v,i)=>{if(v==null)return;p+=(p?'L':'M')+(L+i*bw+bw/2).toFixed(1)+' '+Y(v).toFixed(1)});if(p)s+=`<path d="${p}" fill="none" stroke="#c9824f" stroke-width="1.5" opacity=".6"/>`;
+ {const gl=(CFG(y+'-12-31').ptsLv||[])[1];if(gl!=null&&gl<=max)s+=`<line x1="${L}" x2="${R}" y1="${Y(gl)}" y2="${Y(gl)}" stroke="#3f7d5a" stroke-dasharray="2 3"/><text x="${R-4}" y="${Y(gl)-4}" text-anchor="end" style="fill:#3f7d5a">mål ${gl}</text>`}
+ if(mean!=null)s+=`<line x1="${L}" x2="${R}" y1="${Y(mean)}" y2="${Y(mean)}" stroke="#2f6f73" stroke-dasharray="5 4" opacity=".6"/><text x="${L+4}" y="${Y(mean)-4}" style="fill:#2f6f73">snitt ${fmt(mean)}</text>`;
+ for(let m=0;m<12;m++){const x=L+(R-L)*(weekIdx(y+'-'+pad(m+1)+'-01',y))/n;s+=`<text x="${x+2}" y="${H-6}">${MON[m]}</text>`}
+ const LV=CFG(y+'-12-31').ptsLv||[10,20,28];return s+`</svg><div class="legend"><span><i style="background:${PLC[0]}"></i>under ${LV[0]}</span><span><i style="background:${PLC[1]}"></i>${LV[0]}–${LV[1]-1}</span><span><i style="background:${PLC[2]}"></i>${LV[1]}–${LV[2]-1}</span><span><i style="background:${PLC[3]}"></i>${LV[2]}+</span>${b.some(v=>v!=null)?`<span><i style="background:#c9824f;opacity:.6"></i>${y-1}</span>`:''}</div>`;
+}
+function heatmap(y,metric){
+ const cs=13,gap=2,L=30,T=18;const n=weekIdx(y+'-12-31',y)+1;const Wd=L+n*(cs+gap),Hd=T+7*(cs+gap)+4;
+ const rk={};runsIn(y).forEach(r=>rk[r.date]=(rk[r.date]||0)+(r.km||0));
+ const alcC=['#7fb08f','#efd98f','#e0a05a','#b85c4a'];const foodC=['#c46b5a','#e0aa6c','#a8c9a0','#3f7d5a'],fC3=['#c46b5a','#e0aa6c','#3f7d5a'];
+ const col=(d,o)=>{switch(metric){
+  case'food':return o.f?fC3[Math.min(3,o.f)-1]:o.fo===true?'#a8c9a0':o.fo===false?'#e6b49a':null;
+  case'alc':{const v=alcVal(o);if(v!=null){const i=dpIdx(CFG(d).dp.alc,v);return i==null?'#ccc':PCOL[i]}return isDry(o)===false?'#e0aa6c':null}
+  case'nic':return o.nf===true?'#7fb08f':o.nf===false?'#c9b8a6':null;
+  case'run':return rk[d]?(rk[d]<2?'#9cc3c4':rk[d]<4?'#5f9a9c':'#2f6f73'):null;
+  case'sleep':return o.s==null?null:foodC[lvl4(o.s,GSLEEP)];
+  case'steps':{if(o.st==null)return null;const i=dpIdx(CFG(d).dp.steps,o.st);return i==null?'#ccc':PCOL[i]}
+  case'period':return o.p?'#e3a7a7':null;}};
+ const tip=(d,o)=>{switch(metric){case'food':return o.f?o.f+' '+(S.settings.foodLabels[o.f-1]||''):o.fo!=null?(o.fo?'ok':'inte ok'):'–';case'alc':return o.u!=null?o.u+' enh':isDry(o)===false?'druckit':'–';case'nic':return o.nf==null?'–':o.nf?'nikotinfri':'nikotin';case'run':return rk[d]?fmt(rk[d],2)+' km':'–';case'sleep':return o.s??'–';case'steps':return o.st!=null?o.st.toLocaleString('sv-SE')+' steg':'–';case'period':return o.p?'mens':'–'}};
+ let s=`<svg viewBox="0 0 ${Wd} ${Hd}" style="max-width:${Wd*1.25}px">`;
+ ['mån','','ons','','fre','','sön'].forEach((t,i)=>{if(t)s+=`<text x="0" y="${T+i*(cs+gap)+10}">${t}</text>`});
+ for(let m=0;m<12;m++)s+=`<text x="${L+weekIdx(y+'-'+pad(m+1)+'-01',y)*(cs+gap)}" y="11">${MON[m]}</text>`;
+ for(const [d,o] of daysOf(y)){const i=weekIdx(d,y),r=(pd(d).getDay()+6)%7;const c=col(d,o)||(d<=TODAY?'#eeeae3':'#f7f5f0');
+  s+=`<rect x="${L+i*(cs+gap)}" y="${T+r*(cs+gap)}" width="${cs}" height="${cs}" rx="3" fill="${c}" ${d===TODAY?'stroke="#23272b" stroke-width="1.5"':''}><title>${nice(d)}: ${tip(d,o)}</title></rect>`}
+ s+='</svg>';
+ const lg={food:S.settings.foodLabels.map((l,i)=>[fC3[i],(i+1)+' '+l]),alc:dpLegend(CFG(y+'-12-31').dp.alc,' enh'),nic:[['#7fb08f','nikotinfri'],['#c9b8a6','nikotin']],run:[['#9cc3c4','< 2 km'],['#5f9a9c','2–4 km'],['#2f6f73','4+ km']],sleep:[[foodC[0],'dålig < 60'],[foodC[1],'ok 60–79'],[foodC[2],'bra 80–89'],[foodC[3],'utmärkt 90+']],steps:dpLegend(CFG(y+'-12-31').dp.steps),period:[['#e3a7a7','mens']]}[metric];
+ return s+`<div class="legend">${lg.map(([c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}<span><i style="background:#eeeae3"></i>inte loggat</span></div>`;
+}
+function sleepMonths(y){
+ const H=170,L=30,R=W-10,T=10,B=H-24;const avg=yr=>MON.map((_,m)=>{const v=daysOf(yr).filter(([d,o])=>+d.slice(5,7)===m+1&&o.s!=null).map(x=>x[1].s);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null});
+ const a=avg(y),b=avg(y-1);const Y=v=>T+(B-T)*(1-(v-40)/60);const bw=(R-L)/12;
+ let s=`<svg viewBox="0 0 ${W} ${H}">`;[40,60,80,100].forEach(v=>s+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#f0ede7"/><text x="4" y="${Y(v)+4}">${v}</text>`);
+ a.forEach((v,m)=>{const x=L+m*bw;if(v!=null)s+=`<rect x="${x+bw*.2}" y="${Y(v)}" width="${bw*.6}" height="${B-Y(v)}" rx="3" fill="#7c9fc2"><title>${MON[m]} ${y}: ${fmt(v)}</title></rect>`;if(b[m]!=null)s+=`<line x1="${x+bw*.12}" x2="${x+bw*.88}" y1="${Y(b[m])}" y2="${Y(b[m])}" stroke="#c9824f" stroke-width="2"><title>${MON[m]} ${y-1}: ${fmt(b[m])}</title></line>`;s+=`<text x="${x+bw/2}" y="${H-6}" text-anchor="middle">${MON[m]}</text>`});
+ return s+`</svg><div class="legend"><span><i style="background:#7c9fc2"></i>snitt ${y}</span><span><i style="background:#c9824f;height:3px"></i>snitt ${y-1}</span></div>`;
+}
+
+/* ---------- ÖVERSIKT ---------- */
+const YEARS=()=>{const a=[];for(let y=2026;y<=yearOf(TODAY);y++)a.push(y);return a};
+function goalCard(title,val,goal,opt={}){
+ const y=UI.year,up=asOfFor(y);const frac=up?(doy(up)+1)/diy(y):0;const exp=opt.avg?goal:goal*frac;
+ const pct=Math.min(100,goal?val/goal*100:0);const lower=opt.lower;
+ let st='',cls='';if(goal&&up){const diff=val-exp;if(lower){st=val<=exp?(opt.avg?'Under målet':'Under takten – bra'):(opt.avg?'Över målet':'Över takten');cls=val<=exp?'ok':val<=exp*1.05?'mid':'no'}else if(opt.avg){st=diff>=0?'Över målet (+'+fmt(diff,opt.dec??0)+')':fmt(-diff,opt.dec??0)+' under målet';cls=diff>=0?'ok':Math.abs(diff)<goal*.05?'mid':'no'}else{st=diff>=0?'I fas (+'+fmt(diff,opt.dec??0)+')':fmt(-diff,opt.dec??0)+' efter takten';cls=diff>=0?'ok':Math.abs(diff)<goal*.05?'mid':'no'}}
+ return`<div class="card"><h2>${title}${cls?`<i class="dot ${cls}" title="${st}"></i>`:''}</h2><div class="kpi"><span class="v">${fmt(val,opt.dec??0)}</span>${goal?`<span class="g">${opt.avg?'mål '+fmt(goal,opt.dec??0):'av '+fmt(goal,opt.dec??0)}${opt.unit||''}</span>`:`<span class="g">${opt.unit||''}</span>`}</div>
+ ${goal?`<div class="bar"><i style="width:${pct}%;background:${lower?'#c9824f':'var(--acc)'}"></i>${opt.avg?'':`<u style="left:${Math.min(100,frac*100)}%" title="takt idag"></u>`}</div><div class="st ${cls}">${st}</div>`:''}
+ ${opt.cmp!=null?`<div class="hint">Samma datum ${y-1}: ${fmt(opt.cmp,opt.dec??0)}</div>`:''}${opt.ex?`<div class="hint">${opt.ex}</div>`:''}</div>`;
+}
+function vOver(){
+ const y=UI.year,up=asOfFor(y),g=GL(y);
+ const hasPrev=Object.keys(S.days).some(k=>k.startsWith((y-1)+'-'));const prevUp=up&&hasPrev?(y-1)+up.slice(4):null;const s=stats(y,up),p=stats(y-1,prevUp);const pc=v=>hasPrev?v:null;
+ const banner='';
+ const wAll=daysOf(y,up||y+'-01-01').map(x=>x[1].w).filter(v=>v!=null);
+ const lastWeek=(()=>{if(!up)return null;const v=[];for(let i=0;i<7;i++){const o=day(addD(up,-i));if(o.w!=null)v.push(o.w)}return v.length?v.reduce((a,b)=>a+b,0)/v.length:null})();
+ const yrSel=`<div class="seg">${YEARS().map(v=>`<button class="${UI.year===v?'on':''}" onclick="UI.year=${v};render()">${v}</button>`).join('')}</div>`;
+ const hm=[['food','Mat'],['alc','Alkohol'],['nic','Nikotin'],['run','Löpning'],['sleep','Sömn'],['steps','Steg'],['period','Mens']];
+ const dryPct=s.n?Math.round(s.dry/s.n*100):0;
+ return`${banner}<div class="row" style="margin-top:0"><b style="font-size:16px">År</b>${yrSel}<span class="hint">${up?'t.o.m. '+nice(up):''}</span></div>
+ <div class="grid">
+ ${goalCard('Löppass',s.runs,g.runs,{cmp:pc(p.runs)})}
+ ${goalCard('Km löpning',s.km,g.km,{dec:1,unit:' km',cmp:pc(p.km)})}
+ ${goalCard('Alkoholfria dagar',s.dry,g.dry,{cmp:pc(p.dry)})}
+ ${goalCard('Matdagar, ok eller bra',s.food,g.food,{cmp:pc(p.food)})}
+ <div class="card wcard" onclick="if(!event.target.closest('.wlist')){UI.wList=!UI.wList;render()}"><h2>Vikt${(()=>{const W=wWeeks(y,up),G=wGoal(up||y+'-01-01').goal;const c=g.wWk&&W&&W.n?(W.pct>=g.wWk?'ok':W.pct>=g.wWk-10?'mid':'no'):lastWeek==null||G==null?'':lastWeek<G?'ok':'mid';return c?`<i class="dot ${c}"></i>`:''})()}</h2><div class="kpi"><span class="v">${fmt(lastWeek)}</span><span class="g">senaste 7 dagarna</span></div>
+  <div class="row" style="margin:6px 0 0"><span class="pill">Årssnitt ${fmt(s.wAvg)}</span>${(()=>{const W=daysOf(y,up||y+'-01-01').filter(x=>x[1].w!=null);if(!W.length)return'';const lo=W.reduce((a,x)=>x[1].w<a[1].w?x:a),hi=W.reduce((a,x)=>x[1].w>a[1].w?x:a);return`<span class="pill" title="${lo[0]}">Lägst ${fmt(lo[1].w)}</span><span class="pill" title="${hi[0]}">Högst ${fmt(hi[1].w)}</span>`})()}${wGoal(up||y+'-01-01').avg!=null?`<span class="pill">Mål årssnitt &lt; ${fmt(wGoal(up||y+'-01-01').avg)}</span>`:''}</div>
+  ${(()=>{const G=wGoal(up||y+'-01-01').goal;const ly=(()=>{if(!up)return null;const v=[];for(let i=0;i<7;i++){const o=day(addD((y-1)+up.slice(4),-i));if(o.w!=null)v.push(o.w)}return v.length?v.reduce((a,b)=>a+b,0)/v.length:null})();
+   const W=wWeeks(y,up);return`${W&&W.n?`<div style="margin-top:6px">Veckor under ${fmt(W.cap)}: <b class="st ${!g.wWk?'':W.pct>=g.wWk?'ok':W.pct>=g.wWk-10?'mid':'no'}">${W.u} av ${W.n}</b> <span class="hint">(${W.pct} %${g.wWk?', mål '+g.wWk+' %':''})</span></div>`:''}<div class="st ${lastWeek==null||G==null?'':lastWeek<G?'ok':'mid'}" style="margin-top:6px">${lastWeek==null||G==null?'':lastWeek<G?'Under målet '+fmt(G)+'!':fmt(lastWeek-G)+' kg kvar till målet '+fmt(G)}</div>${ly!=null&&lastWeek!=null?`<div class="hint">Samma period ${y-1}: ${fmt(ly)} (${lastWeek-ly>0?'+':'−'}${fmt(Math.abs(lastWeek-ly))})</div>`:''}`})()}
+  ${hasPrev?`<div class="hint">Årssnitt samma datum ${y-1}: ${fmt(p.wAvg)}</div>`:''}
+  <div class="hint" style="margin-top:6px">${UI.wList?'▾ Dölj vikter':'▸ Visa vikter'}</div>
+  ${UI.wList?(()=>{const L=daysOf(y,up||y+'-12-31').filter(x=>x[1].w!=null).reverse();
+   const avg7=d=>{const v=[];for(let i=0;i<7;i++){const o=day(addD(d,-i));if(o.w!=null)v.push(o.w)}return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+   return L.length?`<div class="wlist"><table class="mt"><tr><th>Datum</th><th class="r">Vikt</th><th class="r">Snitt 7 d</th></tr>${L.map(([d,o],i)=>{const nx=L[i+1];const df=nx?o.w-nx[1].w:null;
+    return`<tr><td>${d} <span class="hint">${WD[pd(d).getDay()]}</span></td><td class="r">${fmt(o.w)}${df!=null?` <span class="hint">${Math.abs(df)<.05?'±0':(df>0?'+':'−')+fmt(Math.abs(df))}</span>`:''}</td><td class="r hint">${fmt(avg7(d))}</td></tr>`}).join('')}</table></div>`:'<div class="hint">Inga vikter loggade.</div>'})():''}</div>
+ <div class="card"><h2>Mot 5 km och 10 km</h2>
+  ${[5,10].map(k=>`<div style="margin:6px 0 10px"><div class="row" style="margin:0;justify-content:space-between"><b>${k} km</b><span class="hint">längsta pass: ${fmt(s.longest,2)} km</span></div><div class="bar"><i style="width:${Math.min(100,s.longest/k*100)}%"></i></div></div>`).join('')}
+ </div>
+ ${goalCard('Enheter alkohol',s.n?s.units/s.n*7:0,g.unitsW,{lower:true,avg:true,dec:1,unit:' per vecka',ex:'Totalt '+fmt(s.units,0),cmp:pc(p.n?p.units/p.n*7:null)})}
+ ${goalCard('Nikotinfria dagar',s.nic,null,{unit:s.n?'av '+s.n+' dagar':'',cmp:pc(p.nic)})}
+ ${goalCard('Steg, snitt per dag',s.steps,g.steps,{avg:true,cmp:pc(p.steps)})}
+ <div class="card wide"><h2>Vikt</h2>${chartWeight(y)}</div>
+ <div class="card wide"><h2>Poäng per vecka</h2>${chartPts(y)}</div>
+ <div class="card wide"><h2>More running, less drinking</h2>${chartCum(y,'rd')}
+  <div class="row"><span class="pill" style="color:#2f6f73">Löppass ${s.runs}${g.runs?' av '+g.runs+' · '+Math.round(s.runs/g.runs*100)+' %':''}</span><span class="pill" style="color:#b85c4a">Enheter ${fmt(s.units,0)}${g.unitsW?' av '+g.unitsW*52+' · '+Math.round(s.units/(g.unitsW*52)*100)+' %':''}</span>${hasPrev?`<span class="pill">${y-1} samma datum: ${p.runs} löppass · ${fmt(p.units,0)} enheter</span>`:''}</div>
+  <div class="hint" style="margin-top:6px">Andel av årsmålen. Löpning ska ligga över linjen, alkohol under.</div></div>
+ <div class="card wide"><h2>Kilometer</h2>${chartCum(y,'km')}</div>
+ <div class="card wide"><h2>Km per vecka</h2>${chartBars(y,b=>{if(!b.length)return null;const a=b[0][0],z=b[b.length-1][0];return runsIn(y).filter(r=>r.date>=a&&r.date<=z).reduce((s,r)=>s+(r.km||0),0)||null},{label:w=>fmt(w.v,2)+' km',min:5})}</div>
+ <div class="card wide"><h2>Kalender <span class="seg" style="margin-left:auto">${hm.map(([k,l])=>`<button class="${UI.heat===k?'on':''}" onclick="UI.heat='${k}';render()">${l}</button>`).join('')}</span></h2>${heatmap(y,UI.heat)}</div>
+ <div class="card wide"><h2>Alkohol per vecka</h2>${chartBars(y,b=>{const v=b.filter(x=>x[1].u!=null);return v.length?v.reduce((a,x)=>a+x[1].u,0):null},{label:w=>w.v+' enh · '+w.days.filter(x=>isDry(x[1])===true).length+' nyktra dagar',color:()=>'#d9a05f',min:10,extra:(w,x,bw,Y)=>{const mx=Math.max(0,...w.days.map(d=>d[1].u||0));return mx?`<circle cx="${x+bw/2-1}" cy="${Y(mx)}" r="2.6" fill="#b85c4a"><title>max ${mx} på en dag</title></circle>`:''}})}</div>
+ <div class="card wide"><h2>Steg <span class="sub">snitt per dag</span></h2>${chartBars(y,b=>{const v=b.map(x=>x[1].st).filter(v=>v!=null);return v.length?v.reduce((a,c)=>a+c,0)/v.length:null},{label:w=>Math.round(w.v).toLocaleString('sv-SE')+' steg/dag',color:()=>'#8fb3a0',min:10000,ref:p.steps||null,refLabel:'snitt '+(y-1)+': '+Math.round(p.steps||0).toLocaleString('sv-SE'),tick:v=>Math.round(v/1000)+'k'})}</div>
+ <div class="card wide"><h2>Sömn <span class="sub">månadssnitt</span></h2>${sleepMonths(y)}</div>
+ </div>`;
+}
+
+/* ---------- TRÄNING ---------- */
+function nextCard(){
+ if(UI.runDraft)return`<div class="card wide">${runForm(UI.runDraft)}</div>`;
+ const ns=nextSession(),has=ns&&!ns.finished;
+ return`<div class="card wide"><h2>${has?`Nästa pass <span class="sub">${PLANS[ns.plan].name} V${ns.w} P${ns.d}</span>`:'Träningspass'}</h2>
+  ${has?`<div style="font-size:17px;margin:4px 0 12px">${ns.desc}</div>`:''}
+  <div class="row" style="margin:0"><button class="btn pri" onclick="newRun()">Logga löppass</button><button class="btn" onclick="newRun('annat')">Annan träning</button></div></div>`;
+}
+function yearRunCard(){
+ const y=yearOf(TODAY),g=GL(y),rr=runsIn(y,TODAY),n=rr.length,km=rr.reduce((a,r)=>a+(r.km||0),0),dd=doy(TODAY)+1,N=diy(y);
+ const line=(lab,done,goal,f)=>{if(!goal)return`<div class="row" style="margin:6px 0"><b>${lab}</b> ${f(done)}</div>`;const rate=done/dd,at=rate>0?addD(y+'-01-01',Math.ceil(goal/rate)-1):null;
+  return`<div style="margin:6px 0 12px"><div class="row" style="margin:0;justify-content:space-between"><b>${lab}</b><span>${f(done)} av ${f(goal)}</span></div>
+  <div class="bar"><i style="width:${Math.min(100,done/goal*100)}%"></i><u style="left:${Math.min(100,dd/N*100)}%"></u></div>
+  ${done>=goal?'<div class="st ok">I mål!</div>':at?`<div class="hint">I mål <span class="st ${at<=y+'-12-31'?'ok':'no'}">${at}</span></div>`:''}</div>`};
+ const mon=addD(TODAY,-((pd(TODAY).getDay()+6)%7)),wk=S.runs.filter(r=>r.date>=mon&&r.date<=TODAY),wr=wk.filter(r=>r.type==='lop'),wa=wk.length-wr.length;
+ return`<div class="card wide"><h2>Löpning ${y}</h2>
+  ${line('Pass',n,g.runs,v=>v)}${line('Km',km,g.km,v=>fmt(v,1))}
+  <div class="hint">Veckan: ${wr.length} löppass, ${fmt(wr.reduce((a,r)=>a+(r.km||0),0),1)} km${wa?`, ${wa} annan träning`:''}</div></div>`;
+}
+function progCard(){
+ const ns=nextSession(),rr=progRuns();const k=UI.prog||(ns?ns.plan:rr.length?rr[rr.length-1].prog.plan:'c25k'),plan=PLANS[k];
+ const doneMap=progRound(k);
+ let rows='';for(let w=1;w<=plan.weeks;w++){rows+=`<tr><td>V${w}</td>`;for(let d=1;d<=3;d++){const i=progIdx({w,d});const dn=doneMap[i];const nx=ns&&!ns.finished&&ns.plan===k&&ns.w===w&&ns.d===d;
+  rows+=`<td class="${dn?'done':nx?'next':''}">${plan.desc(w,d)}${dn?`<div class="hint">✓ ${dn}</div>`:nx?'<div class="hint"><b>Nästa</b></div>':''}</td>`}rows+='</tr>'}
+ return`<div class="card wide"><h2>Program</h2>
+  <div class="seg" style="margin-bottom:8px">${Object.entries(PLANS).map(([kk,p])=>`<button class="${k===kk?'on':''}" onclick="UI.prog='${kk}';render()">${p.name}</button>`).join('')}</div>
+  <div style="overflow:auto"><table class="pt"><tr><th></th><th>Pass 1</th><th>Pass 2</th><th>Pass 3</th></tr>${rows}</table></div>
+  ${k==='hh10k'?'<p class="hint">Distanserna för Hal Higdon är ungefärliga, så stäm av mot originalschemat.</p>':''}</div>`;
+}
+function runList(){
+ const f=UI.rf||'all';let runs=[...S.runs].filter(r=>f==='all'||(f==='lop')===(r.type==='lop')).sort((a,b)=>a.date<b.date?1:-1);const tot=runs.length;if(!UI.rAll)runs=runs.slice(0,10);
+ const fe=o=>o&&o.c?`<span class="dot c-${o.c}" title="${(o.t||'').replace(/"/g,'&quot;')}"></span>`:'<span class="dot c-n"></span>';
+ return`<div class="card wide"><h2>Senaste pass</h2>
+ <div class="seg" style="margin-bottom:8px">${[['all','Alla'],['lop','Löpning'],['annat','Annat']].map(([k,l])=>`<button class="${f===k?'on':''}" onclick="UI.rf='${k}';render()">${l}</button>`).join('')}</div>
+ <div style="overflow:auto"><table><tr><th>Datum</th><th>Pass</th><th>Km</th><th>Tid</th><th>Tempo</th><th>UP EP DE</th><th></th></tr>
+ ${runs.map(r=>`<tr><td>${r.date}</td><td>${r.type!=='lop'?'<span class="pill">'+(r.what||'Annan träning')+'</span>':r.prog?PLANS[r.prog.plan].name+' V'+r.prog.w+'P'+r.prog.d:'Löpning'}</td><td>${fmt(r.km,2)}</td><td>${stime(r.sec)}</td><td>${r.type==='lop'?pace(r):'–'}</td><td>${fe(r.up)}${fe(r.ep)}${fe(r.de)}</td><td><button class="btn sm" onclick="editRun('${r.id}')">Ändra</button></td></tr>`).join('')}
+ </table></div>${tot>10?`<div class="row"><button class="btn sm" onclick="UI.rAll=!UI.rAll;render()">${UI.rAll?'Visa färre':'Visa alla '+tot}</button></div>`:''}</div>`;
+}
+function vLop(){
+ return`<div class="grid">${nextCard()}${yearRunCard()}${progCard()}${runList()}</div>
+ <div class="row" style="margin-top:26px"><b style="font-size:16px">Statistik</b><div class="seg">${YEARS().map(v=>`<button class="${UI.year===v?'on':''}" onclick="UI.year=${v};render()">${v}</button>`).join('')}</div></div>
+ <div class="grid"><div class="card wide"><h2>Tempo <span class="sub">${UI.year}</span></h2>${chartPace(UI.year)}</div>${lopStats(UI.year)}</div>`;
+}
+function agg(rr){const km=rr.reduce((a,r)=>a+(r.km||0),0),sec=rr.reduce((a,r)=>a+(r.sec||0),0),kmT=rr.filter(r=>r.sec).reduce((a,r)=>a+(r.km||0),0);return{n:rr.length,km,sec,pace:kmT?sec/kmT:null}}
+const tr=(cells,b)=>`<tr${b?' style="font-weight:600"':''}>${cells.map((c,i)=>`<td${i?' style="text-align:right"':''}>${c}</td>`).join('')}</tr>`;
+const th=cells=>`<tr>${cells.map((c,i)=>`<th${i?' style="text-align:right"':''}>${c}</th>`).join('')}</tr>`;
+const aggRow=(l,a,b)=>tr([l,a.n||'–',a.n?fmt(a.km,2):'–',a.n?stime(a.sec):'–',a.pace?stime(a.pace):'–'],b);
+function fastest(rr,k){const v=rr.filter(r=>r.km>=k*.98&&r.sec).map(r=>r.sec/r.km);return v.length?stime(Math.min(...v)):''}
+function lopStats(y){
+ const rr=runsIn(y);const tot=agg(rr);
+ const months=MON.map((m,i)=>aggRow(m[0].toUpperCase()+m.slice(1),agg(rr.filter(r=>+r.date.slice(5,7)===i+1))));
+ const wdN=['Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag','Söndag'];
+ const wd=wdN.map((n,i)=>({n,a:agg(rr.filter(r=>(pd(r.date).getDay()+6)%7===i))}));const best=Math.max(...wd.map(x=>x.a.n));
+ const progs=[['Inget program',rr.filter(r=>!r.prog)],...Object.entries(PLANS).map(([k,p])=>[p.name,rr.filter(r=>r.prog&&r.prog.plan===k)])];
+ const years=[];for(let yy=yearOf(TODAY);yy>=Math.min(2026,...Object.keys(S.hist).map(Number));yy--){if(S.hist[yy]){const h=S.hist[yy];years.push([yy,h[0],fmt(h[1],2),h[2],stime(tsec(h[2])/h[1]),fmt(h[3],2),h[4],h[5],h[6]])}else{const r2=runsIn(yy),a=agg(r2);years.push([yy,a.n,a.n?fmt(a.km,2):'',a.n?stime(a.sec):'',a.pace?stime(a.pace):'',a.n?fmt(Math.max(...r2.map(r=>r.km||0)),2):'',fastest(r2,3),fastest(r2,5),fastest(r2,10)])}}
+ return`<div class="card"><h2>Per månad <span class="sub">${y}</span></h2><table>${th(['','Pass','Km','Tid','Tempo'])}${months.join('')}${aggRow('Totalt',tot,1)}</table></div>
+ <div class="card"><h2>Per veckodag <span class="sub">${y}</span></h2><table>${th(['','Pass','Km','Tid','Tempo'])}${wd.map(x=>aggRow(x.n+(x.a.n&&x.a.n===best?' ★':''),x.a)).join('')}</table></div>
+ <div class="card"><h2>Per program <span class="sub">${y}</span></h2><table>${th(['','Pass','Km','Tid','Tempo'])}${progs.map(([n,r])=>aggRow(n,agg(r))).join('')}</table></div>
+ <div class="card wide"><h2>År för år</h2><div style="overflow:auto"><table>${th(['','Pass','Km','Tid','Tempo','Längst','Snabbast 3k','Snabbast 5k','Snabbast 10k'])}${years.map(r=>tr(r.map((c,i)=>i===0?'<b>'+c+'</b>':(c===''||c==null||c===0?'–':c)))).join('')}</table></div></div>`;
+}
+
+function chartPace(y){
+ const rr=runsIn(y).filter(r=>r.km&&r.sec);if(!rr.length)return'<p class="hint">Inga pass än.</p>';
+ const H=200,L=44,R=W-10,T=10,B=H-24;const ps=rr.map(r=>r.sec/r.km);const lo=Math.floor(Math.min(...ps)/30)*30,hi=Math.ceil(Math.max(...ps)/30)*30;
+ const X=d=>L+(R-L)*doy(d)/diy(y),Y=v=>T+(B-T)*(v-lo)/(hi-lo||1);
+ let s=`<svg viewBox="0 0 ${W} ${H}">`+axisMonths(L,R,0,H,y);for(let v=lo;v<=hi;v+=30)s+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#f0ede7"/><text x="4" y="${Y(v)+4}">${stime(v)}</text>`;
+ rr.forEach(r=>{const v=r.sec/r.km;s+=`<circle cx="${X(r.date)}" cy="${Y(v)}" r="${3+r.km}" fill="#5f9a9c" opacity=".85"><title>${nice(r.date)}: ${fmt(r.km,2)} km, ${stime(v)}/km</title></circle>`});
+ return s+`</svg><div class="legend"><span>Snabbare tempo högre upp. Större prick = längre pass.</span></div>`;
+}
+function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
+function importGarmin(file){if(!file)return;const fr=new FileReader();fr.onload=()=>{const rows=parseCSV(fr.result);const h=rows[0].map(x=>x.trim().toLowerCase());
+ const col=re=>h.findIndex(x=>re.test(x));const ct=col(/activity type|aktivitetstyp/),cd=col(/^date$|^datum$/),ck=col(/^distance$|^distans$|^sträcka$/),ctm=col(/^time$|^tid$/);
+ if(cd<0||ck<0){toast('Hittade inte kolumnerna för datum och distans');console.warn(h);return}
+ let n=0,sk=0;for(const r of rows.slice(1)){if(!r[cd])continue;if(ct>=0&&!/run|löp/i.test(r[ct]))continue;const date=r[cd].slice(0,10);const km=num(r[ck]);if(!km)continue;
+  if(S.runs.some(x=>x.date===date&&Math.abs((x.km||0)-km)<.05)){sk++;continue}
+  writeRun({id:'g'+Date.now()+n,date,km,sec:ctm>=0?tsec(r[ctm]):null,type:'lop',prog:null,up:{},ep:{},de:{},src:'garmin'});n++}
+ render();toast(n+' pass importerade, '+sk+' fanns redan')};fr.readAsText(file)}
+
+/* ---------- MAT ---------- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const SLOTS=['Frukost','Lunch','Middag','Snacks'];
+let LMV=[];const lmv=()=>LMV;
+fetch('../data/lmv.json').then(r=>r.json()).then(L=>{LMV=L.map(a=>({n:a[0],kcal:a[1],f:a[2],c:a[3],p:a[4],lmv:1}))}).catch(()=>{});
+const nrm=s=>String(s||'').toLowerCase();
+function fsearch(list,q,max){const w=nrm(q).split(/[\s,]+/).filter(Boolean);if(!w.length)return[];
+ return list.map((x,i)=>({x,i,n:nrm(x.n)})).filter(o=>w.every(t=>o.n.includes(t))).sort((a,b)=>(b.n.startsWith(w[0])-a.n.startsWith(w[0]))||a.n.length-b.n.length).slice(0,max)}
+const ingV=(x,k)=>x[k]==null||x.g==null?0:x[k]*x.g/100;
+function mealTot(ing){const t={kcal:0,f:0,c:0,p:0};ing.forEach(x=>{for(const k in t)t[k]+=ingV(x,k)});return t}
+const div=(t,n)=>{const o={};for(const k in t)o[k]=t[k]/(n||1);return o};
+function macroTxt(t){const e=t.f*9+t.c*4+t.p*4;const pc=v=>e?Math.round(v/e*100)+' %':'–';
+ return`Fett ${fmt(t.f,0)} g · Kolhydrat ${fmt(t.c,0)} g · Protein ${fmt(t.p,0)} g<div class="hint">Energi: fett ${pc(t.f*9)} · kolhydrat ${pc(t.c*4)} · protein ${pc(t.p*4)}</div>`}
+const saveFoods=()=>{if(!S.fL){toast('Livsmedel laddas fortfarande – försök igen');return}put('app/foods',{items:S.foods})};
+const saveBoxes=()=>{if(!S.bL){toast('Matlådor laddas fortfarande – försök igen');return false}S.boxes=S.boxes.filter(b=>b.left>0||b.made>=addD(TODAY,-60));put('app/boxes',{items:S.boxes});return true};
+const saveMeals=()=>{if(!S.mL){toast('Måltider laddas fortfarande – försök igen');return}put('app/meals',{items:S.meals})};
+const MD=()=>UI.meal||(UI.meal={n:'',por:1,ing:[]});
+function foodRes(){const q=UI.fq||'';if(nrm(q).trim().length<2)return'';
+ const own=fsearch(S.foods,q,8),lv=fsearch(lmv(),q,10).filter(o=>!S.foods.some(f=>nrm(f.n)===o.n));
+ const li=(o,src)=>`<button class="fr" onclick="addIng('${src}',${o.i})"><span>${esc(o.x.n)}</span><span class="hint">${fmt(o.x.kcal,0)} kcal${src==='lmv'?' · Livsmedelsverket':''}</span></button>`;
+ return own.map(o=>li(o,'own')).join('')+lv.map(o=>li(o,'lmv')).join('')||'<div class="hint" style="padding:6px 2px">Inget hittat.</div>'}
+function addIng(src,i){const f=src==='own'?S.foods[i]:lmv()[i];
+ if(src==='lmv'&&!S.foods.some(x=>nrm(x.n)===nrm(f.n))){S.foods.push({n:f.n,kcal:f.kcal,f:f.f,c:f.c,p:f.p,src:'lmv'});S.foods.sort((a,b)=>a.n.localeCompare(b.n,'sv'));saveFoods()}
+ MD().ing.push({n:f.n,g:null,q:null,u:'g',kcal:f.kcal,f:f.f,c:f.c,p:f.p,...(f.dl?{dl:f.dl}:{}),...(f.st?{st:f.st}:{})});UI.fq='';UI.focusG=MD().ing.length-1;render()}
+function mset(k,v){MD()[k]=v;render()}
+const UF={g:()=>1,dl:x=>x.dl,msk:x=>x.dl&&x.dl*.15,tsk:x=>x.dl&&x.dl*.05,st:x=>x.st};
+const unitsOf=x=>['g',...(x.dl?['dl','msk','tsk']:[]),...(x.st?['st']:[])];
+function toG(x,q,u){if(q==null)return null;const f=(UF[u]||UF.g)(x);return f?Math.round(q*f*10)/10:null}
+function gset(i,v){const x=MD().ing[i];x.q=num(v);x.g=toG(x,x.q,x.u||'g');render()}
+function uset(i,u){const x=MD().ing[i];if(x.q==null&&x.g!=null){x.q=x.g}x.u=u;x.g=toG(x,x.q,u);render()}
+function delIng(i){MD().ing.splice(i,1);render()}
+function saveMeal(){const m=MD();if(!m.n.trim()){toast('Ge måltiden ett namn');return}if(!m.ing.length){toast('Lägg till ingredienser');return}
+ const o={id:m.id||'m'+Date.now(),n:m.n.trim(),por:m.por||1,ing:m.ing.map(x=>({n:x.n,g:x.g,q:x.q,u:x.u,dl:x.dl,st:x.st,kcal:x.kcal,f:x.f,c:x.c,p:x.p}))};
+ const i=S.meals.findIndex(x=>x.id===o.id);if(i>=0)S.meals[i]=o;else S.meals.push(o);m.id=o.id;saveMeals();toast('Måltid sparad');render()}
+function editMeal(id){const m=S.meals.find(x=>x.id===id);UI.meal=clone(m);UI.toDay=null;render();scrollTo(0,0)}
+function delMeal(id){if(UI.delM!==id){UI.delM=id;render();return}S.meals=S.meals.filter(x=>x.id!==id);UI.delM=null;if(UI.meal&&UI.meal.id===id)UI.meal.id=null;saveMeals();toast('Måltid borttagen');render()}
+function toDayOpen(){const R=MD().replace;UI.toDay=R?{d:R.d,slot:R.slot||'Middag',por:1}:{d:addD(TODAY,-1),slot:'Middag',por:1};render()}
+function setToDayDate(v){if(v)UI.toDay.d=v;render()}
+function addToDay(){const m=MD(),T=UI.toDay;if(!m.ing.length){toast('Lägg till ingredienser');return}
+ const t=div(mealTot(m.ing),m.por||1),k=T.por||1;
+ const e={id:'e'+Date.now(),slot:T.slot,n:m.n.trim()||'Måltid',por:k,kcal:Math.round(t.kcal*k),f:+(t.f*k).toFixed(1),c:+(t.c*k).toFixed(1),p:+(t.p*k).toFixed(1)};if(m.id)e.mid=m.id;
+ e.ing=calcIng(m,k);
+ const o=clone(day(T.d));const R=m.replace;o.meals=(o.meals||[]).filter(x=>!(R&&R.d===T.d&&x.id===R.id)).concat(e);writeDay(T.d,o);UI.toDay=null;if(R){delete m.replace}toast('Lagt på '+T.d);render()}
+function calcIng(m,k){const sc=k/(m.por||1);return m.ing.filter(x=>x.g!=null).map(x=>{const g=+(x.g*sc).toFixed(1);const o={n:x.n,fn:x.n,g,q:x.q!=null?+(x.q*sc).toFixed(2):g,u:x.u||'g',giv:1,kcal:Math.round((x.kcal||0)*g/100),f:x.f==null?null:+(x.f*g/100).toFixed(1),c:x.c==null?null:+(x.c*g/100).toFixed(1),p:x.p==null?null:+(x.p*g/100).toFixed(1),k100:x.kcal,f100:x.f,c100:x.c,p100:x.p};if(x.dl)o.dl=x.dl;if(x.st)o.st=x.st;return o});}
+function clearMeal(){UI.meal=null;UI.toDay=null;render()}
+function mealCard(){const m=MD(),tot=mealTot(m.ing),pp=div(tot,m.por||1);const T=UI.toDay;
+ const rows=m.ing.map((x,i)=>`<tr><td>${esc(x.n)}${x.cl?' <span class="hint">· Claudes värde</span>':x.from&&nrm(x.from)!==nrm(x.n)?` <span class="hint">· för "${esc(x.from)}"</span>`:''}</td><td style="text-align:right;white-space:nowrap"><input class="num g" data-i="${i}" style="width:62px" inputmode="decimal" type="text" value="${ivl(x.q??x.g)}" onchange="gset(${i},this.value)"> ${unitsOf(x).length>1?`<select onchange="uset(${i},this.value)">${unitsOf(x).map(u=>`<option ${(x.u||'g')===u?'selected':''}>${u}</option>`).join('')}</select>`:'g'}${(x.u||'g')!=='g'&&x.g!=null?`<div class="hint">${fmt(x.g,0)} g</div>`:''}</td><td style="text-align:right">${x.g==null?'–':fmt(ingV(x,'kcal'),0)}</td><td style="text-align:right"><button class="btn sm" tabindex="-1" onclick="delIng(${i})">×</button></td></tr>`).join('');
+ return`<div class="card wide"><h2>${m.id?'Ändra måltid':'Måltid'}</h2>${m.replace?`<p class="hint" style="margin-top:0">Från uppskattningen för ${esc(m.replace.slot||'')} ${m.replace.d}. Rätta mängderna och lägg till, så ersätts uppskattningen.</p>`:''}
+ <div class="row" style="margin-top:0"><label>Namn</label><input type="text" style="flex:1;min-width:160px" value="${esc(m.n)}" onchange="MD().n=this.value"><label style="min-width:0;color:var(--mut)">Portioner</label><input class="num" style="width:60px" inputmode="numeric" type="text" value="${m.por||1}" onchange="mset('por',Math.max(1,num(this.value)||1))"></div>
+ ${m.ing.length?`<table class="mt"><tr><th>Ingrediens</th><th style="text-align:right">Mängd</th><th style="text-align:right">kcal</th><th></th></tr>${rows}</table>`:''}
+ <div style="position:relative;margin-top:10px"><input id="fq" type="text" style="width:100%" placeholder="Sök livsmedel…" value="${esc(UI.fq||'')}" oninput="UI.fq=this.value;document.getElementById('fres').innerHTML=foodRes()"><div id="fres" class="fres">${foodRes()}</div></div>
+ ${m.ing.length?`<div class="mtot"><div><div class="t">Per portion</div><div class="n">${fmt(pp.kcal,0)} <span class="hint">kcal</span></div>${macroTxt(pp)}</div>${(m.por||1)>1?`<div><div class="t">Totalt, ${m.por} portioner</div><div class="n">${fmt(tot.kcal,0)} <span class="hint">kcal</span></div></div>`:''}</div>`:''}
+ ${T?`<div class="row" style="flex-wrap:wrap;gap:8px;background:var(--soft);padding:10px;border-radius:10px">${dateField(T.d,'setToDayDate')}<select onchange="UI.toDay.slot=this.value">${SLOTS.map(s=>`<option ${T.slot===s?'selected':''}>${s}</option>`).join('')}</select><input class="num" style="width:60px" inputmode="decimal" type="text" value="${ivl(T.por)}" onchange="UI.toDay.por=num(this.value)||1;render()"><span class="hint">portioner, ${fmt(pp.kcal*(T.por||1),0)} kcal</span><button class="btn pri" onclick="addToDay()">Lägg till</button><button class="btn" onclick="UI.toDay=null;render()">Avbryt</button></div>`:''}
+ <div class="row"><button class="btn pri" onclick="saveMeal()">Spara måltid</button>${T?'':`<button class="btn" onclick="toDayOpen()">Lägg på dag</button><button class="btn" onclick="planCalc()">Spara som matlåda</button>`}${m.ing.length||m.n?`<button class="btn" onclick="clearMeal()">${m.id?'Ny måltid':'Rensa'}</button>`:''}</div></div>`}
+function mealsCard(){if(!S.meals.length)return'';
+ const L=[...S.meals].sort((a,b)=>a.n.localeCompare(b.n,'sv')).map(m=>{const t=div(mealTot(m.ing),m.por);return`<tr><td>${esc(m.n)}</td><td style="text-align:right">${m.por}</td><td style="text-align:right">${fmt(t.kcal,0)}</td><td style="text-align:right">${fmt(t.p,0)}</td><td style="text-align:right;white-space:nowrap"><button class="btn sm" onclick="editMeal('${m.id}')">Öppna</button> <button class="btn sm danger" onclick="delMeal('${m.id}')">${UI.delM===m.id?'Säker?':'×'}</button></td></tr>`}).join('');
+ return`<div class="card wide"><h2>Sparade måltider</h2><div style="overflow:auto"><table><tr><th></th><th style="text-align:right">Port.</th><th style="text-align:right">kcal/port</th><th style="text-align:right">Protein/port</th><th></th></tr>${L}</table></div></div>`}
+function fset(i,k,v){const f=S.foods[i];if(k==='n'){if(!v.trim())return;f.n=v.trim()}else if(k==='note'){if(v.trim())f.note=v.trim();else delete f.note}else{const v2=num(v);if(v2==null&&(k==='dl'||k==='st'))delete f[k];else f[k]=v2}saveFoods();toast('Sparat')}
+function delFood(i){if(UI.delF!==i){UI.delF=i;render();return}S.foods.splice(i,1);UI.delF=null;saveFoods();render()}
+function newFood(){const n=(UI.ffq||'').trim()||'Nytt livsmedel';S.foods.push({n,kcal:null,f:null,c:null,p:null});S.foods.sort((a,b)=>a.n.localeCompare(b.n,'sv'));UI.ffq=n;saveFoods();render()}
+function foodsCard(){const q=nrm(UI.ffq||'').trim();const L=S.foods.map((f,i)=>({f,i})).filter(o=>!q||q.split(/\s+/).every(t=>nrm(o.f.n).includes(t)));
+ const inp=(i,k,v,w)=>`<input type="text" ${k==='n'||k==='note'?'':'class="num" inputmode="decimal"'} style="width:${w}" value="${k==='n'||k==='note'?esc(v??''):ivl(v)}" onchange="fset(${i},'${k}',this.value)">`;
+ return`<div class="card wide"><details ${UI.fOpen?'open':''} ontoggle="UI.fOpen=this.open"><summary><b>Livsmedel</b> <span class="hint">${S.foods.length} st, per 100 g</span></summary>
+ <div class="row"><input type="text" style="flex:1" placeholder="Filtrera…" value="${esc(UI.ffq||'')}" oninput="UI.ffq=this.value;clearTimeout(window._ft);window._ft=setTimeout(render,250)"><button class="btn" onclick="newFood()">Nytt livsmedel</button></div>
+ <div style="overflow:auto;max-height:520px"><table class="ft"><tr><th>Namn</th><th>kcal</th><th>Fett</th><th>Kolh.</th><th>Prot.</th><th>g/dl</th><th>g/st</th><th>Notering</th><th></th></tr>
+ ${L.slice(0,q?200:60).map(({f,i})=>`<tr><td>${inp(i,'n',f.n,'190px')}</td><td>${inp(i,'kcal',f.kcal,'60px')}</td><td>${inp(i,'f',f.f,'54px')}</td><td>${inp(i,'c',f.c,'54px')}</td><td>${inp(i,'p',f.p,'54px')}</td><td>${inp(i,'dl',f.dl,'50px')}</td><td>${inp(i,'st',f.st,'50px')}</td><td>${inp(i,'note',f.note,'130px')}</td><td><button class="btn sm danger" onclick="delFood(${i})">${UI.delF===i?'Säker?':'×'}</button></td></tr>`).join('')}</table></div>
+ ${!q&&L.length>60?'<p class="hint">Visar 60. Filtrera för att hitta fler.</p>':''}</details></div>`}
+function vMat(){return`<div class="grid">${planCard()}${mealCard()}${mealsCard()}${kcalWeekCard()}${foodsCard()}</div>`}
+
+/* ---------- planering ---------- */
+function planBase(d){const b=burn(d<=TODAY?d:TODAY)||burn(addD(TODAY,-1));if(!b)return null;return d<=TODAY&&burn(d)?burn(d).tot:b.bmr*1.2}
+function logPlan(d,id){const o=clone(day(d));const pl=o.plan||[];const mv=pl.filter(e=>!id||e.id===id);if(!mv.length)return;
+ o.meals=(o.meals||[]).concat(mv.map((e,i)=>({...e,id:'e'+(Date.now()+i)})));o.plan=pl.filter(e=>!mv.includes(e));if(!o.plan.length)delete o.plan;writeDay(d,o);toast('Loggat');render()}
+function delPlan(d,id){const o=clone(day(d));fzBack((o.plan||[]).find(e=>e.id===id));o.plan=(o.plan||[]).filter(e=>e.id!==id);if(!o.plan.length)delete o.plan;writeDay(d,o);render()}
+function mealEntry(m,k,slot){const t=div(mealTot(m.ing),m.por||1);return{slot,n:m.n,por:k,...(m.id?{mid:m.id}:{}),kcal:Math.round(t.kcal*k),f:+(t.f*k).toFixed(1),c:+(t.c*k).toFixed(1),p:+(t.p*k).toFixed(1)}}
+function planWeek(){const ref=UI.pw||TODAY;const mon=addD(ref,-((pd(ref).getDay()+6)%7));return[...Array(7)].map((_,i)=>addD(mon,i))}
+function boxToggle(bid,d){const ds=planWeek();let src=null;for(const x of ds){const e=(day(x).plan||[]).find(e=>e.box===bid);if(e){src=e;break}}
+ const o=clone(day(d));const has=(o.plan||[]).some(e=>e.box===bid);
+ if(has){fzBack(o.plan.find(e=>e.box===bid));o.plan=o.plan.filter(e=>e.box!==bid)}else if(src){if(src.fz&&!fzTake(src.fz))return;o.plan=(o.plan||[]).concat({...src,id:'p'+Date.now()})}else return;
+ if(o.plan&&!o.plan.length)delete o.plan;writeDay(d,o);render()}
+function planCalc(){const m=MD();if(!m.ing.length){toast('Lägg till ingredienser');return}UI.box={calc:1,slot:'Lunch',por:1,cnt:2,days:[]};UI.dayAdd=null;render();scrollTo(0,0)}
+function boxMeal(B){if(B.calc){const m=MD();return m.ing.length?{id:m.id||null,n:(m.n||'').trim()||'Matlåda',por:m.por||1,ing:m.ing}:null}return S.meals.find(x=>x.id===B.mid)}
+function newBox(){const B=UI.box;const m=boxMeal(B);if(!m){toast('Välj en måltid');return}
+ const cnt=Math.max(B.cnt||0,B.days.length);if(!cnt){toast('Ange antal lådor');return}
+ const bid='b'+Date.now(),base={...mealEntry(m,B.por||1,B.slot),...(B.calc?{ing:calcIng(m,B.por||1)}:{})};const rest=cnt-B.days.length;
+ if(rest>0){S.boxes=S.boxes.concat({...base,id:bid,left:rest,made:TODAY});if(!saveBoxes())return}
+ B.days.forEach((d,i)=>{const o=clone(day(d));o.plan=(o.plan||[]).concat({...base,id:'p'+(Date.now()+i),box:bid,...(rest>0?{fz:bid}:{})});writeDay(d,o)});
+ UI.box=null;toast(rest>0?`${rest} ${rest===1?'låda':'lådor'} i kyl/frys`:'Matlåda planerad');render()}
+const FZ=id=>S.boxes.find(b=>b.id===id);
+function fzEntry(b){const{left,made,id,...e}=b;return{...e,box:id,fz:id}}
+function fzTake(id){const b=FZ(id);if(!b||b.left<=0){toast('Inga lådor kvar');return null}b.left--;return saveBoxes()?b:null}
+function fzEat(id){const b=fzTake(id);if(!b)return;const o=clone(day(TODAY));o.meals=(o.meals||[]).concat({...fzEntry(b),id:'e'+Date.now()});writeDay(TODAY,o);toast('Loggat i dag');render()}
+function fzPlan(id,d){const b=fzTake(id);if(!b)return;const o=clone(day(d));o.plan=(o.plan||[]).concat({...fzEntry(b),id:'p'+Date.now()});writeDay(d,o);render()}
+function fzDrop(id){const b=fzTake(id);if(b){toast('En låda borttagen');render()}}
+function fzBack(e){if(!e||!e.fz)return;const b=FZ(e.fz);if(b){b.left++;saveBoxes()}else{const{fz,box,id,...r}=e;S.boxes=S.boxes.concat({...r,id:fz,left:1,made:TODAY});saveBoxes()}}
+function boxForm(ds){const B=UI.box,opts=[...S.meals].sort((a,b)=>a.n.localeCompare(b.n,'sv'));const m=boxMeal(B);const cnt=Math.max(B.cnt||0,B.days.length);
+ return`<div class="addm"><div class="row" style="margin:0;gap:6px;flex-wrap:wrap">${B.calc?`<b>${esc(m?m.n:'Matlåda')}</b><span class="hint">från kalkylatorn</span>`:`<select onchange="UI.box.mid=this.value;render()"><option value="">Välj sparad måltid…</option>${opts.map(x=>`<option value="${x.id}" ${B.mid===x.id?'selected':''}>${esc(x.n)}</option>`).join('')}</select>`}</div>
+ <div class="row" style="margin:6px 0 0;gap:6px;flex-wrap:wrap"><input class="num" style="width:52px" inputmode="numeric" type="text" value="${ivl(B.cnt)}" onchange="UI.box.cnt=num(this.value)||0;render()"><span class="hint">lådor ·</span>
+ <input class="num" style="width:52px" inputmode="decimal" type="text" value="${ivl(B.por)}" onchange="UI.box.por=num(this.value)||1;render()"><span class="hint">port/låda${m?', '+k0(div(mealTot(m.ing),m.por||1).kcal*(B.por||1))+' kcal':''} ·</span>
+ <select onchange="UI.box.slot=this.value">${SLOTS.map(x=>`<option ${B.slot===x?'selected':''}>${x}</option>`).join('')}</select></div>
+ <div class="hint" style="margin-top:8px">Planera på dag (valfritt)</div><div class="dots" style="margin-top:4px">${ds.map(d=>`<button class="${B.days.includes(d)?'on':''}" onclick="UI.box.days=UI.box.days.includes('${d}')?UI.box.days.filter(x=>x!=='${d}'):UI.box.days.concat('${d}');render()">${WD[pd(d).getDay()]}</button>`).join('')}</div>
+ <div class="row" style="margin:8px 0 0;gap:6px;flex-wrap:wrap"><button class="btn sm pri" onclick="newBox()">Spara</button><button class="btn sm" onclick="UI.box=null;render()">Avbryt</button>${cnt?`<span class="hint">${B.days.length?B.days.length+' planerade'+(cnt>B.days.length?', ':''):''}${cnt>B.days.length?(cnt-B.days.length)+' i kyl/frys':''}</span>`:''}</div></div>`}
+function fzList(ds){const L=S.boxes.filter(b=>b.left>0);if(!L.length)return'';
+ return`<div class="hint" style="margin-top:6px">I kyl/frys</div>${L.map(b=>`<div class="mlrow"><span style="flex:1;min-width:140px">${esc(b.n)} <span class="hint">× ${b.left} · ${k0(b.kcal)} kcal/st · lagad ${b.made}</span></span><span class="dots">${ds.map(d=>`<button title="Planera ${d}" onclick="fzPlan('${b.id}','${d}')">${WD[pd(d).getDay()]}</button>`).join('')}</span><button class="btn sm pri" onclick="fzEat('${b.id}')">Ät i dag</button><button class="btn sm" title="Ta bort en låda" onclick="fzDrop('${b.id}')">−1</button></div>`).join('')}`}
+function planCard(){const ds=planWeek(),mon=ds[0];let sumL=0,sumP=0,sumB=0,emp=0;
+ const cols=ds.map(d=>{const g=day(d),ms=g.meals||[],pl=g.plan||[];const A=UI.dayAdd&&UI.dayAdd.d===d&&UI.dayAdd.to==='plan'?UI.dayAdd:null;
+  const lk=ms.reduce((a,e)=>a+(e.kcal||0),0)+alcK(g),pk=pl.reduce((a,e)=>a+(e.kcal||0),0),b=planBase(d);sumL+=lk;sumP+=pk;if(b)sumB+=b;if(!ms.length&&!pl.length&&d>=TODAY)emp++;
+  const it=(e,pl)=>`<div class="pm ${pl?'':'done'}"><span class="sl">${esc(e.slot||'')}${pl&&d<=TODAY?`<button class="x" title="Logga" onclick="logPlan('${d}','${e.id}')">✓</button>`:''}${pl?`<button class="x" title="Ta bort" onclick="delPlan('${d}','${e.id}')">×</button>`:''}</span><span class="mn">${esc(e.n)}${e.por&&e.por!==1?` <span class="hint">×${fmt(e.por,e.por%1?1:0)}</span>`:''}</span><span class="kc">${k0(e.kcal)}</span></div>`;
+  const items=SLOTS.flatMap(s=>[...ms.filter(e=>e.slot===s).map(e=>it(e,0)),...pl.filter(e=>e.slot===s).map(e=>it(e,1))]).join('')+ms.filter(e=>!SLOTS.includes(e.slot)).map(e=>it(e,0)).join('');
+  const tag=d===TODAY?'<span class="tg td">I dag</span>':ms.length&&!pl.length&&d<TODAY?'<span class="tg">Loggat</span>':'';
+  return`<div class="pd ${d<TODAY?'past':''} ${d===TODAY?'today':''}"><div class="ph"><b>${WD[pd(d).getDay()]}</b> <span class="hint">${d.slice(5)}</span>${tag}</div>
+   ${items||'<div class="hint" style="padding:4px 0">Inget</div>'}${alcK(g)?`<div class="hint">+ alkohol ${k0(alcK(g))}</div>`:''}
+   <button class="add${A?' on':''}" onclick="UI.dayAdd=${A?'null':`{d:'${d}',to:'plan',slot:'Middag',mid:'__food',por:1,n:'',kcal:null}`};render()">${A?'Lägger till här…':'+ Lägg till'}</button>
+   <div class="dt"><b>${k0(lk+pk)}</b>${b?`<span class="hint"> av ${k0(b)}</span>`:''}</div>${b?`<div class="bar"><i style="width:${Math.min(100,(lk+pk)/b*100)}%;background:${lk+pk<=b?'var(--acc)':'#c46b5a'}"></i></div>`:''}
+   ${pl.length&&d<=TODAY?`<button class="btn sm pri" style="width:100%;margin-top:6px" onclick="logPlan('${d}')">Logga planerat</button>`:''}</div>`}).join('');
+ const boxes={};ds.forEach(d=>(day(d).plan||[]).forEach(e=>{if(e.box){(boxes[e.box]=boxes[e.box]||{n:e.n,kcal:e.kcal,days:[]}).days.push(d)}}));
+ const kv=sumB-sumL-sumP;
+ return`<div class="card wide"><h2>Planering <span class="sub">v${isoWeek(mon)} · ${nice(mon)} – ${nice(ds[6])}</span><span style="margin-left:auto;display:flex;gap:4px"><button class="btn sm" onclick="UI.pw=addD('${mon}',-7);UI.dayAdd=null;render()">‹</button>${ds.includes(TODAY)?'':`<button class="btn sm" onclick="UI.pw=null;render()">I dag</button>`}<button class="btn sm" onclick="UI.pw=addD('${mon}',7);UI.dayAdd=null;render()">›</button></span></h2>
+ <div class="pgrid">${cols}</div>${UI.dayAdd&&UI.dayAdd.to==='plan'&&ds.includes(UI.dayAdd.d)?`<div style="margin-top:10px"><b style="font-size:14px">Planera ${WD[pd(UI.dayAdd.d).getDay()]} ${UI.dayAdd.d}</b>${dayAddForm(UI.dayAdd.d,UI.dayAdd)}</div>`:''}
+ <div class="boxes"><div><b style="font-size:14px">Matlådor</b>
+  ${Object.entries(boxes).map(([id,x])=>`<div class="mlrow"><span style="flex:1">${esc(x.n)} <span class="hint">${x.days.length} st · ${k0(x.kcal)} kcal/st</span></span><span class="dots">${ds.map(d=>`<button class="${x.days.includes(d)?'on':''}" onclick="boxToggle('${id}','${d}')">${WD[pd(d).getDay()]}</button>`).join('')}</span></div>`).join('')}
+  ${fzList(ds)}
+  ${UI.box?boxForm(ds):`<button class="btn sm" style="margin-top:8px" onclick="UI.box={mid:'',slot:'Lunch',por:1,cnt:2,days:[]};render()">+ Ny matlåda</button>`}</div>
+ <div class="ksec" style="border:0;margin:0;padding:0"><b style="font-size:14px">Veckan</b><div class="kgrid" style="margin-top:6px">
+  <div><div class="t">Loggat</div><div class="n">${k0(sumL)}</div></div><div><div class="t">Planerat</div><div class="n">${k0(sumP)}</div></div>
+  <div><div class="t">Förbrukning</div><div class="n">${sumB?k0(sumB):'–'}</div>${sumB?`<div class="hint"><b class="st ${kv>=0?'ok':'no'}">${k0(Math.abs(kv))} ${kv>=0?'kvar':'över'}</b></div>`:''}</div></div>
+  ${emp?`<div class="hint" style="margin-top:8px">${emp} ${emp===1?'dag':'dagar'} utan mat än</div>`:''}</div></div></div>`}
+/* måltider på en dag, i Gårdagen-kortet */
+function dayMealsRow(y){const g=day(y),ms=g.meals||[];const A=UI.dayAdd&&UI.dayAdd.d===y&&!UI.dayAdd.to?UI.dayAdd:null;const pl=g.plan||[];
+ const tot=ms.reduce((a,e)=>a+(e.kcal||0),0);
+ const list=SLOTS.flatMap(s=>ms.filter(e=>e.slot===s)).concat(ms.filter(e=>!SLOTS.includes(e.slot)));
+ return`<details class="mdet" ${UI.mealsOpen===y||A||UI.notesOpen===y?'open':''} ontoggle="UI.mealsOpen=this.open?'${y}':null"><summary>Måltider <span class="hint">${ms.length?`${(n=>n+(n===1?' måltid':' måltider'))(new Set(ms.map(e=>e.slot||'')).size)} · ${fmt(tot,0)} kcal`:'inga loggade'}${pl.length?` · ${new Set(pl.map(e=>e.slot||'')).size} planerade`:''}</span></summary><div style="margin-top:6px">
+  ${list.map((e,i)=>`<div class="mitem${i&&list[i-1].slot===e.slot?' msame':''}"><div class="mrow"><span class="hint" style="width:58px">${i&&list[i-1].slot===e.slot?'':esc(e.slot||'')}</span><span style="flex:1">${e.est?'<span class="hint" title="Uppskattat av Claude">≈ </span>':''}${esc(e.n)}${e.lo&&e.hi?` <span class="hint">${k0(e.lo)}–${k0(e.hi)}</span>`:''}${(e.src||[]).map((u,i)=>` <a class="hint" href="${esc(u)}" target="_blank" rel="noopener">källa${e.src.length>1?' '+(i+1):''}</a>`).join('')}${e.por&&e.por!==1?` <span class="hint">× ${fmt(e.por,e.por%1?1:0)}</span>`:''}${e.amt?` <span class="hint">${esc(e.amt)}</span>`:''}</span><span>${fmt(e.kcal,0)} kcal</span><button class="btn sm" onclick="delDayMeal('${y}','${e.id}')">×</button></div>${e.est?estDetail(y,e):e.ing?`<div class="estd"><button class="lnk" onclick="openInCalc('${y}','${e.id}')">Öppna i kalkylatorn</button></div>`:''}</div>`).join('')}
+  ${ms.length?`<div class="mrow" style="border:0"><span style="flex:1"></span><b>${fmt(tot,0)} kcal</b></div>`:''}
+  ${pl.length?`<div class="mrow" style="border:0"><span class="hint" style="flex:1">Planerat: ${pl.map(e=>esc(e.n)).join(', ')} · ${k0(pl.reduce((a,e)=>a+(e.kcal||0),0))} kcal</span><button class="btn sm" onclick="logPlan('${y}')">Logga planerat</button></div>`:''}
+  ${A?dayAddForm(y,A):`<button class="btn sm" onclick="UI.dayAdd={d:'${y}',slot:'Middag',mid:'__food',por:1,n:'',kcal:null};render()">+ Lägg till</button>`}
+ ${fritext(y)}</div></details>`}
+function dayFoodRes(){const A=UI.dayAdd,q=A.fq||'';if(nrm(q).trim().length<2)return'';
+ const own=fsearch(S.foods,q,6),lv=fsearch(lmv(),q,6).filter(o=>!S.foods.some(f=>nrm(f.n)===o.n));
+ return own.map(o=>`<button class="fr" onclick="pickDayFood('own',${o.i})"><span>${esc(o.x.n)}</span><span class="hint">${fmt(o.x.kcal,0)} kcal</span></button>`).join('')+lv.map(o=>`<button class="fr" onclick="pickDayFood('lmv',${o.i})"><span>${esc(o.x.n)}</span><span class="hint">${fmt(o.x.kcal,0)} kcal · Livsmedelsverket</span></button>`).join('')}
+function pickDayFood(src,i){let f=src==='own'?S.foods[i]:lmv()[i];if(src==='lmv'&&!S.foods.some(x=>nrm(x.n)===nrm(f.n))){S.foods.push({n:f.n,kcal:f.kcal,f:f.f,c:f.c,p:f.p,src:'lmv'});S.foods.sort((a,b)=>a.n.localeCompare(b.n,'sv'));saveFoods()}
+ const A=UI.dayAdd;A.food=clone(f);A.u=f.st?'st':'g';A.q=f.st?1:100;A.fq='';render()}
+function dayFoodPick(A){if(!A.food)return`<div style="flex:1;min-width:200px"><input type="text" style="width:100%" placeholder="Sök livsmedel…" value="${esc(A.fq||'')}" oninput="UI.dayAdd.fq=this.value;document.getElementById('dfres').innerHTML=dayFoodRes()"><div id="dfres" class="fres">${dayFoodRes()}</div></div>`;
+ const f=A.food,g=toG(f,A.q,A.u);return`<span style="flex-basis:100%">${esc(f.n)} <button class="lnk" onclick="UI.dayAdd.food=null;render()">byt</button></span><input class="num" style="width:62px" inputmode="decimal" type="text" value="${ivl(A.q)}" onchange="UI.dayAdd.q=num(this.value);render()">${unitsOf(f).length>1?`<select onchange="UI.dayAdd.u=this.value;render()">${unitsOf(f).map(u=>`<option ${A.u===u?'selected':''}>${u}</option>`).join('')}</select>`:'g'}<span class="hint">${g!=null?(A.u!=='g'?fmt(g,0)+' g, ':'')+fmt(g*f.kcal/100,0)+' kcal':''}</span>`}
+function agrow(t){if(!t.offsetParent)return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
+document.addEventListener('toggle',e=>{if(e.target.open&&e.target.querySelectorAll)e.target.querySelectorAll('textarea.ag').forEach(agrow)},true);
+function fritext(y){const notes=day(y).notes||{};return`<details ${UI.notesOpen===y?'open':''} ontoggle="UI.notesOpen=this.open?'${y}':null"><summary>Fritext <span class="hint">beskriv maten</span></summary>
+   <div class="ftx">${['Frukost','Lunch','Middag','Snacks'].map(k=>`<div class="fti"><div class="fth"><span class="hint">${k}</span><div class="estb"><button class="btn sm" onclick="copyAsk('${y}','${k}')">Kopiera fråga</button><button class="btn sm" onclick="UI.paste=UI.paste==='${y+k}'?null:'${y+k}';render()">Klistra in svar</button></div></div>${UI.paste===y+k?`<textarea class="ag" rows="2" id="pasteBox" placeholder="Svaret från Claude"></textarea><button class="btn pri" style="margin:6px 0" onclick="readAnswer('${y}','${k}')">Läs in</button>`:''}<textarea class="ag" rows="1" data-slot="${k}" oninput="agrow(this)" onchange="setNote('${y}','${k}',this.value)">${esc(notes[k]||'')}</textarea></div>`).join('')}</div>
+  </details>`}
+function dayAddForm(y,A){const opts=[...S.meals].sort((a,b)=>a.n.localeCompare(b.n,'sv'));
+ return`<div class="addm"><div class="row" style="margin:0;gap:6px;flex-wrap:wrap"><select onchange="UI.dayAdd.slot=this.value">${SLOTS.map(s=>`<option ${A.slot===s?'selected':''}>${s}</option>`).join('')}</select>
+  <select style="flex:1 1 160px;min-width:0;max-width:100%" onchange="UI.dayAdd.mid=this.value;render()"><option value="__food" ${A.mid==='__food'?'selected':''}>Livsmedel…</option><option value="" ${A.mid===''?'selected':''}>Snabb: namn och kcal</option>${opts.map(m=>`<option value="${m.id}" ${A.mid===m.id?'selected':''}>${esc(m.n)}</option>`).join('')}</select></div>
+  <div class="row" style="margin:6px 0 0;gap:6px;flex-wrap:wrap">${A.mid==='__food'?dayFoodPick(A):A.mid?`<input class="num" style="width:60px" inputmode="decimal" type="text" value="${ivl(A.por)}" onchange="UI.dayAdd.por=num(this.value)||1;render()"><span class="hint">portioner, ${fmt(div(mealTot(S.meals.find(m=>m.id===A.mid).ing),S.meals.find(m=>m.id===A.mid).por).kcal*(A.por||1),0)} kcal</span>`
+   :`<input type="text" placeholder="Vad?" style="flex:1;min-width:120px" value="${esc(A.n)}" onchange="UI.dayAdd.n=this.value"><input class="num" style="width:70px" inputmode="numeric" type="text" placeholder="kcal" value="${ivl(A.kcal)}" onchange="UI.dayAdd.kcal=num(this.value)">`}
+   <button class="btn sm pri" onclick="addDayMeal('${y}')">Lägg till</button><button class="btn sm" onclick="UI.dayAdd=null;render()">Avbryt</button></div></div>`}
+function estDetail(y,e){const open=UI.showEst===e.id;
+ return`<div class="estd"><button class="lnk" onclick="UI.showEst=${open?'null':`'${e.id}'`};render()">${open?'Dölj':'Visa hur'}</button>${e.ing?` · <button class="lnk" onclick="openInCalc('${y}','${e.id}')">Öppna i kalkylatorn</button>`:''}
+ ${open?`${e.ing?`<table class="mt" style="margin-top:4px">${e.ing.map(x=>`<tr><td>${esc(x.n)}${x.k100!=null&&!x.fn?' <span class="hint">· Claudes värde</span>':''}</td><td style="text-align:right">${x.q!=null&&x.u&&x.u!=='g'?fmt(x.q,x.q%1?1:0)+' '+x.u+' = ':''}${x.g!=null?fmt(x.g,0)+' g':''}${x.k100!=null&&!x.giv?' <span class="hint">gissat</span>':''}</td><td style="text-align:right">${fmt(x.kcal,0)} kcal</td></tr>`).join('')}</table>`:'<div class="hint">Inga detaljer sparade för den här uppskattningen. Uppskatta igen för att se dem.</div>'}${e.note?`<div class="hint" style="margin-top:4px">${esc(e.note)}</div>`:''}`:''}</div>`}
+/* hitta livsmedel för ett namn från Claude: hela namnet, annars enskilda ord, längst först */
+function matchFood(name){const tries=[name,...nrm(name).split(/[\s,\/]+/).filter(w=>w.length>2).sort((a,b)=>b.length-a.length)];
+ for(const q of tries){const o=fsearch(S.foods,q,1)[0];if(o)return o.x;const l=fsearch(lmv(),q,1)[0];if(l)return l.x}return null}
+function openInCalc(y,id){const e=(day(y).meals||[]).find(x=>x.id===id);if(!e||!e.ing)return;
+ UI.meal={n:e.n,por:1,replace:{d:y,id,slot:e.slot},ing:e.ing.map(x=>{if(x.k100!=null)return{n:x.fn||x.n,g:x.g,q:x.q??x.g,u:x.u||'g',kcal:x.k100,f:x.f100,c:x.c100,p:x.p100,...(x.dl?{dl:x.dl}:{}),...(x.st?{st:x.st}:{}),...(x.fn?(nrm(x.fn)!==nrm(x.n)?{from:x.n}:{}):{cl:1})};const imp=x.g?x.kcal/x.g*100:0;let f=x.g?matchFood(x.n):null;if(f&&imp>0&&Math.abs((f.kcal||0)-imp)/imp>0.35)f=null;
+  if(f)return{n:f.n,g:x.g,kcal:f.kcal,f:f.f,c:f.c,p:f.p,from:x.n};
+  return{n:x.n,g:x.g||100,kcal:x.g?Math.round(x.kcal/x.g*100):x.kcal,f:null,c:null,p:null,cl:1}})};
+ UI.toDay={d:y,slot:e.slot||'Middag',por:1};UI.fq='';go('mat')}
+function addDayMeal(y){const A=UI.dayAdd;let e;const to=A.to==='plan'?'plan':'meals';
+ if(A.mid==='__food'){const f=A.food,g=f?toG(f,A.q,A.u):null;if(!f||!g){toast('Välj livsmedel och mängd');return}const v=k=>f[k]==null?null:+(f[k]*g/100).toFixed(1);e={slot:A.slot,n:f.n,amt:fmt(A.q,A.q%1?1:0)+' '+A.u,kcal:Math.round(f.kcal*g/100),f:v('f'),c:v('c'),p:v('p')}}
+ else if(A.mid){const m=S.meals.find(x=>x.id===A.mid);const t=div(mealTot(m.ing),m.por),k=A.por||1;e={slot:A.slot,n:m.n,por:k,mid:m.id,kcal:Math.round(t.kcal*k),f:+(t.f*k).toFixed(1),c:+(t.c*k).toFixed(1),p:+(t.p*k).toFixed(1)}}
+ else{if(!(A.n||'').trim()||A.kcal==null){toast('Fyll i vad och kcal');return}e={slot:A.slot,n:A.n.trim(),kcal:Math.round(A.kcal)}}
+ e.id=(to==='plan'?'p':'e')+Date.now();const o=clone(day(y));o[to]=(o[to]||[]).concat(e);UI.dayAdd=null;writeDay(y,o);toast(to==='plan'?'Planerat':'Sparat');render()}
+function delDayMeal(y,id){const o=clone(day(y));o.meals=(o.meals||[]).filter(e=>e.id!==id);if(!o.meals.length)delete o.meals;writeDay(y,o);render()}
+
+/* ---------- KCAL (information, inga poäng) ---------- */
+const KS=()=>S.settings.kcal;
+function wAt(d){const v=[];for(let i=0;i<7;i++){const o=day(addD(d,-i));if(o.w!=null)v.push(o.w)}if(v.length)return v.reduce((a,b)=>a+b,0)/v.length;
+ for(let i=7;i<120;i++){const o=day(addD(d,-i));if(o.w!=null)return o.w}return null}
+function ageAt(b,d){let a=+d.slice(0,4)-+b.slice(0,4);if(d.slice(5)<b.slice(5))a--;return a}
+const kcalReady=()=>{const K=KS();return!!(K.h&&K.born&&K.sex)};
+/* förbrukning: basalmetabolism (Mifflin–St Jeor) × 1,2 + promenadsteg över 4 000 + löpning + annan träning utan sträcka */
+function burn(d){const K=KS();if(!kcalReady())return null;const w=wAt(d);if(w==null)return null;
+ const bmr=10*w+6.25*K.h-5*ageAt(K.born,d)+(K.sex==='m'?5:-161);const o=day(d),rs=S.runs.filter(r=>r.date===d);
+ const runKm=rs.filter(r=>r.type==='lop').reduce((a,r)=>a+(r.km||0),0),stride=(K.stride||0.413*K.h/100)/1000;
+ const walk=o.st==null?0:Math.max(0,o.st-runKm*900-4000)*stride*0.5*w;
+ const run=runKm*w,other=rs.filter(r=>r.type!=='lop'&&!r.km).reduce((a,r)=>a+(r.sec||0)/60*5,0);
+ const tot=bmr*1.2+walk+run+other;return{w,bmr,walk,run,other,tot,goal:tot-(K.def||0),prot:(K.prot||0)*w}}
+const alcK=o=>(o.u||0)*((KS().alc||{})[o.drink||'ol']||0);
+/* intag: loggade måltider, annars uppskattat från matnivån; alkohol läggs till */
+function eaten(d){const o=day(d),ms=o.meals||[],alc=alcK(o);
+ if(ms.length){const s=k=>ms.reduce((a,e)=>a+(e[k]||0),0);return{kcal:s('kcal')+alc,food:s('kcal'),alc,p:ms.every(e=>e.p!=null)?s('p'):null,typ:'logg'}}
+ const f=foodVal(o),b=burn(d);if(f==null||!b)return null;const food=b.tot+((KS().lvl||[])[f-1]||0);return{kcal:food+alc,food,alc,p:null,typ:'niva'}}
+function kcalDays(mon,upto){const out=[];for(let i=0;i<7;i++){const d=addD(mon,i);if(upto&&d>upto)break;const e=eaten(d),b=burn(d);if(e&&b)out.push({d,e,b})}return out}
+const k0=n=>fmt(n,0);
+function kcalBox(ref){if(!kcalReady())return`<div class="ksec"><span class="hint">Fyll i längd, födelsedatum och kön under Inställningar.</span></div>`;
+ const mon=addD(ref,-((pd(ref).getDay()+6)%7)),L=kcalDays(mon,ref),y=L.find(x=>x.d===ref);
+ const n=L.length,sum=f=>L.reduce((a,x)=>a+f(x),0),eat=sum(x=>x.e.kcal),burnT=sum(x=>x.b.tot),baseT=sum(x=>x.b.bmr*1.2),goalT=sum(x=>x.b.goal),nl=L.filter(x=>x.e.typ==='logg').length;
+ /* marginal mot förbrukningen: kvar (grönt) eller över (rött) */
+ const mg=(e,b)=>{const d=Math.round(b-e);return`<div class="hint"><b class="st ${d>=0?'ok':'no'}">${d>=0?k0(d)+' kvar':k0(-d)+' över'}</b></div>`};
+ const bx=(bs,b)=>{const x=Math.round(b-bs);return k0(bs)+(x>0?' + '+k0(x):'')};
+ const col=(t,e,b,bs,extra)=>`<div><div class="t">${t}</div><div class="n">${e!=null?k0(e):'–'}</div>${e!=null?`<div class="hint">av ${bx(bs,b)}${extra||''}</div>${mg(e,b)}`:''}</div>`;
+ const td=eaten(TODAY),tb=burn(TODAY),tl=tb&&td?tb.tot-td.kcal:0;
+ const today=td&&td.typ==='logg'&&tb?`<div class="kday"><div><div class="t">I dag hittills</div><div class="n">${k0(td.kcal)}</div><div class="hint">av ${bx(tb.bmr*1.2,tb.tot)}</div></div><div style="text-align:right"><div class="t">${tl>=0?'Kvar i dag':'Över i dag'}</div><div class="n"><span class="st ${tl>=0?'ok':'no'}">${k0(Math.abs(tl))}</span></div><div class="hint">steg räknas när de loggas</div></div></div>`:'';
+ return`<div class="ksec">${today}<div class="kgrid">
+  ${col('I går',y?y.e.kcal:null,y?y.b.tot:0,y?y.b.bmr*1.2:0,y&&y.e.typ==='niva'?' · uppskattat':'')}
+  ${col('Snitt v'+isoWeek(mon),n?eat/n:null,n?burnT/n:0,n?baseT/n:0)}
+  ${col('Veckan hittills',n?eat:null,burnT,baseT)}</div>
+  ${n?`<div class="bar"><i style="width:${Math.min(100,eat/(burnT*1.15)*100)}%;background:${eat<=burnT?'var(--acc)':'#c46b5a'}"></i><u style="left:${100/1.15}%" title="förbrukning"></u><u style="left:${goalT/(burnT*1.15)*100}%;opacity:.3" title="mål"></u></div>
+  ${(()=>{if(!n)return'';const ex=sum(x=>x.b.tot-x.b.bmr*1.2)/n,R=[];for(let d=addD(ref,1);d<=addD(mon,6);d=addD(d,1)){const b=burn(d);if(b)R.push({d,b:Math.max(b.tot,b.bmr*1.2+ex),g:Math.max(b.tot,b.bmr*1.2+ex)-(KS().def||0),e:d===TODAY&&td&&td.typ==='logg'?td.kcal:0})}
+   if(!R.length)return'';const eT=R.reduce((a,x)=>a+x.e,0),keep=burnT-eat+R.reduce((a,x)=>a+x.b,0)-eT,gl=goalT-eat+R.reduce((a,x)=>a+x.g,0)-eT,m=R.length;
+   const v=(x,t)=>`${t} <b class="st ${x>=0?'ok':'no'}">${x>=0?k0(x):k0(-x)+' över'}</b>${m>1&&x>0?` <span class="hint">(${k0(x/m)}/dag)</span>`:''}`;
+   return`<div class="krest"><span class="t">Kvar ${WDK[(pd(R[0].d).getDay()+6)%7]}${m>1?'–sön':''}${eT?', efter i dag hittills':''}</span><span>${v(keep,'Hålla vikten')}</span><span>${v(gl,'Med underskott')}</span></div>`})()}
+  <div class="hint">Förbrukning = bas + steg och träning. ${nl} ${nl===1?'loggad':'loggade'}${n-nl?`, ${n-nl} ${n-nl===1?'uppskattad':'uppskattade'} från matnivån`:''} · mål med underskott ${k0(goalT)}</div>`:''}</div>`}
+/* uppskatta med Claude: kopiera frågan till en konversation, klistra in svaret (kostar inget extra) */
+function askText(y,slot){const text=((day(y).notes||{})[slot]||'').trim();
+ return`Du uppskattar energi och näring i en måltid för en matdagbok.
+Svara ENDAST med ett JSON-objekt, utan annan text:
+{"namn":"kort beskrivning på svenska, högst 40 tecken","kcal":heltal,"lo":heltal,"hi":heltal,"fett":gram,"kolhydrat":gram,"protein":gram,"ingredienser":[{"namn":"livsmedel","mangd":tal eller null,"enhet":"g|dl|msk|tsk|st" eller null,"gram":tal,"kcal":heltal,"fett":gram,"kolhydrat":gram,"protein":gram}],"kommentar":"en mening om den största osäkerheten","kallor":["url"]}
+kcal är din bästa gissning, lo och hi ett rimligt spann. Räkna på det som personen faktiskt åt och det som syns på en eventuell bild: följ angivna mängder, och om något delas (t.ex. "/3" eller "delat på tre") räkna bara personens del. Är en mängd inte angiven, gissa en normal portion för ${KS().sex==='m'?'en vuxen man':'en vuxen kvinna'}. Avgör om det är hemlagat eller restaurang: restaurangportioner är ofta större och har mer fett och sås, men använd inte det för hemlagad mat.
+Dela upp sammansatta saker som dressing och sås i sina delar (t.ex. olja, honung, senap). Lista varje ingrediens. mangd och enhet: exakt som i texten om mängden anges där (för personens del, t.ex. 230 g /3 blir 76.7 g), annars null. gram: mängden i gram, din gissning om den inte anges (för torra varor som pasta, ris och quinoa: torrvikt). Summan av kcal ska stämma med kcal. Använd vanliga svenska livsmedelsnamn, gärna exakt något av dessa när det passar: ${S.foods.map(f=>f.n).join(', ')}.
+${(KS().hints||'').trim()?'Om personens mat (gäller om inget annat sägs): '+KS().hints.trim()+'\n':''}Om måltiden kommer från en kedja eller produkt med publicerade näringsvärden, använd dem och ange källan i kallor, annars lämna kallor tom.
+Måltid (${slot.toLowerCase()}): ${text||'se bilden'}`;}
+async function copyAsk(y,slot){try{await navigator.clipboard.writeText(askText(y,slot));toast('Frågan är kopierad')}catch(e){toast('Kunde inte kopiera')}}
+function readAnswer(y,slot){const t=document.getElementById('pasteBox').value,text=((day(y).notes||{})[slot]||'').trim();
+ try{const r=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+  const kc=Math.round(+r.kcal);if(!(kc>0))throw{message:'tomt svar'};
+  const nn=v=>v==null||isNaN(+v)?null:Math.round(+v*10)/10;
+  const e={id:'e'+Date.now(),slot,n:String(r.namn||text||'Måltid').slice(0,60),kcal:kc,lo:Math.round(+r.lo)||null,hi:Math.round(+r.hi)||null,f:nn(r.fett),c:nn(r.kolhydrat),p:nn(r.protein),est:'text'};
+  const ing=estIng(r.ingredienser);if(ing.length){e.ing=ing;const T=ing.reduce((a,x)=>({kcal:a.kcal+x.kcal,f:a.f+(x.f||0),c:a.c+(x.c||0),p:a.p+(x.p||0)}),{kcal:0,f:0,c:0,p:0});
+   if(T.kcal>0){const rl=e.lo&&kc?Math.min(1,e.lo/kc):.8,rh=e.hi&&kc?Math.max(1,e.hi/kc):1.2,G=ing.filter(x=>!x.giv).reduce((a,x)=>a+x.kcal,0);e.kcal=Math.round(T.kcal);e.f=nn(T.f);e.c=nn(T.c);e.p=nn(T.p);if(G>0){e.lo=Math.round((T.kcal-G+G*rl)/10)*10;e.hi=Math.round((T.kcal-G+G*rh)/10)*10}else{delete e.lo;delete e.hi}}}
+  if(r.kommentar)e.note=String(r.kommentar).slice(0,200);
+  const src=(Array.isArray(r.kallor)?r.kallor:[]).filter(u=>typeof u==='string'&&/^https:\/\//.test(u)).slice(0,3);if(src.length)e.src=src;
+  const o=clone(day(y));o.meals=(o.meals||[]).filter(x=>!(x.est&&x.slot===slot)).concat(e);writeDay(y,o);UI.paste=null;toast(slot+': ≈ '+e.kcal+' kcal')}
+ catch(e){toast('Svaret gick inte att läsa');console.warn(e);return}
+ render()}
+/* räkna om Claudes ingredienser: angivna mängder via livsmedelslistan, annars Claudes gram; kcal från listan när den passar */
+function estIng(list){const nn=v=>v==null||v===''||isNaN(+v)?null:+v;
+ return(Array.isArray(list)?list:[]).slice(0,25).map(x=>{if(!x||!x.namn)return null;const n=String(x.namn).slice(0,60),cg=nn(x.gram),ck=nn(x.kcal)||0;
+  let f=matchFood(n);const imp=cg?ck/cg*100:0;if(f&&imp>0&&Math.abs((f.kcal||0)-imp)/imp>0.35)f=null;
+  const q=nn(x.mangd),u=['g','dl','msk','tsk','st'].includes(x.enhet)?x.enhet:null;let g=null,given=false;
+  if(q!=null&&u){if(u==='g'){g=q;given=true}else if(f){const k=toG(f,q,u);if(k!=null){g=k;given=true}}}
+  if(g==null)g=cg;if(g==null)return null;
+  const per=f?{kcal:f.kcal,f:f.f,c:f.c,p:f.p}:{kcal:cg?ck/cg*100:0,f:cg&&nn(x.fett)!=null?x.fett/cg*100:null,c:cg&&nn(x.kolhydrat)!=null?x.kolhydrat/cg*100:null,p:cg&&nn(x.protein)!=null?x.protein/cg*100:null};
+  const v=k=>per[k]==null?null:Math.round(per[k]*g/100*10)/10;
+  return{n,fn:f?f.n:null,g:Math.round(g*10)/10,q:given?q:null,u:given?u:null,giv:given?1:0,kcal:Math.round(per.kcal*g/100),f:v('f'),c:v('c'),p:v('p'),k100:Math.round(per.kcal*10)/10,f100:per.f,c100:per.c,p100:per.p,...(f&&f.dl?{dl:f.dl}:{}),...(f&&f.st?{st:f.st}:{})}}).filter(Boolean)}
+/* veckotabell på Mat-sidan */
+function kcalWeekCard(){if(!kcalReady())return'';const ref=UI.kw||TODAY;const mon=addD(ref,-((pd(ref).getDay()+6)%7));
+ const rows=[];for(let i=0;i<7;i++){const d=addD(mon,i);if(d>TODAY)break;const e=eaten(d),b=burn(d);rows.push({d,e,b})}
+ const has=rows.filter(r=>r.e&&r.b),n=has.length,sum=k=>has.reduce((a,r)=>a+k(r),0);
+ const pl=rows.filter(r=>r.e&&r.e.p!=null);
+ const tr=r=>`<tr><td>${r.d} <span class="hint">${WDK[(pd(r.d).getDay()+6)%7]}</span></td><td style="text-align:right">${r.e?k0(r.e.food)+(r.e.typ==='niva'?' <span class="hint">≈</span>':''):'–'}</td><td style="text-align:right">${r.e&&r.e.alc?k0(r.e.alc):'–'}</td><td style="text-align:right"><b>${r.e?k0(r.e.kcal):'–'}</b></td><td style="text-align:right">${r.b?k0(r.b.bmr*1.2):'–'}</td><td style="text-align:right">${r.b?k0(r.b.tot-r.b.bmr*1.2):'–'}</td><td style="text-align:right">${r.b?k0(r.b.tot):'–'}</td><td style="text-align:right">${r.b?k0(r.b.goal):'–'}</td><td style="text-align:right">${r.e&&r.b?`<span class="st ${r.e.kcal<=r.b.tot?'ok':'no'}">${k0(Math.abs(r.e.kcal-r.b.tot))+(r.e.kcal>r.b.tot?' över':' kvar')}</span>`:''}</td><td style="text-align:right">${r.e&&r.e.p!=null?k0(r.e.p):'–'}</td></tr>`;
+ return`<div class="card wide"><h2>Kcal per dag <span class="sub">v${isoWeek(mon)}</span><span style="margin-left:auto" class="datef"><button class="btn sm" onclick="UI.kw=addD('${mon}',-7);render()">‹</button><button class="btn sm" onclick="UI.kw=addD('${mon}',7);render()" ${addD(mon,7)>TODAY?'disabled':''}>›</button></span></h2>
+ <div style="overflow:auto"><table class="mt"><tr><th></th><th style="text-align:right">Mat</th><th style="text-align:right">Alkohol</th><th style="text-align:right">Totalt</th><th style="text-align:right">Bas</th><th style="text-align:right">Steg, träning</th><th style="text-align:right">Förbrukning</th><th style="text-align:right">Mål</th><th style="text-align:right">Mot förbrukning</th><th style="text-align:right">Protein</th></tr>
+ ${rows.map(tr).join('')}
+ ${n?`<tr style="font-weight:600"><td>Snitt per dag</td><td></td><td></td><td style="text-align:right">${k0(sum(r=>r.e.kcal)/n)}</td><td style="text-align:right">${k0(sum(r=>r.b.bmr*1.2)/n)}</td><td style="text-align:right">${k0(sum(r=>r.b.tot-r.b.bmr*1.2)/n)}</td><td style="text-align:right">${k0(sum(r=>r.b.tot)/n)}</td><td style="text-align:right">${k0(sum(r=>r.b.goal)/n)}</td><td></td><td style="text-align:right">${pl.length?k0(pl.reduce((a,r)=>a+r.e.p,0)/pl.length):'–'}</td></tr>`:''}</table></div>
+ <p class="hint">≈ = uppskattat från matnivån. Proteinmål ${k0(KS().prot*(wAt(TODAY)||0))} g per dag.</p></div>`}
+const WDK=['mån','tis','ons','tor','fre','lör','sön'];
+function kcalSettings(){const K=KS(),b=burn(TODAY)||burn(addD(TODAY,-1));
+ const inp=(p,v,w)=>`<input class="num" style="width:${w||'64px'}" type="text" inputmode="decimal" value="${ivl(v)}" onchange="setSetting('${p}',num(this.value),1)">`;
+ const fld=(l,x,u)=>`<label class="fld"><span>${l}</span><div>${x}${u?`<em>${u}</em>`:''}</div></label>`;
+ return`<div class="kf" style="gap:10px 22px">${fld('Underskott',inp('kcal.def',K.def),'kcal/dag')}${fld('Protein',inp('kcal.prot',K.prot),'g/kg')}<span class="kdiv"></span>${fld('Öl',inp('kcal.alc.ol',K.alc.ol),'kcal')}${fld('Vin, cider',inp('kcal.alc.vin',K.alc.vin),'kcal')}${fld('Sprit, drink',inp('kcal.alc.sprit',K.alc.sprit),'kcal')}</div>
+ ${b?`<div class="kf kst" style="margin-top:14px"><div><span>Förbrukning i dag</span><b>${k0(b.tot)}</b></div><div><span>Basalmetabolism</span><b>${k0(b.bmr)}</b></div><div><span>Mål</span><b>${k0(b.goal)}</b></div><div><span>Protein</span><b>${k0(b.prot)} g</b></div></div>`:''}`}
+
+/* ---------- INSTÄLLNINGAR ---------- */
+function fixedSettings(){const K=KS(),C=CFG(TODAY);
+ const inp=(p,v,w)=>`<input class="num" style="width:${w||'64px'}" type="text" inputmode="decimal" value="${ivl(v)}" onchange="setSetting('${p}',num(this.value),1)">`;
+ const fld=(l,x,u)=>`<label class="fld"><span>${l}</span><div>${x}${u?`<em>${u}</em>`:''}</div></label>`;
+ return`<div class="card wide kset"><details class="kfix" ${UI.fixOpen?"open":""} ontoggle="UI.fixOpen=this.open"><summary>Övriga inställningar</summary>
+ <div class="ksg" style="margin-top:12px"><h3>Kropp</h3><div class="kf">${fld('Längd',inp('kcal.h',K.h),'cm')}${fld('Födelsedatum',`<input type="text" class="num" style="width:118px" value="${K.born||''}" onchange="setSetting('kcal.born',okDate(this.value),1)">`)}${fld('Steglängd',inp('kcal.stride',K.stride),'m')}${fld('Kön',`<div class="seg"><button class="${K.sex==='k'?'on':''}" onclick="setSetting('kcal.sex','k',1)">Kvinna</button><button class="${K.sex==='m'?'on':''}" onclick="setSetting('kcal.sex','m',1)">Man</button></div>`)}</div></div>
+ <div class="ksg"><h3>Om min mat <span class="hint">används när Claude uppskattar</span></h3><textarea class="ag" oninput="agrow(this)" style="width:100%" onchange="setSetting('kcal.hints',this.value)">${esc(K.hints||'')}</textarea></div>
+ <div class="ksg"><h3>Sjuk och semester</h3><div class="kf">${fld('Pausa stegmål från',`<input class="num" style="width:56px" type="text" inputmode="decimal" value="${ivl(C.pauseDays??3)}" onchange="setPause(num(this.value))">`,'sjukdagar i veckan')}</div>
+  <p class="hint" style="margin:8px 0 0">Sjukdag räknas inte för pass, semesterdag inte för alkohol. Varje sådan dag sänker veckans nivåer med en sjundedel.</p></div>
+ </details></div>`}
+function setPause(v){S.settings.pauseDays=v;(S.settings.periods||[]).forEach(p=>p.pauseDays=v);save();toast('Sparat');render()}
+
+function goalTable(){const Y=S.settings.goalsY||{};const yrs=[...new Set([...Object.keys(Y).map(Number),yearOf(TODAY)])].sort((a,b)=>a-b);
+ if(!yrs.includes(UI.gy))UI.gy=yearOf(TODAY);const y=UI.gy;
+ const hasD=y=>!!asOfFor(y)&&(Object.keys(S.days).some(k=>k.startsWith(y+'-'))||S.runs.some(r=>r.date.startsWith(y+'-')));
+ const up=hasD(y)?asOfFor(y):null;const cur=up?stats(y,up):null;
+ const pUp=up?(y-1)+(up.slice(4)==='-02-29'?'-02-28':up.slice(4)):asOfFor(y-1);const prev=hasD(y-1)&&pUp?stats(y-1,pUp):null;
+ const n0=v=>v==null?'':Math.round(v).toLocaleString('sv-SE');
+ const G1=[['Träning'],['runs','Löppass','st'],['km','Distans','km'],['Vikt'],['wDream','Mål, under','kg'],['wAvg','Årssnitt, under','kg'],['wWk','Veckor under '+(bmiCap()?fmt(bmiCap()):'BMI 25'),'%']],
+  G2=[['Övrigt'],['dry','Alkoholfria dagar','st'],['unitsW','Enheter per vecka, max snitt',''],['food','Matdagar, ok eller bra','st'],['steps','Steg, snitt per dag','']];
+ const inC=k=>{const W=k==='wDream'||k==='wAvg';return`<td><input class="num" style="width:72px" type="text" inputmode="decimal" value="${ivl(GL(y)[k])}" onchange="${W?`setWGoal('${k}',num(this.value),${y})`:`setGoal(${y},'${k}',num(this.value))`}"></td>`};
+ const pl=prev?(up?'samma datum '+(y-1):(pUp===(y-1)+'-12-31'?(y-1):(y-1)+' hittills')):'';
+ const head='';
+ const tb=L=>`<table class="kt gt">${L.map(r=>r.length===1?`<tr class="gs"><td colspan="2">${r[0]}</td></tr>`:`<tr><td>${r[1]}${r[2]?` <em>${r[2]}</em>`:''}</td>${inC(r[0])}</tr>`).join('')}</table>`;
+ const wl=(S.settings.wLog||[]).filter(x=>yearOf(x.from)===y);
+ return`<div class="card wide kset"><div class="khd" style="justify-content:flex-start"><h2>Mål</h2><span class="seg">${yrs.map(v=>`<button class="${v===y?'on':''}" onclick="UI.gy=${v};render()">${v}</button>`).join('')}<button title="Lägg till år" onclick="UI.gy=addGoalYear()">+ ${Math.max(...yrs)+1}</button></span></div>
+ <div class="g2">${tb(G1)}${tb(G2)}</div>
+ ${wl.length?`<p class="hint" style="margin:8px 0 0">Viktmål: ${[...wl].sort((a,b)=>a.from<b.from?-1:1).map(x=>'från '+x.from+' mål '+fmt(x.goal)+', snitt '+fmt(x.avg)).join(' · ')}</p>`:''}</div>`}
+
+function vInst(){
+ const PS=S.settings.periods||[];if(UI.per==null||UI.per>=PS.length)UI.per=PS.indexOf(CFG(TODAY));
+ const TG=UI.per>=0?PS[UI.per]:S.settings,PX=UI.per>=0?'periods.'+UI.per+'.':'';
+ const PT=TG.points,DP=TG.dp,WK=TG.wk||[];
+ const inp=(path,val,re,w)=>`<input class="num" style="width:${w||'72px'}" type="text" inputmode="decimal" value="${ivl(val)}" onchange="setSetting('${path}',num(this.value)${re?',1':''})">`;
+ const fld=(l,x,u)=>`<label class="fld"><span>${l}</span><div>${x}${u?`<em>${u}</em>`:''}</div></label>`;
+ const sec=(t,x)=>`<div class="ksg"><h3>${t}</h3><div class="kf">${x}</div></div>`;
+ const opSel=(path,v)=>`<select onchange="setSetting('${path}',this.value,1)">${Object.entries(OPS).map(([k,l])=>`<option value="${k}" ${v===k?'selected':''}>${l}</option>`).join('')}</select>`;
+ const unused=Object.keys(MET).filter(k=>!WK.some(x=>x.m===k));
+ const cond=(i,j,c)=>`<span class="wc">${opSel(PX+'wk.'+i+'.c.'+j+'.op',c.op)}${inp(PX+'wk.'+i+'.c.'+j+'.v',c.v,1,'60px')}<i>→</i>${inp(PX+'wk.'+i+'.c.'+j+'.p',c.p,1,'44px')}<em>p</em><button class="x" tabindex="-1" title="Ta bort" onclick="wkMut(t=>t.wk[${i}].c.splice(${j},1))">×</button></span>`;
+ const wkRows=WK.map((G,i)=>{const cs=G.c||[];
+  return`<div class="wkr"><span class="wn">${MET[G.m]}</span><div class="wcs">${cs.map((c,j)=>cond(i,j,c)).join('')}${cs.length<3?`<button class="btn sm" title="Lägg till villkor" onclick="wkMut(t=>(t.wk[${i}].c=t.wk[${i}].c||[]).push({op:'>=',v:null,p:1}))">+</button>`:''}</div><button class="x" tabindex="-1" title="Ta bort raden" onclick="wkMut(t=>t.wk.splice(${i},1))">×</button></div>`}).join('');
+ const dpRow=(k,l)=>`<tr><td>${l}</td>${[0,1,2,3].map(i=>`<td>${inp(PX+'dp.'+k+'.'+i,DP[k][i],1,'70px')}</td>`).join('')}</tr>`;
+ const FC=['#c46b5a','#d9a05f','#7aa874','#3f7d5a'];
+ return`<div class="grid">
+ ${goalTable()}
+ <div class="card wide kset"><div class="khd"><h2>Poäng</h2>${PS.length?`<span class="seg">${[-1,...PS.map((_,i)=>i)].map(i=>`<button class="${UI.per===i?'on':''}" onclick="UI.per=${i};render()">${i<0?'t.o.m. '+addD(PS.map(x=>x.from).sort()[0],-1):'från '+PS[i].from}</button>`).join('')}</span>`:''}</div>
+  <div class="ksg"><h3>Per dag <span class="hint">värdet där poängen börjar, tom = används inte</span></h3>
+   <div style="overflow:auto"><table class="kt"><tr><th></th>${[-1,0,1,2].map(p=>`<th>${String(p).replace('-','−')} p</th>`).join('')}</tr>
+   ${dpRow('food','Mat, nivå')}${dpRow('alc','Alkohol, enheter')}${dpRow('steps','Steg')}</table></div>
+   <div class="kf" style="margin-top:12px">${fld('Träning',inp(PX+'points.train',PT.train,1,'56px'),'p per dag med pass')}${fld('Löpning',inp(PX+'points.mil',PT.mil,1,'56px')+'<em>p per</em>'+inp(PX+'points.km',PT.km,1,'56px'),'km i veckan')}</div></div>
+  <div class="ksg"><h3>Per vecka <span class="hint">max ${maxPts(TG)} p</span></h3><div class="kf">
+   ${['Godkänt','Mål','Guldstjärna ★'].map((l,i)=>fld(l,inp(PX+'ptsLv.'+i,(TG.ptsLv||[])[i],1,'56px'),'p')).join('')}</div></div>
+  <div class="ksg"><h3>Veckomål</h3><div class="wkl">${wkRows}</div>
+   ${unused.length?`<div class="row" style="margin-top:8px"><select id="wkadd" style="width:auto">${unused.map(k=>`<option value="${k}">${MET[k]}</option>`).join('')}</select><button class="btn sm" onclick="wkMut(t=>t.wk.push({m:document.getElementById('wkadd').value,c:[{op:'>=',v:null,p:1}]}))">+ Lägg till</button></div>`:''}</div>
+
+ </div>
+ <div class="card wide kset"><details class="kfix" ${UI.kmOpen?'open':''} ontoggle="UI.kmOpen=this.open"><summary>Kalorier och mat</summary>
+  <div class="ksg" style="margin-top:12px"><h3>Kalorier</h3>${kcalSettings()}</div>
+  <div class="ksg"><h3>Matnivåer</h3><div class="fln">
+  ${S.settings.foodLabels.map((l,i)=>`<div style="border-left-color:${FC[i===S.settings.foodLabels.length-1?3:i]}"><input type="text" value="${l.replace(/"/g,'&quot;')}" onchange="setSetting('foodLabels.${i}',this.value)"><textarea class="ag" oninput="agrow(this)" onchange="setSetting('foodHelp.${i}',this.value)">${(S.settings.foodHelp[i]||'').replace(/</g,'&lt;')}</textarea><label class="fld"><span>Ingen mat loggad</span><div><input class="num" style="width:64px" type="text" inputmode="decimal" value="${ivl((KS().lvl||[])[i])}" onchange="setSetting('kcal.lvl.${i}',num(this.value),1)"><em>kcal mot förbrukningen</em></div></label></div>`).join('')}</div></div></details></div>
+ ${fixedSettings()}
+ <div class="card wide kset"><h2>Importera löppass</h2>
+  <label class="btn sm">Välj CSV-fil<input type="file" accept=".csv,text/csv" hidden onchange="importGarmin(this.files[0]);this.value=''"></label>
+  <p class="hint" style="margin:8px 0 0">CSV från Garmin Connect: Aktiviteter → Löpning → Exportera CSV. Pass som redan finns hoppas över.</p></div>
+ ${dataCard()}
+ </div>`;
+}
+function setSetting(path,v,re){const mm=path.match(/^(periods\.(\d+)\.)?(dp|points|wk)\./);const tg=mm?(mm[1]?S.settings.periods[+mm[2]]:S.settings):null;const old=tg?maxPts(tg):0;
+ const k=path.split('.');let o=S.settings;for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v;if(tg)rescale(tg,old);save();toast('Sparat');if(re||tg)render()}
+function rescale(t,old){const nw=maxPts(t);if(old>0&&nw>0&&nw!==old&&t.ptsLv)t.ptsLv=t.ptsLv.map(v=>v==null?v:Math.round(v*nw/old))}
+function wkMut(fn){const PS=S.settings.periods||[];const t=UI.per>=0?PS[UI.per]:S.settings;const old=maxPts(t);fn(t);rescale(t,old);save();render()}
+
+/* ---------- render ---------- */
+
+/* Tab efter ändring: render byter ut sidan, så flytta fokus själv till nästa fält */
+const FOC='#app input:not([type=hidden]):not([disabled]),#app select:not([disabled]),#app textarea,#app button:not([disabled]),#app summary';
+document.addEventListener('keydown',e=>{if(e.key!=='Tab'||e.altKey||e.ctrlKey||e.metaKey)return;const el=e.target;if(!el.closest||!el.closest('#app')||!/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName))return;
+ const vis=()=>[...document.querySelectorAll(FOC)].filter(x=>x.offsetParent!==null&&x.tabIndex>=0);const L=vis(),i=L.indexOf(el);if(i<0)return;
+ e.preventDefault();const t=i+(e.shiftKey?-1:1);el.blur();setTimeout(()=>{const M=vis(),x=M[Math.max(0,Math.min(M.length-1,t))];if(x){x.focus();if(x.select&&x.tagName==='INPUT')x.select()}},0)},true);
+
+/* sökresultat: piltangenter och Enter */
+const fresOf=el=>el&&el.tagName==='INPUT'&&el.nextElementSibling&&el.nextElementSibling.classList.contains('fres')?el.nextElementSibling:null;
+function fresMark(R,i){const B=[...R.querySelectorAll('.fr')];B.forEach((b,j)=>b.classList.toggle('sel',j===i));if(B[i])B[i].scrollIntoView({block:'nearest'});R.dataset.sel=B.length?i:-1}
+document.addEventListener('input',e=>{const R=fresOf(e.target);if(R)fresMark(R,0)});
+document.addEventListener('keydown',e=>{const R=fresOf(e.target);if(!R)return;const B=[...R.querySelectorAll('.fr')];if(!B.length)return;let i=+(R.dataset.sel??0);
+ if(e.key==='ArrowDown'){e.preventDefault();fresMark(R,Math.min(B.length-1,i+1))}
+ else if(e.key==='ArrowUp'){e.preventDefault();fresMark(R,Math.max(0,i-1))}
+ else if(e.key==='Enter'){e.preventDefault();(B[i]||B[0]).click()}
+ else if(e.key==='Escape'){e.target.value='';e.target.dispatchEvent(new Event('input'))}});
+const APP_VERSION='beta (b74)';
+const LOGIN=()=>`<div class="card start"><h2>Fitness</h2>${S.auth==='wait'?`<p class="hint">${UI.slow?'Kan inte ansluta. Kontrollera nätet och öppna appen igen.':'Ansluter…'}</p>`:`<button class="btn pri" onclick="FB.login()">Logga in med Google</button>${S.authErr?`<p class="st no">${esc(S.authErr)}</p>`:''}`}</div>`;
+function draw(){if(S.auth==='in'&&ready()&&!RAW['app/settings'])UI.first=true;nav();setSync();const app=document.getElementById('app');
+ if(S.auth!=='in'){app.innerHTML=LOGIN();return}
+ if(dbErr&&!ready()){app.innerHTML=`<div class="card start"><p class="st no">${esc(dbErr)}</p><p class="hint">${esc(S.email||'')} · <button class="lnk" onclick="FB.logout()">Logga ut</button></p></div>`;return}
+ if(!ready()){app.innerHTML=`<div class="card start"><p class="hint">${UI.slow?'Databasen svarar inte än…':'Hämtar din data…'}</p></div>`;return}
+ if(UI.first){app.innerHTML=`<div class="card start"><h2>${UI.imp&&UI.imp.done?'Inläsning':'Ingen data än'}</h2>${importBox()}<p class="hint">${esc(S.email||'')} · <button class="lnk" onclick="FB.logout()">Logga ut</button></p></div>`;return}
+ app.innerHTML=(dbErr?`<div class="banner">${esc(dbErr)}</div>`:'')+{logg:vLogg,over:vOver,lop:vLop,mat:vMat,inst:vInst}[UI.view]();
+ document.querySelectorAll('textarea.ag').forEach(agrow);if(UI.focusG!=null){const el=document.querySelector('input.g[data-i="'+UI.focusG+'"]');UI.focusG=null;if(el)el.focus()}}
+/* ändring i ett textfält: rita om först när trycket är klart, annars försvinner knappen eller fältet man just tryckte på */
+let chg=false;document.addEventListener('change',e=>{if(e.target.matches('input[type=text],input[type=number],textarea')){chg=true;setTimeout(()=>chg=false,0)}},true);
+function render(){if(chg)setTimeout(soon,0);else draw()}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('#app input[type=text],#app input[type=number]')&&!fresOf(e.target))e.target.blur()});
+addEventListener('online',setSync);addEventListener('offline',setSync);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tick()});setInterval(tick,30000);
+S.auth='wait';setTimeout(()=>{if(S.auth==='wait'||!ready()){UI.slow=true;render()}},10000);
+setView();
+</script>
+<script type="module">
+/* Samma Firebase-projekt och samma inloggning som Bokhyllan. Håll samma SDK-version som Bokhyllan (apparna delar lokal lagring) */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, collection, setDoc, deleteDoc, deleteField, onSnapshot, getDocFromServer, getDocsFromServer, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const FB_APP=initializeApp({
+  apiKey: "AIzaSyCFzmEZOcroOH3Zpg0LUJCAfB7y6JmIZws",
+  authDomain: "bokhyllan-e4572.firebaseapp.com",
+  projectId: "bokhyllan-e4572",
+  storageBucket: "bokhyllan-e4572.firebasestorage.app",
+  messagingSenderId: "233854483335",
+  appId: "1:233854483335:web:66692af85e517d1272b122"
+});
+const AUTH=getAuth(FB_APP);
+let FS;
+try{ FS=initializeFirestore(FB_APP,{ignoreUndefinedProperties:true, localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})}); }
+catch(_){ FS=initializeFirestore(FB_APP,{ignoreUndefinedProperties:true}); }
+function makeDb(uid){
+  const base="users/"+uid+"/fitness/data/", D=p=>doc(FS,base+p);
+  return {
+    set:(p,d,fields)=>{ if(!fields) return setDoc(D(p),d); const o={}; fields.forEach(k=>{ o[k]=k in d?d[k]:deleteField(); }); return setDoc(D(p),o,{mergeFields:fields}); },
+    del:p=>deleteDoc(D(p)),
+    watchDoc:(p,next,err)=>{ let last=null; return onSnapshot(D(p),{includeMetadataChanges:true},s=>{ const v=s.exists()?s.data():null, k=s.metadata.fromCache+JSON.stringify(v); if(k===last) return; last=k; next(v,s.metadata.fromCache); },err); },
+    watchCol:(p,next,err)=>{ let last=null; return onSnapshot(collection(FS,base+p),{includeMetadataChanges:true},s=>{ const c=s.metadata.fromCache; if(last===c && !s.docChanges().length) return; last=c; const m={}; s.docs.forEach(d=>{ m[d.id]=d.data(); }); next(m,c); },err); },
+    readAll:async()=>{ const out={};
+      await Promise.all([...["app/settings","app/foods","app/meals","app/boxes","app/hist","archive/2026"].map(async p=>{ const s=await getDocFromServer(D(p)); if(s.exists()) out[p]=s.data(); }),
+        ...["days","sessions"].map(async c=>{ (await getDocsFromServer(collection(FS,base+c))).docs.forEach(d=>{ out[c+"/"+d.id]=d.data(); }); })]);
+      return out; },
+    writeAll:async docs=>{ const E=Object.entries(docs); for(let i=0;i<E.length;i+=400){ const b=writeBatch(FS); E.slice(i,i+400).forEach(([p,d])=>b.set(D(p),d)); await b.commit(); } }
+  };
+}
+const errText=e=>e&&e.code==="auth/unauthorized-domain"?"Den här adressen är inte godkänd i Firebase. Lägg till den under Authentication → Settings → Authorized domains.":"Inloggningen misslyckades ("+((e&&e.code)||"okänt fel")+"). Försök igen.";
+window.FB={
+  login:async()=>{ S.authErr=""; const prov=new GoogleAuthProvider(); prov.setCustomParameters({prompt:"select_account"});
+    try{ await signInWithPopup(AUTH,prov); }
+    catch(e){
+      if(e&&(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")){ try{ await signInWithRedirect(AUTH,prov); return; }catch(_){} }
+      if(e&&(e.code==="auth/popup-closed-by-user"||e.code==="auth/cancelled-popup-request")) return;
+      S.authErr=errText(e); render(); } },
+  logout:()=>{ if(nSave&&!navigator.onLine){ toast("Vänta tills du är online, allt är inte sparat än"); return; } signOut(AUTH); }
+};
+getRedirectResult(AUTH).catch(e=>{ S.authErr=errText(e); render(); });
+onAuthStateChanged(AUTH,u=>{ stopData(); S.auth=u?"in":"out"; S.email=u?u.email:""; if(u) startData(makeDb(u.uid)); render(); });
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
