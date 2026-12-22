@@ -29,7 +29,7 @@ main{max-width:1120px;margin:0 auto;padding:16px 16px 60px}
 .card h2{font-size:14px;margin:0 0 10px;font-weight:620;color:#3c4248;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .card h2 .sub{font-weight:400;color:var(--mut);font-size:13px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
-.row>label:first-child{min-width:110px;color:var(--mut);font-size:14px}
+.row>label:first-child{min-width:84px;color:var(--mut);font-size:14px}
 input[type=text],input[type=number],input[type=date],select,textarea{font:inherit;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;color:var(--ink)}
 input.num{width:96px}
 textarea{width:100%;min-height:44px}
@@ -151,21 +151,27 @@ body{overflow-wrap:break-word}button,input,select,textarea{font:inherit}h1,.card
 .top{display:flex;align-items:center;gap:16px;padding:10px 16px}.top h1{font-size:21px;font-weight:650;line-height:1.25}.top h1 a{color:inherit;text-decoration:none}.top .sub{color:var(--mut);font-size:13px;min-height:18px}
 .beta{font:600 12px var(--body);color:#fff;background:#b5651d;border-radius:6px;padding:2px 6px;vertical-align:middle}
 nav.tabs{gap:4px;margin-left:auto;flex-wrap:nowrap}nav.tabs a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--mut);font-weight:500}nav.tabs a[aria-current]{background:#e3ecea;color:var(--acc)}
-.start{max-width:460px;margin:24px auto}.start .btn{padding:12px 18px;font-size:16px}label.btn{display:inline-block}
+.start{max-width:460px;margin:24px auto}label.btn{display:inline-block}
 .cnt{width:auto;margin-bottom:12px}.cnt td:not(:first-child),.cnt th:not(:first-child){text-align:right;padding-left:24px}
-.lf{margin:14px 0 0}.lf>span:first-child,.lf>label{display:block;color:var(--mut);font-size:14px;margin-bottom:6px}.lf .hint{margin-top:4px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-input.big{width:100%;height:56px;font-size:24px;font-weight:600;text-align:center;border-radius:12px}
-.bs{display:flex;gap:8px}.bs button,.stp button{flex:1 1 0;min-width:0;min-height:52px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:16px;color:var(--ink);cursor:pointer;padding:6px 4px;touch-action:manipulation}
-.bs button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}.bs button.ghost{background:#eef3f2;border-color:#bcd3d1;color:var(--acc)}
-.stp{display:flex;align-items:center;gap:8px}.stp button{font-size:26px;line-height:1;background:var(--soft)}.stp b{flex:1 1 0;text-align:center;font-size:26px}
-.ldate{padding:10px 12px}.log .mdet{margin-top:18px;border-top:1px solid var(--line);padding-top:8px}.log .mdet summary{padding:8px 0;font-size:16px;margin:0}
-.log .btn.sm{min-height:40px;padding:6px 14px;font-size:15px}.log .addm select,.log .addm input,.log textarea{min-height:46px;font-size:16px}.log .fr{padding:12px 10px;font-size:15px}.log .lnk{padding:8px 0;font-size:14px}
+.lf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}.lf>span:first-child,.lf>label{min-width:84px;color:var(--mut);font-size:14px}
+input.big{width:96px}
+.bs{display:flex;gap:4px;flex-wrap:wrap}.bs button,.stp button{border:1px solid var(--line);background:#fff;border-radius:8px;font-size:13px;color:var(--ink);cursor:pointer;padding:6px 10px;touch-action:manipulation}
+.bs button b{font-weight:inherit}.bs button.on{background:var(--acc);border-color:var(--acc);color:#fff}.bs button.ghost{background:#eef3f2;border-color:#bcd3d1;color:var(--acc)}
+.stp{display:flex;align-items:center;gap:6px}.stp button{padding:3px 11px}.stp b{min-width:28px;text-align:center;font-size:18px}
+.ldate{padding:8px 16px}@media(min-width:701px){.log{align-items:start}.log>*{align-self:start}}.log .mdet{margin-top:12px}
 @media(max-width:700px){
+ .lf{display:block;margin:14px 0 0}.lf>span:first-child,.lf>label{display:block;margin-bottom:6px}.lf .hint{margin-top:4px}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+ input.big{width:100%;height:56px;font-size:24px;font-weight:600;text-align:center;border-radius:12px}
+ .bs{gap:8px;flex-wrap:nowrap}.bs button,.stp button{flex:1 1 0;min-width:0;min-height:52px;border-radius:12px;font-size:16px;padding:6px 4px}.bs button b{font-weight:600}.bs button.on{font-weight:600}
+ .stp{gap:8px}.stp button{font-size:26px;line-height:1;background:var(--soft)}.stp b{flex:1 1 0;font-size:26px}
+ .ldate{padding:10px 12px}.log .mdet{margin-top:18px;border-top:1px solid var(--line);padding-top:8px}.log .mdet summary{padding:8px 0;font-size:16px;margin:0}
+ .log .btn.sm{min-height:40px;padding:6px 14px;font-size:15px}.log .addm select,.log .addm input,.log textarea{min-height:46px;font-size:16px}.log .fr{padding:12px 10px;font-size:15px}.log .lnk{padding:8px 0;font-size:14px}
+ .start .btn{padding:12px 18px;font-size:16px}
  main{padding:12px 12px calc(96px + env(safe-area-inset-bottom))}
  nav.tabs{position:fixed;bottom:0;left:0;right:0;margin:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
  nav.tabs a{font-size:13px;padding:11px 7px}.toast{bottom:calc(78px + env(safe-area-inset-bottom))}
- .grid{grid-template-columns:minmax(0,1fr)}.wk{grid-template-columns:1fr 1fr}.log .estb .btn{white-space:nowrap;padding:6px 9px;font-size:14px}
+ .grid{grid-template-columns:minmax(0,1fr)}.wk{grid-template-columns:1fr 1fr}
  .ldate .datef{display:flex;flex-wrap:nowrap;justify-content:center}.ldate .btn.sm{min-height:46px;min-width:44px;padding:4px 10px}.ldate .dpick{padding:9px 12px;min-height:46px;align-items:center}
  .calpop{width:min(320px,calc(100vw - 48px))}.cd{padding:11px 0}
 }
@@ -942,7 +948,7 @@ function dayFoodPick(A){if(!A.food)return`<div style="flex:1;min-width:200px"><i
 function agrow(t){if(!t.offsetParent)return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
 document.addEventListener('toggle',e=>{if(e.target.open&&e.target.querySelectorAll)e.target.querySelectorAll('textarea.ag').forEach(agrow)},true);
 function fritext(y){const notes=day(y).notes||{};return`<details ${UI.notesOpen===y?'open':''} ontoggle="UI.notesOpen=this.open?'${y}':null"><summary>Fritext <span class="hint">beskriv maten</span></summary>
-   <div class="ftx">${['Frukost','Lunch','Middag','Snacks'].map(k=>`<div class="fti"><div class="fth"><span class="hint">${k}</span><div class="estb"><button class="btn sm" onclick="copyAsk('${y}','${k}')">Kopiera fråga</button><button class="btn sm" onclick="UI.paste=UI.paste==='${y+k}'?null:'${y+k}';render()">Klistra in svar</button></div></div>${UI.paste===y+k?`<textarea class="ag" rows="2" id="pasteBox" placeholder="Svaret från Claude"></textarea><button class="btn pri" style="margin:6px 0" onclick="readAnswer('${y}','${k}')">Läs in</button>`:''}<textarea class="ag" rows="1" data-slot="${k}" oninput="agrow(this)" onchange="setNote('${y}','${k}',this.value)">${esc(notes[k]||'')}</textarea></div>`).join('')}</div>
+   <div class="ftx">${['Frukost','Lunch','Middag','Snacks'].map(k=>`<div class="fti"><div class="fth"><span class="hint">${k}</span><div class="estb"><button class="btn sm" onclick="copyAsk('${y}','${k}')">Uppskatta</button></div></div><textarea class="ag" rows="1" data-slot="${k}" oninput="agrow(this)" onchange="setNote('${y}','${k}',this.value)">${esc(notes[k]||'')}</textarea>${UI.paste===y+k?`<div class="addm"><div class="hint">Frågan är kopierad. Klistra in den i Claude och kopiera svaret hit.</div><textarea class="ag" rows="2" id="pasteBox" style="margin:6px 0"></textarea><button class="btn sm pri" onclick="readAnswer('${y}','${k}')">Läs in svaret</button> <button class="btn sm" onclick="UI.paste=null;render()">Avbryt</button></div>`:''}</div>`).join('')}</div>
   </details>`}
 function dayAddForm(y,A){const opts=[...S.meals].sort((a,b)=>a.n.localeCompare(b.n,'sv'));
  return`<div class="addm"><div class="row" style="margin:0;gap:6px;flex-wrap:wrap"><select onchange="UI.dayAdd.slot=this.value">${SLOTS.map(s=>`<option ${A.slot===s?'selected':''}>${s}</option>`).join('')}</select>
@@ -1016,7 +1022,7 @@ kcal är din bästa gissning, lo och hi ett rimligt spann. Räkna på det som pe
 Dela upp sammansatta saker som dressing och sås i sina delar (t.ex. olja, honung, senap). Lista varje ingrediens. mangd och enhet: exakt som i texten om mängden anges där (för personens del, t.ex. 230 g /3 blir 76.7 g), annars null. gram: mängden i gram, din gissning om den inte anges (för torra varor som pasta, ris och quinoa: torrvikt). Summan av kcal ska stämma med kcal. Använd vanliga svenska livsmedelsnamn, gärna exakt något av dessa när det passar: ${S.foods.map(f=>f.n).join(', ')}.
 ${(KS().hints||'').trim()?'Om personens mat (gäller om inget annat sägs): '+KS().hints.trim()+'\n':''}Om måltiden kommer från en kedja eller produkt med publicerade näringsvärden, använd dem och ange källan i kallor, annars lämna kallor tom.
 Måltid (${slot.toLowerCase()}): ${text||'se bilden'}`;}
-async function copyAsk(y,slot){try{await navigator.clipboard.writeText(askText(y,slot));toast('Frågan är kopierad')}catch(e){toast('Kunde inte kopiera')}}
+async function copyAsk(y,slot){try{await navigator.clipboard.writeText(askText(y,slot));UI.paste=y+slot;render();const b=document.getElementById('pasteBox');if(b)b.focus()}catch(e){toast('Kunde inte kopiera')}}
 function readAnswer(y,slot){const t=document.getElementById('pasteBox').value,text=((day(y).notes||{})[slot]||'').trim();
  try{const r=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
   const kc=Math.round(+r.kcal);if(!(kc>0))throw{message:'tomt svar'};
@@ -1146,7 +1152,7 @@ document.addEventListener('keydown',e=>{const R=fresOf(e.target);if(!R)return;co
  else if(e.key==='ArrowUp'){e.preventDefault();fresMark(R,Math.max(0,i-1))}
  else if(e.key==='Enter'){e.preventDefault();(B[i]||B[0]).click()}
  else if(e.key==='Escape'){e.target.value='';e.target.dispatchEvent(new Event('input'))}});
-const APP_VERSION='beta (b74)';
+const APP_VERSION='beta (b75)';
 const LOGIN=()=>`<div class="card start"><h2>Fitness</h2>${S.auth==='wait'?`<p class="hint">${UI.slow?'Kan inte ansluta. Kontrollera nätet och öppna appen igen.':'Ansluter…'}</p>`:`<button class="btn pri" onclick="FB.login()">Logga in med Google</button>${S.authErr?`<p class="st no">${esc(S.authErr)}</p>`:''}`}</div>`;
 function draw(){if(S.auth==='in'&&ready()&&!RAW['app/settings'])UI.first=true;nav();setSync();const app=document.getElementById('app');
  if(S.auth!=='in'){app.innerHTML=LOGIN();return}
